@@ -1,0 +1,70 @@
+# LV24 SEO Optimizer documentation
+
+> Public documentation for the lv24-seo engine and the LV24 SEO Optimizer desktop shell.
+> Snapshot: engine 0.15.2 / desktop 0.9.8 (2026-11-18); current products: engine 0.15.4 /
+> desktop 0.9.9 (2026-11-20). Every page exists in English, Russian and Simplified Chinese with
+> identical commands and code blocks.
+
+## English
+
+- [Start](https://seo.lv24.by/start/): first run, surfaces and the mental model.
+- [Install](https://seo.lv24.by/install/): engine via uv/pipx/npx, desktop assets and verification.
+- [Desktop](https://seo.lv24.by/desktop/): Tauri shell features, settings and the update matrix.
+- [Providers](https://seo.lv24.by/providers/): GSC, Yandex, Bing, CrUX, PSI capabilities and limits.
+- [Indexing](https://seo.lv24.by/indexing/): quota-aware status, run and history across engines.
+- [Reports](https://seo.lv24.by/reports/): weekly report, diff, digest and Core Web Vitals.
+- [Crawl](https://seo.lv24.by/crawl/): the 34-rule technical crawl and coverage diff.
+- [Automation](https://seo.lv24.by/automation/): cron, systemd, Task Scheduler, SMTP and Telegram.
+- [MCP](https://seo.lv24.by/mcp/): 12 tools, 3 resources, 3 prompts and the write gates.
+- [Security](https://seo.lv24.by/security/): tokens, keychain, read-only defaults and write gating.
+- [Architecture](https://seo.lv24.by/architecture/): engine layers, storage and desktop bridge.
+- [Troubleshooting](https://seo.lv24.by/troubleshooting/): typed errors, auth, quota, truncation.
+- [Release](https://seo.lv24.by/release/): per-version notes for engine and desktop.
+- [CLI reference](https://seo.lv24.by/reference/cli/): 25 commands, JSON envelope and exit codes.
+- [Config reference](https://seo.lv24.by/reference/config/): `seo.toml` keys, defaults and env vars.
+- [FAQ](https://seo.lv24.by/faq/): common questions about scope, data and limits.
+
+## Russian
+
+- [Обзор](https://seo.lv24.by/ru/start/): первый запуск и основные поверхности.
+- [Установка](https://seo.lv24.by/ru/install/): движок и desktop, проверка загрузки.
+- [Desktop](https://seo.lv24.by/ru/desktop/): возможности оболочки и обновления.
+- [Провайдеры](https://seo.lv24.by/ru/providers/): GSC, Яндекс, Bing, CrUX, PSI и их лимиты.
+- [Индексация](https://seo.lv24.by/ru/indexing/): квоты, статус, запуск и история.
+- [Отчёты](https://seo.lv24.by/ru/reports/): недельный отчёт, diff, дайджест и CWV.
+- [Краулинг](https://seo.lv24.by/ru/crawl/): 34 правила и покрытие sitemap.
+- [Автоматизация](https://seo.lv24.by/ru/automation/): cron, systemd, Планировщик, SMTP, Telegram.
+- [MCP](https://seo.lv24.by/ru/mcp/): 12 инструментов, ресурсы, промпты и write-gate.
+- [Безопасность](https://seo.lv24.by/ru/security/): токены, keychain и режим только чтения.
+- [Архитектура](https://seo.lv24.by/ru/architecture/): слои движка, хранилище и мост desktop.
+- [Диагностика](https://seo.lv24.by/ru/troubleshooting/): ошибки, авторизация, квоты, усечение.
+- [Релизы](https://seo.lv24.by/ru/release/): заметки по версиям движка и desktop.
+- [CLI](https://seo.lv24.by/ru/reference/cli/): 25 команд, JSON-конверт и коды выхода.
+- [Конфигурация](https://seo.lv24.by/ru/reference/config/): ключи `seo.toml` и переменные среды.
+- [FAQ](https://seo.lv24.by/ru/faq/): частые вопросы о данных и ограничениях.
+
+## Chinese
+
+- [开始](https://seo.lv24.by/zh/start/): 首次运行、界面和核心概念。
+- [安装](https://seo.lv24.by/zh/install/): 引擎与桌面版安装、校验和验证。
+- [桌面版](https://seo.lv24.by/zh/desktop/): Tauri 外壳功能、设置和更新矩阵。
+- [数据源](https://seo.lv24.by/zh/providers/): GSC、Yandex、Bing、CrUX、PSI 的能力与限制。
+- [索引](https://seo.lv24.by/zh/indexing/): 配额感知的状态、运行和历史。
+- [报告](https://seo.lv24.by/zh/reports/): 周报、差异、变更摘要和 Core Web Vitals。
+- [抓取](https://seo.lv24.by/zh/crawl/): 34 条规则和 sitemap 覆盖差异。
+- [自动化](https://seo.lv24.by/zh/automation/): cron、systemd、任务计划、SMTP 和 Telegram。
+- [MCP](https://seo.lv24.by/zh/mcp/): 12 个工具、资源、提示和写入门禁。
+- [安全](https://seo.lv24.by/zh/security/): 令牌、keychain、只读默认和写入门禁。
+- [架构](https://seo.lv24.by/zh/architecture/): 引擎分层、存储和桌面桥接。
+- [故障排查](https://seo.lv24.by/zh/troubleshooting/): 错误、认证、配额和截断。
+- [发布](https://seo.lv24.by/zh/release/): 引擎和桌面版版本说明。
+- [CLI 参考](https://seo.lv24.by/zh/reference/cli/): 25 个命令、JSON 封装和退出码。
+- [配置参考](https://seo.lv24.by/zh/reference/config/): `seo.toml` 键、默认值和环境变量。
+- [常见问题](https://seo.lv24.by/zh/faq/): 范围、数据和限制。
+
+## Optional
+
+- [Engine repository](https://github.com/LevapVeeskela/lv24-seo-optimizer): Python engine, CLI and MCP server.
+- [Desktop repository](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop): Tauri shell and releases.
+- [Engine MCP reference](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/main/docs/mcp.md): tool inputs, outputs and annotations.
+- [Docs repository](https://github.com/LevapVeeskela/lv24-seo-optimizer-docs): site source and snapshot provenance.

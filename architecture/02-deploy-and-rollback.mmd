@@ -1,0 +1,5 @@
+flowchart LR
+  build["Gated build (lint, test, CSP)"] -->|upload| unpack["Unpack root.new on host"]
+  unpack -->|swap| root["Live root + root.prev"]
+  root -->|verify| checks["Fetch /, /ru/, /zh/, /reference/cli/"]
+  root -->|rollback| prev["Swap root.prev back"]

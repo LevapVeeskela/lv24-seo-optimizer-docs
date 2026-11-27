@@ -1,0 +1,6 @@
+flowchart LR
+  en["English page"] -->|fences| gate["check.mjs locale parity"]
+  ru["ru page"] -->|fences| gate
+  zh["zh page"] -->|fences| gate
+  gate -->|match| pass["Gate passes"]
+  gate -->|differ| fail["Gate fails"]

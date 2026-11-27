@@ -1,0 +1,5 @@
+flowchart LR
+  source["_source snapshot + authored pages"] -->|content| gates["check.mjs gates"]
+  gates -->|pass| build["VitePress build + postbuild"]
+  build -->|write| dist["dist/ + version.json"]
+  gates -->|fail| stop["Abort before build"]

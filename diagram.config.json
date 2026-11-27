@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LevapVeeskela/lv24-diagram/main/diagram.config.schema.json",
+  "docs": {
+    "dir": "architecture",
+    "theme": "default",
+    "backgroundColor": "#ffffff"
+  },
+  "arch": {
+    "maxFiles": 4000
+  },
+  "brain": {
+    "enabled": false
+  }
+}

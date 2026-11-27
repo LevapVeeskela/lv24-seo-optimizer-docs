@@ -9,14 +9,24 @@ Live at <https://seo.lv24.by/>. The site ships English at `/`, Russian at
 locales with identical commands and code blocks (`npm test` enforces this), and
 the pages carry `hreflang` alternates.
 
-Documented releases: engine `lv24-seo 0.12.2`, desktop `0.9.0`.
+Design: [ARCHITECTURE.md](ARCHITECTURE.md) · agent entry: [AGENTS.md](AGENTS.md) · maintainer
+index: [DOCS.md](DOCS.md).
+
+| Version set | Engine | Desktop | Date |
+|---|---|---|---|
+| Documented snapshot (`_source/`) | `lv24-seo 0.15.2` | `0.9.8` | 2026-11-18 |
+| Current products (product repos) | `lv24-seo 0.15.4` | `0.9.9` | 2026-11-20 |
+
+The portal documents the snapshot; the product repositories remain the source of truth. A patch
+release does not update the site automatically — refreshing the snapshot is a deliberate change
+([policy](ARCHITECTURE.md#9-version-snapshot-policy)).
 
 ## Coverage
 
 | Section | Routes | What it covers |
 |---|---|---|
 | Start | `/start/`, `/install/`, `/desktop/` | First run, engine/npm/desktop install, desktop features and update matrix |
-| Use | `/providers/`, `/reports/`, `/crawl/`, `/automation/`, `/mcp/` | Provider capabilities, weekly reports/diffs, crawl rules, scheduling/delivery, MCP tools and skills |
+| Use | `/providers/`, `/indexing/`, `/reports/`, `/crawl/`, `/automation/`, `/mcp/` | Provider capabilities, quota-aware indexing, weekly reports/diffs, crawl rules, scheduling/delivery, MCP tools and skills |
 | Operate | `/security/`, `/architecture/`, `/troubleshooting/`, `/release/` | Secrets and write gates, engine/desktop architecture, diagnostics, release/update pipeline |
 | Reference | `/reference/cli/`, `/reference/config/`, `/faq/` | Filterable CLI table, `seo.toml` keys, 21 common questions |
 
@@ -128,6 +138,8 @@ including pruning old `root.prev-*` directories, is in `deploy/README.md`.
 
 ## Structure
 
+- `ARCHITECTURE.md` — content pipeline, gates, build, deploy and CSP design; `AGENTS.md` — agent
+  rules; `DOCS.md` — maintainer documentation index.
 - `_source/` — immutable snapshot of the public engine and desktop docs plus
   `MAP.md` (snapshot file to site page mapping) and `README.md` (snapshot
   provenance). Never edit files here.

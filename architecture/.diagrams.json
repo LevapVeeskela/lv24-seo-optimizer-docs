@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "diagrams": {
+    "content-pipeline": {
+      "index": "01",
+      "title": "Content pipeline",
+      "slug": "content-pipeline",
+      "hash": "c3e2185a68d36475",
+      "updatedAt": "2026-11-27",
+      "png": true,
+      "svg": true
+    },
+    "deploy-and-rollback": {
+      "index": "02",
+      "title": "Deploy and rollback",
+      "slug": "deploy-and-rollback",
+      "hash": "e92bf80c1e218fa5",
+      "updatedAt": "2026-11-27",
+      "png": true,
+      "svg": true
+    },
+    "locale-parity-gate": {
+      "index": "03",
+      "title": "Locale parity gate",
+      "slug": "locale-parity-gate",
+      "hash": "e6e24fa6e54a1841",
+      "updatedAt": "2026-11-27",
+      "png": true,
+      "svg": true
+    }
+  }
+}
