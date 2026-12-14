@@ -167,6 +167,34 @@ function anchorsOf(file) {
   console.log(`locale parity: checked ${enPages.length} pages x ${locales.length} locales`);
 }
 
+// 7. CSP allowlist and nginx example vhost must agree exactly.
+{
+  const cspFile = join(root, 'deploy', 'csp-hashes.txt');
+  const vhostFile = join(root, 'deploy', 'nginx.seo.lv24.by.conf.example');
+  const fileHashes = readFileSync(cspFile, 'utf8')
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'));
+  const vhost = readFileSync(vhostFile, 'utf8').replace(/\r\n/g, '\n');
+  const cspLine = vhost.split('\n').find((line) => /add_header\s+Content-Security-Policy\s+"/.test(line));
+  if (!cspLine) fail('deploy/nginx.seo.lv24.by.conf.example lacks a Content-Security-Policy add_header');
+  const vhostHashes = [...(cspLine || '').matchAll(/'sha256-[A-Za-z0-9+/=]+'/g)].map((m) => m[0].slice(1, -1));
+  const fileSet = new Set(fileHashes);
+  const vhostSet = new Set(vhostHashes);
+  if (fileSet.size !== fileHashes.length) fail('deploy/csp-hashes.txt contains duplicate hashes');
+  if (vhostSet.size !== vhostHashes.length) fail('nginx example CSP contains duplicate hashes');
+  for (const hash of fileSet) {
+    if (!/^sha256-[A-Za-z0-9+/=]+$/.test(hash)) fail(`deploy/csp-hashes.txt has invalid hash: ${hash}`);
+    if (!vhostSet.has(hash)) fail(`nginx example CSP lacks ${hash}`);
+  }
+  for (const hash of vhostSet) {
+    if (!fileSet.has(hash)) fail(`deploy/csp-hashes.txt lacks nginx example CSP hash ${hash}`);
+  }
+  if (fileSet.size === 0) fail('deploy/csp-hashes.txt has no hashes');
+  console.log(`CSP hashes: checked ${fileSet.size} hashes against nginx example`);
+}
+
 if (failures > 0) {
   console.error(`${failures} check(s) failed`);
   process.exit(1);

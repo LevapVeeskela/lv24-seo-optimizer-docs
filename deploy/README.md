@@ -71,14 +71,17 @@ What it does:
 2. `npm run lint` and `npm test`.
 3. `npm run docs:build` with `DOCS_SITE_URL=https://seo.lv24.by` (override the
    environment variable for a staging origin).
-4. Hashes the stable inline scripts, prints them, and verifies them against
-   `deploy/csp-hashes.txt` when present.
+4. Hashes the stable inline scripts, prints them, and requires an exact match
+   with `deploy/csp-hashes.txt` (a missing file, missing allowlist entry or
+   stale allowlist entry aborts before upload). `npm test` also checks that the
+   allowlist and the nginx example vhost agree.
 5. Packs `docs/.vitepress/dist` into `/tmp/lv24-seo-docs.tgz`, uploads it and
    extracts it to `/opt/lv24-sites/lv24-seo-site/root.new`.
 6. Renames the current `root` to `root.prev-<ts>`, moves `root.new` to `root`
    and fixes permissions. If the final rename fails, the previous `root` is
    restored before the script exits.
-7. Requests `/`, `/ru/`, `/zh/` and `/reference/cli/`.
+7. Requests `/`, `/ru/`, `/zh/` and `/reference/cli/`, and verifies the live
+   `Content-Security-Policy` header allows every built inline-script hash.
 
 The container mounts the parent `/opt/lv24-sites/lv24-seo-site`, so it sees the
 renamed `root` immediately. A content-only deploy needs no nginx reload.

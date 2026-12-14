@@ -42,8 +42,8 @@ It **does not**:
    build marker polled by the "documentation updated" prompt.
 
 The snapshot currently documents **engine `0.15.2`** and **desktop `0.9.8`** (snapshot date
-2026-11-18). The product repositories are current at engine `0.15.4` and desktop `0.9.9`
-(2026-11-20); see [section 9](#9-version-snapshot-policy).
+2026-11-18). The verified published versions are engine `0.18.0` and desktop `0.9.9`
+(2026-12-14); see [section 9](#9-version-snapshot-policy).
 
 ## 3. Repository layout
 

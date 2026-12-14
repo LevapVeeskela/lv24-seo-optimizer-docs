@@ -60,39 +60,37 @@ for (const hash of [...hashes].sort()) console.log(hash);
 printf '%s\n' "$hashes"
 
 if [ ! -f "$HASH_FILE" ]; then
-  printf '%s\n' "$hashes" > "$HASH_FILE"
-  echo "wrote $HASH_FILE with the current inline-script hashes"
+  echo "CSP allowlist $HASH_FILE is missing; refusing to deploy without a reviewed hash check." >&2
+  echo "Add the hashes above to $HASH_FILE and the nginx vhost first." >&2
+  exit 1
 fi
 
-if [ -f "$HASH_FILE" ]; then
-  # Normalize CRLF so a file created on Windows still compares byte-for-byte.
-  expected_file="$(mktemp)"
-  trap 'rm -f "$expected_file"' EXIT
-  tr -d '\r' < "$HASH_FILE" > "$expected_file"
+# Normalize CRLF so a file created on Windows still compares byte-for-byte.
+expected_file="$(mktemp)"
+trap 'rm -f "$expected_file"' EXIT
+tr -d '\r' < "$HASH_FILE" > "$expected_file"
 
+for hash in $hashes; do
+  if ! grep -Fxq -- "$hash" "$expected_file"; then
+    echo "CSP hash is missing from $HASH_FILE: $hash" >&2
+    echo "Update $HASH_FILE and the CSP in the nginx vhost first." >&2
+    exit 1
+  fi
+done
+while IFS= read -r expected || [ -n "$expected" ]; do
+  case "$expected" in
+    '' | '#'*) continue ;;
+  esac
+  found=0
   for hash in $hashes; do
-    if ! grep -Fxq -- "$hash" "$expected_file"; then
-      echo "CSP hash is missing from $HASH_FILE: $hash" >&2
-      echo "Update $HASH_FILE and the CSP in the nginx vhost first." >&2
-      exit 1
-    fi
+    [ "$hash" = "$expected" ] && found=1
   done
-  while IFS= read -r expected || [ -n "$expected" ]; do
-    case "$expected" in
-      '' | '#'*) continue ;;
-    esac
-    found=0
-    for hash in $hashes; do
-      [ "$hash" = "$expected" ] && found=1
-    done
-    if [ "$found" -ne 1 ]; then
-      echo "warning: $HASH_FILE lists a hash this build no longer uses: $expected" >&2
-    fi
-  done < "$expected_file"
-else
-  echo "warning: $HASH_FILE is missing; skipping the CSP hash check." >&2
-  echo "Copy the hashes above into $HASH_FILE and the nginx CSP, then re-run." >&2
-fi
+  if [ "$found" -ne 1 ]; then
+    echo "CSP allowlist $HASH_FILE lists a hash this build no longer uses: $expected" >&2
+    echo "Update $HASH_FILE and the CSP in the nginx vhost first." >&2
+    exit 1
+  fi
+done < "$expected_file"
 
 tar -czf "/tmp/$ARCHIVE" -C docs/.vitepress/dist .
 scp "/tmp/$ARCHIVE" "$HOST:/tmp/$ARCHIVE"
@@ -122,4 +120,15 @@ curl -fsS -o /dev/null "$SITE_URL/"
 curl -fsS -o /dev/null "$SITE_URL/ru/"
 curl -fsS -o /dev/null "$SITE_URL/zh/"
 curl -fsS -o /dev/null "$SITE_URL/reference/cli/"
-echo "verified $SITE_URL/"
+live_csp="$(curl -fsSI "$SITE_URL/" | tr -d '\r' | awk 'BEGIN{IGNORECASE=1} /^content-security-policy:/{sub(/^[^:]*:[[:space:]]*/,""); print; exit}')"
+if [ -z "$live_csp" ]; then
+  echo "live response from $SITE_URL/ has no Content-Security-Policy header" >&2
+  exit 1
+fi
+for hash in $hashes; do
+  if ! printf '%s' "$live_csp" | grep -Fq -- "'$hash'"; then
+    echo "live CSP header from $SITE_URL/ does not allow required hash: $hash" >&2
+    exit 1
+  fi
+done
+echo "verified $SITE_URL/ (4 routes, headers and CSP hashes)"
