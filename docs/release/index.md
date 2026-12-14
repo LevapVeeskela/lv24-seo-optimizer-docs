@@ -1,18 +1,16 @@
 ---
 title: Releases and updates
-description: Verified engine 0.18.0 release, desktop 0.9.9, upgrade safety, and historical release notes.
+description: Verified engine 0.18.1 release, desktop 0.9.9, upgrade safety, and historical release notes.
 ---
 
 # Releases and updates
 
-## Verified release status (2026-12-14)
+## Verified release status (2026-12-15)
 
-Engine **0.18.0** is available on [PyPI](https://pypi.org/project/lv24-seo/0.18.0/) and the MCP Registry. Its wheel and source distribution match the qualified artifact digests from the tagged [release workflow](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49330045717). The [npm launcher 0.18.0](https://www.npmjs.com/package/@lv24/seo/v/0.18.0) is also published; its registry SHA-512 matches the original qualified archive from [recovery run 49342963279](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49342963279). See the [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.0). Desktop **0.9.9** remains available from [GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9); 0.10.0 is a candidate, not yet an available installer.
+Engine **0.18.1** is published on [PyPI](https://pypi.org/project/lv24-seo/0.18.1/), [npm](https://www.npmjs.com/package/@lv24/seo/v/0.18.1), and the MCP Registry. Its artifacts were verified against the [tagged release workflow](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49411678327) at tag `v0.18.1` (`dfbe018a8`). See the [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.1). Desktop **0.9.9** remains the published desktop release ([GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)) and bundles engine **0.15.3**; 0.10.0 is not yet published.
 
-- SQLite schema 17 adds guarded managed crawl-job identity, run links, progress and recovery; stop old writers and verify a backup before upgrading. Synthetic schema 12 to 17 migration and separate old-schema restore passed; do not downgrade a migrated database.
-- Evidence graphs, bounded retrieval and ANN diagnostics, explicit offline Chromium replay, archived experiment protocols, and consent-gated typed model review remain opt-in. Statistical or model evidence does not authorize automatic actions.
-- The tagged engine has 20 MCP tools, including seven managed-job operations and evidence analysis. Local-state writes and provider writes are distinct; provider actions retain their confirmation gates.
-- See the [release notes](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/releases/0.18.0.md), [migration evidence](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs/research/2026-12-14-schema17-upgrade), and [CLI reference](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/cli.md). The tagged notes retain their pre-publication wording as historical evidence.
+- [Engine release notes](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.1/docs/releases/0.18.1.md)
+- SQLite schema 17 and the 20-tool MCP contract are unchanged; stop old writers and verify a backup before upgrading, and do not downgrade a migrated database.
 
 ## Historical release snapshot (2026-11-18)
 
