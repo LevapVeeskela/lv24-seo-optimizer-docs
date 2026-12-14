@@ -5,6 +5,8 @@ description: 安装 cron、systemd 或 Task Scheduler 任务，投递 email 与 
 
 # 自动化与投递
 
+**版本范围（2026-12-14）。** 引擎 [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) 已发布；桌面版已发布版本为 [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)（内置引擎 0.15.3）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs)。
+
 没有守护进程。调度交给主机调度器；工具提供生成器和 `--print` 模式，未经确认不会写入任何内容。同一条报告流水线可从 cron、systemd、Task Scheduler 或 CI 任务运行。
 
 相关页面：[报告与差异](/zh/reports/)、[数据源与配额](/zh/providers/)、[抓取与审计](/zh/crawl/)、[MCP 与智能体技能](/zh/mcp/)。

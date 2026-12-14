@@ -88,15 +88,15 @@ per-build data script external so it never needs a hash.
   old `root.prev-*` only after verification.
 - Production is the containerized `lv24-city-edge-nginx`; follow `deploy/vps-edge.md`, not a host
   nginx install.
-- Never publish a page that claims a product version newer than the `_source/` snapshot.
+- Never publish a release claim without an immutable versioned source snapshot and verified publication evidence.
 
 ## Gotchas
 
 - **`docs/` is the VitePress content root.** A `docs/README.md` would be validated as a public page
   (frontmatter, sidebar route, ru/zh parity) and would break `node scripts/check.mjs`. The maintainer
   index therefore lives at [`DOCS.md`](DOCS.md). Do not "fix" this by excluding files in the gate.
-- `_source/` is one patch behind current products by design: snapshot engine `0.15.2` / desktop
-  `0.9.8`; current products engine `0.15.4` / desktop `0.9.9`. State both when versions matter.
+- `_source/` is a historical guide baseline: snapshot engine `0.15.2` / desktop
+  `0.9.8`; current products engine `0.18.0` / desktop `0.9.9`. State both when versions matter.
 - Old release pages describe their release, not current behavior. Do not rewrite history.
 - Windows checkouts may use CRLF; the gate normalizes line endings, but keep committed files LF.
 - Node >= 20 is required by `engines`; `npm ci` needs the committed lockfile.
@@ -114,3 +114,5 @@ that publishes it.
 - Engine repo: <https://github.com/LevapVeeskela/lv24-seo-optimizer>
 - Desktop repo: <https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop>
 - Deploy runbook: [`deploy/README.md`](deploy/README.md) · edge: [`deploy/vps-edge.md`](deploy/vps-edge.md)
+
+The 2026-12-14 release supplement preserves the original guide baseline and adds exact tagged sources for engine 0.18.0 / Desktop 0.9.9. See [snapshot provenance](_source/README.md). The portal release page distinguishes published distributions from candidates; it does not assert that all older walkthroughs have been rewritten.

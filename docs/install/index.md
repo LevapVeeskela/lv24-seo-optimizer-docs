@@ -5,6 +5,8 @@ description: Install the lv24-seo engine with uv, pipx, pip or npx, set up token
 
 # Install
 
+**Version scope (2026-12-14).** Engine [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) is published; Desktop [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) remains the published desktop release (bundled engine 0.15.3). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs).
+
 There are two install paths: the Python engine (`lv24-seo`) and the optional desktop shell. The npm package is a launcher for the same engine, not a second implementation.
 
 | Path | Best for | Command |
@@ -82,13 +84,13 @@ GSC also accepts a service account. Set `providers.gsc.service_account_file` to 
 
 ## Desktop install matrix
 
-Desktop `0.9.8` is the current release and bundles `lv24-seo 0.15.2`; it requires engine `0.15.2` or newer, so an installed `0.15.0` engine is incompatible. Download the assets from the project's Releases page; `SHA256SUMS.txt` covers every published asset.
+Desktop `0.9.9` is the current release and bundles `lv24-seo 0.15.3`; it requires engine `0.15.3` or newer, so an installed `0.15.0` engine is incompatible. Download the assets from the project's Releases page; `SHA256SUMS.txt` covers every published asset.
 
 | Platform | Assets | Auto-update |
 |---|---|---|
-| Windows 10/11 x64 | NSIS `LV24.SEO.Optimizer_0.9.8_x64-setup.exe` (+ `.sig`), portable `LV24-SEO-Optimizer_0.9.8_x64-portable.zip` (+ `.zip.sha256`) | NSIS only; portable is manual |
-| Linux x64 | `LV24.SEO.Optimizer_0.9.8_amd64.AppImage` (+ `.AppImage.sig`), `LV24.SEO.Optimizer_0.9.8_amd64.deb`, `LV24.SEO.Optimizer-0.9.8-1.x86_64.rpm` | AppImage only; deb/rpm are manual |
-| macOS 13+ arm64/x64 | `LV24.SEO.Optimizer_0.9.8_aarch64.dmg` / `LV24.SEO.Optimizer_0.9.8_x64.dmg` for first install, `LV24.SEO.Optimizer_0.9.8_aarch64.app.tar.gz` / `LV24.SEO.Optimizer_0.9.8_x64.app.tar.gz` (+ `.sig`) for updates | `.app` only; DMG is the first install |
+| Windows 10/11 x64 | NSIS `LV24.SEO.Optimizer_0.9.9_x64-setup.exe` (+ `.sig`), portable `LV24-SEO-Optimizer_0.9.9_x64-portable.zip` (+ `.zip.sha256`) | NSIS only; portable is manual |
+| Linux x64 | `LV24.SEO.Optimizer_0.9.9_amd64.AppImage` (+ `.AppImage.sig`), `LV24.SEO.Optimizer_0.9.9_amd64.deb`, `LV24.SEO.Optimizer-0.9.9-1.x86_64.rpm` | AppImage only; deb/rpm are manual |
+| macOS 13+ arm64/x64 | `LV24.SEO.Optimizer_0.9.9_aarch64.dmg` / `LV24.SEO.Optimizer_0.9.9_x64.dmg` for first install, `LV24.SEO.Optimizer_0.9.9_aarch64.app.tar.gz` / `LV24.SEO.Optimizer_0.9.9_x64.app.tar.gz` (+ `.sig`) for updates | `.app` only; DMG is the first install |
 
 Engine `0.15.2` adds an `access` summary per provider to `auth status` (`service_account`, `token`, `oauth`, `none`), separate from the optional OAuth object. It keeps the 0.15.1 placeholder client-id guard, the 0.15.0 rule packs (34 rules), 25 CLI commands, 12 MCP tools and schema v5. The desktop `0.9.8` bundles engine `0.15.2` and `MIN_ENGINE_VERSION` `0.15.2`; the Connected badge uses data access, OAuth stays optional, and Connect remains disabled until a real client is configured. The [release notes](/release/) list the limits.
 
