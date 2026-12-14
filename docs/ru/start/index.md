@@ -5,7 +5,7 @@ description: Что такое LV24 SEO Optimizer и путь за пять ми
 
 # Быстрый старт
 
-**Версии (2026-12-14).** Движок [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) опубликован; актуальный опубликованный Desktop — [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) (встроенный движок 0.15.3). Подробное руководство ниже первоначально проверено на движке 0.15.2 / Desktop 0.9.8. Новые возможности и условия безопасного обновления описаны в [релизах](/ru/release/) и [документации тега](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs).
+**Версии (2026-12-15).** Движок [0.18.1](https://pypi.org/project/lv24-seo/0.18.1/) опубликован; актуальный опубликованный Desktop — [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) (встроенный движок 0.15.3). Подробное руководство ниже первоначально проверено на движке 0.15.2 / Desktop 0.9.8. Новые возможности и условия безопасного обновления описаны в [релизах](/ru/release/) и [документации тега](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.1/docs).
 
 LV24 SEO Optimizer — SEO-контур управления с приоритетом бесплатных источников для людей и AI-агентов. Он собирает Google Search Console, Яндекс.Вебмастер, Яндекс.Метрику, Bing/IndexNow, Chrome UX Report и PageSpeed Insights в одну нормализованную историю, добавляет ограниченный технический обход вашего сайта и превращает результат в недельные отчёты, команды CLI, MCP-инструменты и навыки агентов.
 

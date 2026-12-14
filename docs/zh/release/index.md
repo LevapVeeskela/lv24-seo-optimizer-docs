@@ -1,18 +1,16 @@
 ---
 title: 发行与更新
-description: 已验证的引擎 0.18.0 发布、桌面版 0.9.9、安全升级及历史发布说明。
+description: 已验证的引擎 0.18.1 发布、桌面版 0.9.9、安全升级及历史发布说明。
 ---
 
 # 发行与更新
 
-## 已验证的发布状态（2026-12-14）
+## 已验证的发布状态（2026-12-15）
 
-引擎 **0.18.0** 已在 [PyPI](https://pypi.org/project/lv24-seo/0.18.0/) 和 MCP Registry 发布。wheel 与 sdist 的摘要与[发布工作流](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49330045717)验证的制品一致。[npm 启动器 0.18.0](https://www.npmjs.com/package/@lv24/seo/v/0.18.0) 已发布；注册表 SHA-512 与[恢复工作流 49342963279](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49342963279)使用的原始合格归档一致。参见 [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.0)。桌面版 **0.9.9** 可从 [GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) 下载；0.10.0 仍为候选版，安装包尚未发布。
+引擎 **0.18.1** 已在 [PyPI](https://pypi.org/project/lv24-seo/0.18.1/)、[npm](https://www.npmjs.com/package/@lv24/seo/v/0.18.1) 和 MCP Registry 发布。制品已与标签 `v0.18.1`（`dfbe018a8`）的[发布工作流](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49411678327)核对。参见 [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.1)。桌面版 **0.9.9** 仍为已发布的桌面版本（[GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)），内置引擎 **0.15.3**；0.10.0 尚未发布。
 
-- SQLite schema 17 增加受保护的抓取任务标识、运行关联、进度与恢复。升级前停止旧写入进程并验证备份。合成数据的 12 到 17 迁移及独立旧模式恢复均通过；不要原地降级已迁移数据库。
-- 证据图、有界检索与 ANN、隔离 Chromium 离线重放、实验归档和经同意的类型化模型评审均为可选功能。统计或模型证据不授权自动操作。
-- 引擎标签包含 20 个 MCP 工具，其中包括七个任务管理操作和证据分析。本地状态写入不同于供应商写入；供应商操作仍须确认。
-- 参阅[发布说明](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/releases/0.18.0.md)、[迁移证据](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs/research/2026-12-14-schema17-upgrade)及 [CLI 参考](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/cli.md)。标签内说明保留发布前的原始措辞。
+- [引擎发布说明](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.1/docs/releases/0.18.1.md)
+- SQLite schema 17 与 20 个 MCP 工具契约保持不变；升级前请停止旧写入进程并验证备份，不要降级已迁移的数据库。
 
 ## 历史发布快照（2026-11-18）
 

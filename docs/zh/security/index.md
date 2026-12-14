@@ -5,7 +5,7 @@ description: LV24 SEO Optimizer 的威胁模型、密钥处理、写入门禁、
 
 # 安全与隐私
 
-**版本范围（2026-12-14）。** 引擎 [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) 已发布；桌面版已发布版本为 [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)（内置引擎 0.15.3）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs)。
+**版本范围（2026-12-15）。** 引擎 [0.18.1](https://pypi.org/project/lv24-seo/0.18.1/) 已发布；桌面版已发布版本为 [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)（内置引擎 0.15.3）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.1/docs)。
 
 LV24 SEO Optimizer 以本地为先。引擎（`lv24-seo 0.15.2`）负责数据源、抓取、存储和报告；
 桌面应用（`0.9.8`）只是引擎之上的界面和进程外壳，不重新实现数据源客户端，也不代理

@@ -1,18 +1,16 @@
 ---
 title: Релизы и обновления
-description: Проверенный релиз движка 0.18.0, Desktop 0.9.9, безопасное обновление и история релизов.
+description: Проверенный релиз движка 0.18.1, Desktop 0.9.9, безопасное обновление и история релизов.
 ---
 
 # Релизы и обновления
 
-## Проверенный статус релизов (2026-12-14)
+## Проверенный статус релизов (2026-12-15)
 
-Движок **0.18.0** доступен на [PyPI](https://pypi.org/project/lv24-seo/0.18.0/) и в MCP Registry. Хеши wheel и sdist совпадают с квалифицированными артефактами [релизного workflow](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49330045717). [npm-лаунчер 0.18.0](https://www.npmjs.com/package/@lv24/seo/v/0.18.0) также опубликован: SHA-512 в реестре совпал с исходным квалифицированным архивом из [прогона восстановления 49342963279](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49342963279). См. [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.0). Desktop **0.9.9** доступен в [GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9); 0.10.0 — кандидат, установщик ещё не опубликован.
+Движок **0.18.1** опубликован на [PyPI](https://pypi.org/project/lv24-seo/0.18.1/), [npm](https://www.npmjs.com/package/@lv24/seo/v/0.18.1) и в MCP Registry. Артефакты сверены с [релизным workflow](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49411678327) для тега `v0.18.1` (`dfbe018a8`). См. [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.1). Desktop **0.9.9** остаётся опубликованным релизом Desktop ([GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)) и включает движок **0.15.3**; 0.10.0 ещё не опубликован.
 
-- SQLite schema 17 добавляет защищённую идентификацию заданий обхода, связь с запуском, прогресс и восстановление. До обновления остановите старые процессы записи и проверьте резервную копию. Синтетическая миграция 12 → 17 и отдельное восстановление старой схемы прошли; не понижайте схему мигрированной базы.
-- Графы доказательств, ограниченный поиск и ANN, изолированный офлайн-реплей Chromium, архив экспериментов и типизированное ревью моделей по согласию остаются опциональными. Результаты статистики и моделей не разрешают автоматических действий.
-- В теге движка 20 MCP-инструментов, включая семь операций управляемых заданий и анализ доказательств. Запись локального состояния и действия провайдера различаются; подтверждение действий провайдера обязательно.
-- См. [примечания к релизу](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/releases/0.18.0.md), [проверку миграции](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs/research/2026-12-14-schema17-upgrade) и [справочник CLI](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/cli.md). Текст примечаний в теге сохранён в исходном предрелизном виде.
+- [Примечания к релизу движка](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.1/docs/releases/0.18.1.md)
+- SQLite schema 17 и контракт из 20 MCP-инструментов не меняются; остановите старые процессы записи и проверьте резервную копию перед обновлением; не понижайте версию мигрированной базы.
 
 ## Исторический снимок релизов (2026-11-18)
 

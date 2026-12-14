@@ -76,7 +76,7 @@ function surfaces(texts: [string, string, string, string]): SurfaceCard[] {
 }
 
 const en: HomeCopy = {
-  eyebrow: 'LV24 SEO Optimizer · Documentation · engine 0.18.0 · desktop 0.9.9',
+  eyebrow: 'LV24 SEO Optimizer · Documentation · engine 0.18.1 · desktop 0.9.9',
   title: 'SEO audits and weekly reports from Search Console, Yandex, Bing, CrUX and PSI',
   lead: 'One Python engine for search analytics, crawl audits, weekly reports and delivery — run it from the CLI, expose it to agents over MCP, schedule it, or open the desktop app. Free providers first, read-only by default.',
   ctaStart: 'Start in 5 minutes',
@@ -146,7 +146,7 @@ const en: HomeCopy = {
 };
 
 const ru: HomeCopy = {
-  eyebrow: 'LV24 SEO Optimizer · Документация · движок 0.18.0 · приложение 0.9.9',
+  eyebrow: 'LV24 SEO Optimizer · Документация · движок 0.18.1 · приложение 0.9.9',
   title: 'SEO-аудиты и недельные отчёты из Search Console, Яндекса, Bing, CrUX и PSI',
   lead: 'Один Python-движок для поисковой аналитики, обхода и аудита сайта, недельных отчётов и доставки — запускайте из CLI, подключайте к агентам через MCP, ставьте в расписание или открывайте приложение. Сначала бесплатные источники, по умолчанию только чтение.',
   ctaStart: 'Начать за 5 минут',
@@ -220,7 +220,7 @@ const ru: HomeCopy = {
 };
 
 const zh: HomeCopy = {
-  eyebrow: 'LV24 SEO Optimizer · 文档 · 引擎 0.18.0 · 桌面应用 0.9.9',
+  eyebrow: 'LV24 SEO Optimizer · 文档 · 引擎 0.18.1 · 桌面应用 0.9.9',
   title: '来自 Search Console、Yandex、Bing、CrUX 和 PSI 的 SEO 审计与周报',
   lead: '一个 Python 引擎完成搜索分析、抓取审计、周报与投递——可通过 CLI 运行、通过 MCP 交给智能体、加入定时任务，或打开桌面应用。优先使用免费数据源，默认只读。',
   ctaStart: '5 分钟上手',

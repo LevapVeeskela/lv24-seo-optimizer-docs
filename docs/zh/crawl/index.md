@@ -5,7 +5,7 @@ description: 遵守 robots.txt 的抓取、站点地图发现、链接图与规�
 
 # 抓取与审计
 
-**版本范围（2026-12-14）。** 引擎 [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) 已发布；桌面版已发布版本为 [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)（内置引擎 0.15.3）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs)。
+**版本范围（2026-12-15）。** 引擎 [0.18.1](https://pypi.org/project/lv24-seo/0.18.1/) 已发布；桌面版已发布版本为 [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)（内置引擎 0.15.3）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.1/docs)。
 
 抓取是工具自己的证据来源。它使用串行 `httpx` 抓取器和标准库 HTML 解析器，遵守 `robots.txt`，按广度优先跟随同源链接，运行全部规则，并在配置了存储时把页面和问题写入 SQLite。
 
