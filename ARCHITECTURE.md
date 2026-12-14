@@ -152,12 +152,11 @@ There are two verified version sets, and they must never be mixed:
 | Set | Engine | Desktop | Date |
 |---|---|---|---|
 | Documented snapshot (`_source/`) | `0.15.2` | `0.9.8` | 2026-11-18 |
-| Current products (product repos) | `0.15.4` | `0.9.9` | 2026-11-20 |
+| Verified published versions | `0.18.0` | `0.9.9` | 2026-12-14 |
 
-The site pages describe the snapshot; the README states both sets and the snapshot date. A product
+The historical walkthroughs describe the baseline snapshot; a versioned release supplement documents verified later releases. the README states both sets and the snapshot date. A product
 patch release does not automatically update the site: refreshing `_source/`, `MAP.md`, the affected
-pages in all three locales and the snapshot table is a deliberate change with its own review. Until
-that change lands, the site is one patch behind by design, and no page may claim the newer version.
+pages in all three locales and the snapshot table is a deliberate change with its own review. Until the corresponding walkthrough refresh lands, its original version scope must remain explicit.
 
 ## 10. Invariants and failure modes
 
@@ -197,3 +196,5 @@ that change lands, the site is one patch behind by design, and no page may claim
 - Deploy runbooks: [`deploy/README.md`](deploy/README.md) · [`deploy/vps-edge.md`](deploy/vps-edge.md).
 - Agent rules: [`AGENTS.md`](AGENTS.md). Company Brain is intentionally disabled for this repo (it
   is not registered); decisions live in the two product repositories.
+
+The 2026-12-14 release supplement preserves the original guide baseline and adds exact tagged sources for engine 0.18.0 / Desktop 0.9.9. See [snapshot provenance](_source/README.md). The portal release page distinguishes published distributions from candidates; it does not assert that all older walkthroughs have been rewritten.

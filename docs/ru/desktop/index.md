@@ -5,6 +5,8 @@ description: Что добавляет настольная оболочка LV2
 
 # Настольное приложение
 
+**Версии (2026-12-14).** Движок [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) опубликован; актуальный опубликованный Desktop — [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) (встроенный движок 0.15.3). Подробное руководство ниже первоначально проверено на движке 0.15.2 / Desktop 0.9.8. Новые возможности и условия безопасного обновления описаны в [релизах](/ru/release/) и [документации тега](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs).
+
 LV24 SEO Optimizer Desktop — локальная офлайн-оболочка Tauri v2 вокруг движка `lv24-seo`. Python CLI остаётся основным движком: он отвечает за клиенты провайдеров, правила обхода, анализ, сборку отчётов и доставку. Приложение добавляет React-интерфейс и мост к процессам на Rust, а не вторую реализацию SEO.
 
 Релиз `0.9.8` включает `lv24-seo 0.15.2` как сайдкар PyInstaller onedir и использует сводку доступа к данным для бейджа Connected, поэтому сохранённые токены и сервисный аккаунт GSC показываются Connected, а OAuth остаётся необязательным. Он сохраняет готовность OAuth в карточке Connect и карточку Indexing automation только для чтения. Он сохраняет карточку OAuth Connect, экран Diagnostics только для чтения, карточки индексации Bing, действия sitemap, IndexNow и Site Scan и посессионный секрет записи. Он требует движок `0.15.1` или новее (`MIN_ENGINE_VERSION`), поэтому установленный движок `0.15.1` считается несовместимым. OAuth-токены хранит движок в связке ключей ОС; приложение никогда не получает, не отображает и не логирует их. Карточка Indexing automation рендерит `indexing status`, `indexing history` и `schedule status` и не имеет записи, подтверждения или `--allow-write`. Здесь нет облачного аккаунта, телеметрии, локального HTTP API и парсинга выдачи. Приложение общается с движком через фиксированный мост к дочернему процессу с белым списком команд.
@@ -40,12 +42,12 @@ lv24-seo report weekly --days 7 --lag-days 2 --json
 
 | Пакет | Как устанавливается | Обновление в приложении |
 |---|---|---|
-| Windows NSIS | `LV24.SEO.Optimizer_0.9.8_x64-setup.exe` | Да |
-| Windows portable ZIP | `LV24-SEO-Optimizer_0.9.8_x64-portable.zip`; распакуйте всю папку и запустите `lv24-seo-desktop.exe` | Нет |
-| Linux AppImage | `LV24.SEO.Optimizer_0.9.8_amd64.AppImage`; `chmod +x` и запуск | Да |
-| Linux deb | `LV24.SEO.Optimizer_0.9.8_amd64.deb`; `sudo apt install ./*_amd64.deb` | Нет |
-| Linux rpm | `LV24.SEO.Optimizer-0.9.8-1.x86_64.rpm`; `sudo dnf install ./*_amd64.rpm` | Нет |
-| macOS `.app` из DMG | `LV24.SEO.Optimizer_0.9.8_aarch64.dmg` или `LV24.SEO.Optimizer_0.9.8_x64.dmg`; перетащите в Applications | Да |
+| Windows NSIS | `LV24.SEO.Optimizer_0.9.9_x64-setup.exe` | Да |
+| Windows portable ZIP | `LV24-SEO-Optimizer_0.9.9_x64-portable.zip`; распакуйте всю папку и запустите `lv24-seo-desktop.exe` | Нет |
+| Linux AppImage | `LV24.SEO.Optimizer_0.9.9_amd64.AppImage`; `chmod +x` и запуск | Да |
+| Linux deb | `LV24.SEO.Optimizer_0.9.9_amd64.deb`; `sudo apt install ./*_amd64.deb` | Нет |
+| Linux rpm | `LV24.SEO.Optimizer-0.9.9-1.x86_64.rpm`; `sudo dnf install ./*_amd64.rpm` | Нет |
+| macOS `.app` из DMG | `LV24.SEO.Optimizer_0.9.9_aarch64.dmg` или `LV24.SEO.Optimizer_0.9.9_x64.dmg`; перетащите в Applications | Да |
 | MSI | Не производится этим проектом | Нет |
 
 Windows требует Windows 10/11 x64 и WebView2. Linux только x64 и собран на Ubuntu 22.04 с базой glibc 2.35. macOS требует 13 или новее; используйте arm64 DMG на Apple silicon и x64 DMG на Intel. Пакеты ОС не подписаны или подписаны ad-hoc, поэтому предупреждения SmartScreen и Gatekeeper ожидаемы. Перед запуском установщика сверьте `SHA256SUMS.txt`.

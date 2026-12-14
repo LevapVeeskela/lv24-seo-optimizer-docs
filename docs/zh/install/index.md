@@ -5,6 +5,8 @@ description: 使用 uv、pipx、pip 或 npx 安装 lv24-seo 引擎，设置 toke
 
 # 安装
 
+**版本范围（2026-12-14）。** 引擎 [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) 已发布；桌面版已发布版本为 [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)（内置引擎 0.15.3）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs)。
+
 有两条安装路径：Python 引擎（`lv24-seo`）和可选的桌面外壳。npm 包是同一引擎的启动器，不是第二套实现。
 
 | 路径 | 适合 | 命令 |
@@ -82,13 +84,13 @@ GSC 也可以使用服务账号。把 `providers.gsc.service_account_file` 设�
 
 ## 桌面安装矩阵
 
-桌面端 `0.9.8` 是当前版本，内置 `lv24-seo 0.15.2`；它要求引擎 `0.15.2` 或更新，因此已安装的 `0.15.1` 引擎不兼容。从项目的 Releases 页面下载资源文件；`SHA256SUMS.txt` 覆盖所有已发布资源。
+桌面端 `0.9.9` 是当前版本，内置 `lv24-seo 0.15.3`；它要求引擎 `0.15.3` 或更新，因此已安装的 `0.15.1` 引擎不兼容。从项目的 Releases 页面下载资源文件；`SHA256SUMS.txt` 覆盖所有已发布资源。
 
 | 平台 | 文件 | 自动更新 |
 |---|---|---|
-| Windows 10/11 x64 | NSIS `LV24.SEO.Optimizer_0.9.8_x64-setup.exe`（+ `.sig`）、便携包 `LV24-SEO-Optimizer_0.9.8_x64-portable.zip`（+ `.zip.sha256`） | 仅 NSIS；便携包手动更新 |
-| Linux x64 | `LV24.SEO.Optimizer_0.9.8_amd64.AppImage`（+ `.AppImage.sig`）、`LV24.SEO.Optimizer_0.9.8_amd64.deb`、`LV24.SEO.Optimizer-0.9.8-1.x86_64.rpm` | 仅 AppImage；deb/rpm 手动更新 |
-| macOS 13+ arm64/x64 | 首次安装用 `LV24.SEO.Optimizer_0.9.8_aarch64.dmg` / `LV24.SEO.Optimizer_0.9.8_x64.dmg`，更新用 `LV24.SEO.Optimizer_0.9.8_aarch64.app.tar.gz` / `LV24.SEO.Optimizer_0.9.8_x64.app.tar.gz`（+ `.sig`） | 仅 `.app`；DMG 用于首次安装 |
+| Windows 10/11 x64 | NSIS `LV24.SEO.Optimizer_0.9.9_x64-setup.exe`（+ `.sig`）、便携包 `LV24-SEO-Optimizer_0.9.9_x64-portable.zip`（+ `.zip.sha256`） | 仅 NSIS；便携包手动更新 |
+| Linux x64 | `LV24.SEO.Optimizer_0.9.9_amd64.AppImage`（+ `.AppImage.sig`）、`LV24.SEO.Optimizer_0.9.9_amd64.deb`、`LV24.SEO.Optimizer-0.9.9-1.x86_64.rpm` | 仅 AppImage；deb/rpm 手动更新 |
+| macOS 13+ arm64/x64 | 首次安装用 `LV24.SEO.Optimizer_0.9.9_aarch64.dmg` / `LV24.SEO.Optimizer_0.9.9_x64.dmg`，更新用 `LV24.SEO.Optimizer_0.9.9_aarch64.app.tar.gz` / `LV24.SEO.Optimizer_0.9.9_x64.app.tar.gz`（+ `.sig`） | 仅 `.app`；DMG 用于首次安装 |
 
 引擎 `0.15.2` 在 `auth status` 中为每个数据源增加 `access` 摘要（`service_account`、`token`、`oauth`、`none`），与可选 OAuth 分开。它保留 0.15.1 的占位 client-id 防护、0.15.0 的四个规则包（34 条规则）、25 个 CLI 命令、12 个 MCP 工具和模式 v5。桌面 `0.9.8` 捆绑引擎 `0.15.2` 和 `MIN_ENGINE_VERSION` `0.15.2`；Connected 徽章使用数据访问，OAuth 仍为可选，在配置真实客户端前 Connect 保持禁用。限制见[发行说明](/zh/release/)。
 

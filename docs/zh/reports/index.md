@@ -5,9 +5,21 @@ description: 生成周报、比较已保存的快照、读取限制，并投递�
 
 # 报告、差异与投递
 
+**版本范围（2026-12-14）。** 引擎 [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) 已发布；桌面版已发布版本为 [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)（内置引擎 0.15.3）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs)。
+
 引擎有两个读取面。`stats` 是按提供商汇总的仪表盘快照；`report weekly` 组合摘要、保存快照并可投递。两者使用相同的时区窗口和相同的诚实性字段。
 
 相关页面：[数据源与配额](/zh/providers/)、[抓取与审计](/zh/crawl/)、[自动化与投递](/zh/automation/)、[MCP 与智能体技能](/zh/mcp/)。
+
+## 证据优先分析（0.18.0）
+
+证据图使用两个明确的抓取运行并保留有界来源信息。知识索引、语义向量与 ANN 均为可选功能；默认使用精确检索。实验归档绑定协议与结果摘要。调用方指定的共同冲击界限是条件假设，并非独立性或因果关系的证明。技术验证与流量效果估计分开。
+
+```bash
+lv24-seo report evidence-graph --previous-run 12 --current-run 13 --url https://example.com/a --depth 2 --limit 30 --strict --json
+```
+
+使用实际工作区中的已保存运行 ID。参阅[证据图](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/guides/evidence-graph.md)、[检索](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/guides/knowledge-index.md)及[实验](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/guides/seo-experiments.md)。
 
 ## `stats` 与 `report weekly`
 

@@ -5,6 +5,10 @@ description: Двенадцать инструментов MCP, три ресу�
 
 # MCP и навыки агентов
 
+**Версии (2026-12-14).** Движок [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) опубликован; актуальный опубликованный Desktop — [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) (встроенный движок 0.15.3). Подробное руководство ниже первоначально проверено на движке 0.15.2 / Desktop 0.9.8. Новые возможности и условия безопасного обновления описаны в [релизах](/ru/release/) и [документации тега](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs).
+
+**Дополнения движка 0.18.0.** Опубликовано 20 инструментов: исходные двенадцать, `seo_evidence_analysis` и `seo_job_start`, `seo_job_run`, `seo_job_list`, `seo_job_status`, `seo_job_cancel`, `seo_job_recover_inspect`, `seo_job_recover_failed`. Восстановление заданий защищено отдельными проверками; нельзя считать, что прерванный запуск безопасно повторять автоматически. Используйте [точный справочник](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/mcp.md) и [сгенерированные схемы](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/schemas/tools.json).
+
 MCP-сервер предоставляет небольшую, продуманную поверхность: 12 инструментов, 3 ресурса и 3 промпта. Реестр инструментов — единственный источник истины; JSON-схемы, справка CLI и `schemas/tools.json` генерируются из него и никогда не редактируются вручную.
 
 См. также: [Отчёты и диффы](/ru/reports/), [Источники данных и квоты](/ru/providers/), [Обход и аудит](/ru/crawl/), [Автоматизация и доставка](/ru/automation/).

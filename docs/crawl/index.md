@@ -5,9 +5,22 @@ description: Run a robots-respecting crawl, discover sitemaps, inspect the link 
 
 # Crawl and technical audit
 
+**Version scope (2026-12-14).** Engine [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) is published; Desktop [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) remains the published desktop release (bundled engine 0.15.3). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs).
+
 The crawl is the tool's own evidence. It uses a serial `httpx` fetcher over the standard-library HTML parser, respects `robots.txt`, follows same-origin links breadth-first, runs every rule and stores pages and issues in SQLite when a store is configured.
 
 Related: [Data sources and quotas](/providers/), [Reports and diffs](/reports/), [Automation and delivery](/automation/), [MCP and agent skills](/mcp/).
+
+## Managed crawling and isolated replay (0.18.0)
+
+Managed jobs separate queueing from execution. `job start` records an identity; `job run` requires the exact original inputs and `--allow-network`. Inspect with `job list` and `job status`, cancel from a separate process. A lease timeout is not proof that the worker stopped; a run link is not proof of full coverage.
+
+```bash
+lv24-seo job list --limit 50 --config seo.toml --json
+lv24-seo job recover-inspect 1 --config seo.toml --json
+```
+
+The isolated offline Chromium replay consumes an explicitly approved manifest and exact resource hashes, with no browser-network fallback. Successful strict replay is intentionally partial (exit 5); Windows and macOS native browser replay are not qualified. See the [execution ledger](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/plans/2026-12-11-persistent-execution-ledger.md) and [replay reference](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/cli.md).
 
 ## Run a crawl
 

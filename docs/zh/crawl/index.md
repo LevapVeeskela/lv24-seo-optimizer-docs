@@ -5,9 +5,22 @@ description: 遵守 robots.txt 的抓取、站点地图发现、链接图与规�
 
 # 抓取与审计
 
+**版本范围（2026-12-14）。** 引擎 [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) 已发布；桌面版已发布版本为 [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)（内置引擎 0.15.3）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs)。
+
 抓取是工具自己的证据来源。它使用串行 `httpx` 抓取器和标准库 HTML 解析器，遵守 `robots.txt`，按广度优先跟随同源链接，运行全部规则，并在配置了存储时把页面和问题写入 SQLite。
 
 相关页面：[数据源与配额](/zh/providers/)、[报告与差异](/zh/reports/)、[自动化与投递](/zh/automation/)、[MCP 与智能体技能](/zh/mcp/)。
+
+## 托管抓取与隔离重放（0.18.0）
+
+托管任务将入队与执行分开。`job start` 记录任务标识；`job run` 要求完全相同的原始输入和 `--allow-network`。使用 `job list` 与 `job status` 检查状态，从独立进程取消任务。租约过期并不证明工作进程已停止；运行关联并不证明覆盖完整。
+
+```bash
+lv24-seo job list --limit 50 --config seo.toml --json
+lv24-seo job recover-inspect 1 --config seo.toml --json
+```
+
+隔离 Chromium 离线重放使用明确批准的清单和精确资源摘要，不回退到浏览器网络。成功的严格重放仍故意标记为部分结果（退出码 5）；Windows/macOS 原生浏览器重放尚未验证。参阅[执行账本](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/plans/2026-12-11-persistent-execution-ledger.md)与[重放参考](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/cli.md)。
 
 ## 运行抓取
 

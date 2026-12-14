@@ -5,6 +5,10 @@ description: Twelve MCP tools, three resources, three prompts, transports, clien
 
 # MCP and agent skills
 
+**Version scope (2026-12-14).** Engine [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) is published; Desktop [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) remains the published desktop release (bundled engine 0.15.3). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs).
+
+**Engine 0.18.0 additions.** The published tool inventory is 20: the original twelve plus `seo_evidence_analysis` and `seo_job_start`, `seo_job_run`, `seo_job_list`, `seo_job_status`, `seo_job_cancel`, `seo_job_recover_inspect`, `seo_job_recover_failed`. Job recovery is explicitly guarded; never assume a failed or interrupted run can be replayed safely. Use the [exact tool reference](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/mcp.md) and [generated schemas](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/schemas/tools.json).
+
 The MCP server exposes a small, opinionated surface: 12 tools, 3 resources and 3 prompts. The tool registry is the single source of truth; JSON schemas, CLI help and `schemas/tools.json` are generated from it and must never be edited by hand.
 
 Related: [Reports and diffs](/reports/), [Data sources and quotas](/providers/), [Crawl and audit](/crawl/), [Automation and delivery](/automation/).

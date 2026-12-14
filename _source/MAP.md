@@ -70,6 +70,14 @@ to site routes.
 | `desktop-releases-0.2.1.md` | `/release/` | Desktop 0.2.1 patch notes: Metrika token and shared CLI keychain. |
 | `desktop-releases-0.2.0.md` | `/release/` | Desktop 0.2.0 release notes, kept for the first multi-platform release. |
 
+| `engine-0.18.0-README.md` | `/`, `/start/`, `/install/` | Immutable tagged release supplement; earlier guide snapshot retained. |
+| `engine-0.18.0-cli.md` | `/reference/cli/`, `/reports/`, `/crawl/` | Immutable tagged release supplement; earlier guide snapshot retained. |
+| `engine-0.18.0-mcp.md` | `/mcp/` | Immutable tagged release supplement; earlier guide snapshot retained. |
+| `engine-0.18.0-release.md` | `/release/` | Immutable tagged release supplement; earlier guide snapshot retained. |
+| `engine-0.18.0-architecture.md` | `/architecture/` | Immutable tagged release supplement; earlier guide snapshot retained. |
+| `engine-0.18.0-security.md` | `/security/` | Immutable tagged release supplement; earlier guide snapshot retained. |
+| `desktop-0.9.9-release.md` | `/desktop/`, `/install/`, `/release/` | Immutable tagged release supplement; earlier guide snapshot retained. |
+
 ## Known source tensions
 
 - The engine `SECURITY.md` supported-versions line still says 0.2.x; the

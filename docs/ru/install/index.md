@@ -5,6 +5,8 @@ description: Установка движка lv24-seo через uv, pipx, pip �
 
 # Установка
 
+**Версии (2026-12-14).** Движок [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) опубликован; актуальный опубликованный Desktop — [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) (встроенный движок 0.15.3). Подробное руководство ниже первоначально проверено на движке 0.15.2 / Desktop 0.9.8. Новые возможности и условия безопасного обновления описаны в [релизах](/ru/release/) и [документации тега](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs).
+
 Есть два пути установки: Python-движок (`lv24-seo`) и необязательная настольная оболочка. Пакет npm — лаунчер того же движка, а не вторая реализация.
 
 | Путь | Кому подходит | Команда |
@@ -82,13 +84,13 @@ GSC также принимает сервисный аккаунт. Задай�
 
 ## Матрица установки приложения
 
-Настольное приложение `0.9.8` — текущий релиз с движком `lv24-seo 0.15.2`; оно требует движок `0.15.2` или новее, поэтому установленный движок `0.15.0` несовместим. Скачивайте файлы со страницы релизов проекта; `SHA256SUMS.txt` покрывает все опубликованные файлы.
+Настольное приложение `0.9.9` — текущий релиз с движком `lv24-seo 0.15.3`; оно требует движок `0.15.3` или новее, поэтому установленный движок `0.15.0` несовместим. Скачивайте файлы со страницы релизов проекта; `SHA256SUMS.txt` покрывает все опубликованные файлы.
 
 | Платформа | Файлы | Автообновление |
 |---|---|---|
-| Windows 10/11 x64 | NSIS `LV24.SEO.Optimizer_0.9.8_x64-setup.exe` (+ `.sig`), portable `LV24-SEO-Optimizer_0.9.8_x64-portable.zip` (+ `.zip.sha256`) | Только NSIS; portable вручную |
-| Linux x64 | `LV24.SEO.Optimizer_0.9.8_amd64.AppImage` (+ `.AppImage.sig`), `LV24.SEO.Optimizer_0.9.8_amd64.deb`, `LV24.SEO.Optimizer-0.9.8-1.x86_64.rpm` | Только AppImage; deb/rpm вручную |
-| macOS 13+ arm64/x64 | `LV24.SEO.Optimizer_0.9.8_aarch64.dmg` / `LV24.SEO.Optimizer_0.9.8_x64.dmg` для первой установки, `LV24.SEO.Optimizer_0.9.8_aarch64.app.tar.gz` / `LV24.SEO.Optimizer_0.9.8_x64.app.tar.gz` (+ `.sig`) для обновлений | Только `.app`; DMG — первая установка |
+| Windows 10/11 x64 | NSIS `LV24.SEO.Optimizer_0.9.9_x64-setup.exe` (+ `.sig`), portable `LV24-SEO-Optimizer_0.9.9_x64-portable.zip` (+ `.zip.sha256`) | Только NSIS; portable вручную |
+| Linux x64 | `LV24.SEO.Optimizer_0.9.9_amd64.AppImage` (+ `.AppImage.sig`), `LV24.SEO.Optimizer_0.9.9_amd64.deb`, `LV24.SEO.Optimizer-0.9.9-1.x86_64.rpm` | Только AppImage; deb/rpm вручную |
+| macOS 13+ arm64/x64 | `LV24.SEO.Optimizer_0.9.9_aarch64.dmg` / `LV24.SEO.Optimizer_0.9.9_x64.dmg` для первой установки, `LV24.SEO.Optimizer_0.9.9_aarch64.app.tar.gz` / `LV24.SEO.Optimizer_0.9.9_x64.app.tar.gz` (+ `.sig`) для обновлений | Только `.app`; DMG — первая установка |
 
 Движок `0.15.2` добавляет сводку `access` по провайдеру в `auth status` (`service_account`, `token`, `oauth`, `none`) отдельно от необязательного OAuth. Он сохраняет защиту от placeholder client id 0.15.1, четыре набора правил 0.15.0 (34 правила), 25 команд CLI, 12 инструментов MCP и схему v5. Приложение `0.9.8` включает движок `0.15.2` и `MIN_ENGINE_VERSION` `0.15.2`; бейдж Connected использует доступ к данным, OAuth остаётся необязательным, а Connect отключён до настройки реального клиента. Ограничения перечислены в [заметках к релизу](/ru/release/).
 

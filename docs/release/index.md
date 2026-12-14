@@ -1,11 +1,22 @@
 ---
 title: Releases and updates
-description: Engine 0.14.0 and desktop 0.9.3 releases, OAuth readiness diagnostics and the Connect-card readiness states, the indexing card, the 0.13.0 OAuth connectors, 0.12.0 indexing automation, older history, signed auto-update matrix, release pipeline, version pinning and rollback.
+description: Verified engine 0.18.0 release, desktop 0.9.9, upgrade safety, and historical release notes.
 ---
 
 # Releases and updates
 
-The current releases are:
+## Verified release status (2026-12-14)
+
+Engine **0.18.0** is available on [PyPI](https://pypi.org/project/lv24-seo/0.18.0/) and the MCP Registry. Its wheel and source distribution match the qualified artifact digests from the tagged [release workflow](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49330045717). For the npm launcher, check the [registry version](https://www.npmjs.com/package/@lv24/seo) separately. Desktop **0.9.9** remains available from [GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9); 0.10.0 is a candidate, not yet an available installer.
+
+- SQLite schema 17 adds guarded managed crawl-job identity, run links, progress and recovery; stop old writers and verify a backup before upgrading. Synthetic schema 12 to 17 migration and separate old-schema restore passed; do not downgrade a migrated database.
+- Evidence graphs, bounded retrieval and ANN diagnostics, explicit offline Chromium replay, archived experiment protocols, and consent-gated typed model review remain opt-in. Statistical or model evidence does not authorize automatic actions.
+- The tagged engine has 20 MCP tools, including seven managed-job operations and evidence analysis. Local-state writes and provider writes are distinct; provider actions retain their confirmation gates.
+- See the [release notes](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/releases/0.18.0.md), [migration evidence](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs/research/2026-12-14-schema17-upgrade), and [CLI reference](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/cli.md). The tagged notes retain their pre-publication wording as historical evidence.
+
+## Historical release snapshot (2026-11-18)
+
+The following table records the historical releases at the 2026-11-18 guide snapshot:
 
 | Product | Version | Released | Notes |
 |---|---|---|---|

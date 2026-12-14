@@ -1,11 +1,22 @@
 ---
 title: 发行与更新
-description: 引擎 0.14.0 与桌面 0.9.2 发行说明、OAuth 就绪诊断和索引卡片、0.13.0 OAuth 连接器、0.12.0 索引自动化、更早历史、签名自动更新矩阵、发布流水线、版本固定与回滚。
+description: 已验证的引擎 0.18.0 发布、桌面版 0.9.9、安全升级及历史发布说明。
 ---
 
 # 发行与更新
 
-当前发行版本：
+## 已验证的发布状态（2026-12-14）
+
+引擎 **0.18.0** 已在 [PyPI](https://pypi.org/project/lv24-seo/0.18.0/) 和 MCP Registry 发布。wheel 与 sdist 的摘要与[发布工作流](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49330045717)验证的制品一致。npm 启动器的版本请单独查看 [npm 注册表](https://www.npmjs.com/package/@lv24/seo)。桌面版 **0.9.9** 可从 [GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) 下载；0.10.0 仍为候选版，安装包尚未发布。
+
+- SQLite schema 17 增加受保护的抓取任务标识、运行关联、进度与恢复。升级前停止旧写入进程并验证备份。合成数据的 12 到 17 迁移及独立旧模式恢复均通过；不要原地降级已迁移数据库。
+- 证据图、有界检索与 ANN、隔离 Chromium 离线重放、实验归档和经同意的类型化模型评审均为可选功能。统计或模型证据不授权自动操作。
+- 引擎标签包含 20 个 MCP 工具，其中包括七个任务管理操作和证据分析。本地状态写入不同于供应商写入；供应商操作仍须确认。
+- 参阅[发布说明](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/releases/0.18.0.md)、[迁移证据](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs/research/2026-12-14-schema17-upgrade)及 [CLI 参考](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/cli.md)。标签内说明保留发布前的原始措辞。
+
+## 历史发布快照（2026-11-18）
+
+下表记录 2026-11-18 教程快照的历史版本：
 
 | 产品 | 版本 | 发布日期 | 说明 |
 |---|---|---|---|

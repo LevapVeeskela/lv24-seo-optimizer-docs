@@ -5,6 +5,10 @@ description: lv24-seo 命令行的命令、全局参数、JSON 信封、退出�
 
 # CLI 参考
 
+**版本范围（2026-12-14）。** 引擎 [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) 已发布；桌面版已发布版本为 [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)（内置引擎 0.15.3）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs)。
+
+**引擎 0.18.0 参考。** 下方表格为历史命令清单，并非当前全部参数。请参阅[标签 CLI 参考](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/cli.md)，包括证据图、实验生命周期、托管任务及明确授权的离线重放。以安装版本的帮助为准。
+
 `lv24-seo` 是引擎的命令行入口。它默认只读取提供方数据，使用 `--json` 时只输出一个机器可读信封，
 并且只通过三个显式受控的写入命令改变提供方状态。同一个可执行文件可在 Windows、macOS 和 Linux
 上运行。

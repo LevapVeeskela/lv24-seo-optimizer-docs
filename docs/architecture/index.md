@@ -5,6 +5,8 @@ description: Engine package layout, provider envelopes, storage, report snapshot
 
 # Architecture
 
+**Version scope (2026-12-14).** Engine [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) is published; Desktop [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) remains the published desktop release (bundled engine 0.15.3). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs).
+
 The product has one engine of record and one shell:
 
 - `lv24-seo 0.15.2` owns provider clients, crawl, analysis, reports, storage, MCP tools,

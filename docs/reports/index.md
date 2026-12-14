@@ -5,9 +5,21 @@ description: Build weekly reports, compare stored snapshots, read limitations an
 
 # Reports, diffs and delivery
 
+**Version scope (2026-12-14).** Engine [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) is published; Desktop [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) remains the published desktop release (bundled engine 0.15.3). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs).
+
 The engine has two read surfaces. `stats` is a per-provider dashboard snapshot; `report weekly` composes a digest, stores it and can deliver it. Both use the same timezone-aware windows and the same honesty fields.
 
 Related: [Data sources and quotas](/providers/), [Crawl and audit](/crawl/), [Automation and delivery](/automation/), [MCP and agent skills](/mcp/).
+
+## Evidence-first analysis (0.18.0)
+
+Evidence graphs use two explicit crawl runs and retain bounded provenance. Knowledge indexes, semantic vectors and ANN are opt-in; exact retrieval remains the default. Archived experiments bind protocol and result digests. A caller-supplied common-shock bound is a conditional assumption, not proof of independence or causality. Technical verification remains separate from estimated traffic effects.
+
+```bash
+lv24-seo report evidence-graph --previous-run 12 --current-run 13 --url https://example.com/a --depth 2 --limit 30 --strict --json
+```
+
+Use actual stored run IDs from your workspace. See [evidence graphs](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/guides/evidence-graph.md), [retrieval](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/guides/knowledge-index.md) and [experiments](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/guides/seo-experiments.md).
 
 ## `stats` versus `report weekly`
 

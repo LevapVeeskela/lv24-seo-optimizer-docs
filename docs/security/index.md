@@ -5,6 +5,8 @@ description: Threat model, secret handling, write gates, SSRF defenses, desktop 
 
 # Security and privacy
 
+**Version scope (2026-12-14).** Engine [0.18.0](https://pypi.org/project/lv24-seo/0.18.0/) is published; Desktop [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) remains the published desktop release (bundled engine 0.15.3). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.0/docs).
+
 LV24 SEO Optimizer is local-first. The engine (`lv24-seo 0.15.2`) does the provider, crawl, storage and report work. The desktop app
 (`0.9.8`) is a UI and process shell around that engine; it does not reimplement provider clients and does not proxy provider traffic.
 
@@ -14,6 +16,12 @@ This page separates the two products and the two kinds of signing:
 - the **desktop shell** enforces an argv, path and environment boundary;
 - **OS packages** are, by default, unsigned (Windows, Linux) or ad-hoc signed (macOS);
 - **updater packages** are minisign-signed, which is a different trust anchor.
+
+## Additional trust boundaries (0.18.0)
+
+Cloud review is not the default path. Explicitly selecting a cloud provider and typed evidence context can transmit derived SEO features and incur charges. Both selected model identities, graph and catalogue digests must be checked before a snapshot-bound review. Model responses do not authorize tool execution, provider writes or automatic retries. A started HTTP attempt does not establish cost or delivery. See the [action-plan contract](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/guides/action-plan.md).
+
+Schema 17 is forward-only. Stop old writers, verify a workspace-specific backup and restore into a separate directory before rollback. Never point an older engine at a migrated database.
 
 ## Trust model at a glance
 
