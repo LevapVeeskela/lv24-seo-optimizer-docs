@@ -13,8 +13,8 @@
 // bundled engine and registry state are verified live):
 // {
 //   "verified_at": "YYYY-MM-DD",
-//   "engine": { "version": "0.18.1", "tag": "v0.18.1", "run": 123,
-//               "sha": "<optional expected commit>", "notes": "docs/releases/0.18.1.md" },
+//   "engine": { "version": "0.18.2", "tag": "v0.18.2", "run": 123,
+//               "sha": "<optional expected commit>", "notes": "docs/releases/0.18.2.md" },
 //   // Engine-only refresh while Desktop 0.9.9 remains the published release:
 //   "desktop": { "version": "0.9.9", "tag": "v0.9.9", "unchanged": true },
 //   // Later full refresh after Desktop 0.10.0 is publicly approved/published.
@@ -54,8 +54,8 @@ const ENGINE_REPO_SLUG = 'LevapVeeskela/lv24-seo-optimizer';
 const DESKTOP_REPO_SLUG = 'LevapVeeskela/lv24-seo-optimizer-desktop';
 const ENGINE_GH = `https://github.com/${ENGINE_REPO_SLUG}`;
 const DESKTOP_GH = `https://github.com/${DESKTOP_REPO_SLUG}`;
-const OLD = { engine: '0.18.0', desktop: '0.9.9' };
-const TARGET = { engine: '0.18.1', desktop: '0.10.0', desktopCurrent: '0.9.9' };
+const OLD = { engine: '0.18.1', desktop: '0.9.9' };
+const TARGET = { engine: '0.18.2', desktop: '0.10.0', desktopCurrent: '0.9.9' };
 
 let apply = false;
 let factsPath = null;
@@ -773,7 +773,7 @@ async function main() {
   }
 
   const releaseEn = get('docs/release/index.md');
-  require(releaseEn.includes(`Engine **${e.version}** is published`) || releaseEn.includes(`Engine **${OLD.engine}** is available`),
+  require(releaseEn.includes(`Engine **${e.version}** is published`) || releaseEn.includes(`Engine **${OLD.engine}** is published`) || releaseEn.includes(`Engine **${OLD.engine}** is available`),
     'Unexpected active release page; refusing to edit');
 
   // 2. Verify tags and public releases live.
@@ -961,13 +961,26 @@ async function main() {
   const sourceReadmePath = '_source/README.md';
   let sourceReadme = get(sourceReadmePath);
   const refreshStart = sourceReadme.indexOf('## Verified release refresh (');
+  const existingRefreshSection = refreshStart >= 0
+    ? (() => {
+        const afterHeading = sourceReadme.indexOf('\n## ', refreshStart + 1);
+        return afterHeading >= 0 ? sourceReadme.slice(refreshStart, afterHeading) : sourceReadme.slice(refreshStart);
+      })()
+    : '';
   if (refreshStart >= 0) {
-    require(state.engine === TARGET.engine, '_source/README.md already has a refresh section while engine is not yet refreshed');
-    require(sourceReadme.slice(refreshStart).includes('engine-0.18.1-release.md'), '_source/README.md refresh section lacks engine 0.18.1 provenance');
-    require(!sourceReadme.slice(refreshStart).includes('desktop-0.10.0-release.md') || desktopNew,
-      '_source/README.md already lists desktop 0.10.0 while desktop is unchanged');
-    require(!sourceReadme.slice(refreshStart).includes('desktop-0.10.0-published-notes.md') || desktopNew,
-      '_source/README.md already lists desktop 0.10.0 published notes while desktop is unchanged');
+    if (state.engine === TARGET.engine) {
+      require(existingRefreshSection.includes(`engine-${e.version}-release.md`), `_source/README.md refresh section lacks engine ${e.version} provenance`);
+      require(!existingRefreshSection.includes(`desktop-${TARGET.desktop}-release.md`) || desktopNew,
+        `_source/README.md already lists desktop ${TARGET.desktop} while desktop is unchanged`);
+      require(!existingRefreshSection.includes(`desktop-${TARGET.desktop}-published-notes.md`) || desktopNew,
+        `_source/README.md already lists desktop ${TARGET.desktop} published notes while desktop is unchanged`);
+    } else {
+      require(state.engine === OLD.engine, '_source/README.md already has a refresh section while engine is not yet refreshed');
+      require(existingRefreshSection.includes(`engine-${OLD.engine}-release.md`), `_source/README.md refresh section lacks engine ${OLD.engine} provenance`);
+      require(!existingRefreshSection.includes(`engine-${e.version}-release.md`), `_source/README.md already lists engine ${e.version} before refresh`);
+      require(!existingRefreshSection.includes(`desktop-${TARGET.desktop}-release.md`) && !existingRefreshSection.includes(`desktop-${TARGET.desktop}-published-notes.md`),
+        `_source/README.md already lists desktop ${TARGET.desktop} before refresh`);
+    }
   }
   const refreshSection = buildRefreshSection({
     date: facts.date,
@@ -982,7 +995,7 @@ async function main() {
       publishedNotesPath: postRelease.notes,
     } : null,
   });
-  if (refreshStart >= 0) {
+  if (refreshStart >= 0 && state.engine === TARGET.engine) {
     const afterHeading = sourceReadme.indexOf('\n## ', refreshStart + 1);
     const suffix = afterHeading >= 0 ? sourceReadme.slice(afterHeading).replace(/^\n+/, '\n\n') : '';
     sourceReadme = `${sourceReadme.slice(0, refreshStart).replace(/\s*$/, '')}\n\n${refreshSection}${suffix}`.replace(/\s*$/, '') + '\n';

@@ -578,11 +578,11 @@ test('actual CLI idempotent early return on synthetic engine-only and desktop-ne
   const desktopRepo = join(tmp, 'desktop');
   const factsPath = join(tmp, 'facts.json');
   try {
-    const engineNotes = '# 0.18.1 - Isolated replay readiness hardening\n\nStatus: patch candidate; not published.\n';
+    const engineNotes = '# 0.18.2 - CPU-only isolated replay hardening\n\nStatus: patch candidate; not published.\n';
     initFixtureRepo(engineRepo);
-    writeFixtureFile(engineRepo, 'docs/releases/0.18.1.md', engineNotes);
+    writeFixtureFile(engineRepo, 'docs/releases/0.18.2.md', engineNotes);
     const engineCommit = commitFixtureRepo(engineRepo, 'synthetic engine tag');
-    runGit(engineRepo, ['tag', 'v0.18.1']);
+    runGit(engineRepo, ['tag', 'v0.18.2']);
 
     initFixtureRepo(desktopRepo);
     writeFixtureFile(desktopRepo, 'docs/releases/0.9.9.md', '# LV24 SEO Optimizer Desktop 0.9.9\n\n**Status: released (2026-11-20).** Published.\n');
@@ -597,15 +597,15 @@ test('actual CLI idempotent early return on synthetic engine-only and desktop-ne
     initFixtureRepo(portal);
     writeFixtureFile(portal, 'docs/release/index.md', 'synthetic fixture\n');
     writeFixtureFile(portal, 'scripts/refresh-release.mjs', readFileSync(join(ROOT, 'scripts/refresh-release.mjs'), 'utf8'));
-    writeFixtureFile(portal, '_source/engine-0.18.1-release.md', engineNotes);
-    writeFixtureFile(portal, 'README.md', '| Verified published versions | `lv24-seo 0.18.1` | `0.9.9` | 2026-12-15 |\n');
+    writeFixtureFile(portal, '_source/engine-0.18.2-release.md', engineNotes);
+    writeFixtureFile(portal, 'README.md', '| Verified published versions | `lv24-seo 0.18.2` | `0.9.9` | 2026-12-15 |\n');
     commitFixtureRepo(portal, 'synthetic portal engine-only state', false);
 
     let result = runIdempotentCli(
       { portal, engineRepo, desktopRepo, factsPath },
       {
         verified_at: '2026-12-15',
-        engine: { version: '0.18.1', tag: 'v0.18.1', sha: engineCommit, notes: 'docs/releases/0.18.1.md' },
+        engine: { version: '0.18.2', tag: 'v0.18.2', sha: engineCommit, notes: 'docs/releases/0.18.2.md' },
         desktop: { version: '0.9.9', tag: 'v0.9.9', unchanged: true, sha: runGit(desktopRepo, ['rev-parse', 'v0.9.9^{commit}']) },
       },
     );
@@ -622,7 +622,7 @@ test('actual CLI idempotent early return on synthetic engine-only and desktop-ne
     assert.match(result.stderr, /Portal worktree is dirty/);
     writeFixtureFile(portal, 'scripts/refresh-release.mjs', originalScript);
 
-    writeFixtureFile(portal, 'README.md', '| Verified published versions | `lv24-seo 0.18.1` | `0.10.0` | 2026-12-15 |\n');
+    writeFixtureFile(portal, 'README.md', '| Verified published versions | `lv24-seo 0.18.2` | `0.10.0` | 2026-12-15 |\n');
     writeFixtureFile(portal, '_source/desktop-0.10.0-release.md', CANDIDATE_NOTES);
     writeFixtureFile(portal, '_source/desktop-0.10.0-published-notes.md', RELEASED_NOTES);
     commitFixtureRepo(portal, 'synthetic portal desktop-new state', false);
@@ -630,7 +630,7 @@ test('actual CLI idempotent early return on synthetic engine-only and desktop-ne
       { portal, engineRepo, desktopRepo, factsPath },
       {
         verified_at: '2026-12-15',
-        engine: { version: '0.18.1', tag: 'v0.18.1', sha: engineCommit, notes: 'docs/releases/0.18.1.md' },
+        engine: { version: '0.18.2', tag: 'v0.18.2', sha: engineCommit, notes: 'docs/releases/0.18.2.md' },
         desktop: {
           version: '0.10.0', tag: 'v0.10.0', sha: desktopTagCommit, notes: 'docs/releases/0.10.0.md',
           post_release: { commit: postCommit, notes: 'docs/releases/0.10.0.md' },
