@@ -9,7 +9,7 @@
     "docs:build": "vitepress build docs && node scripts/postbuild.mjs",
     "docs:preview": "vitepress preview docs",
     "lint": "markdownlint-cli2 \"docs/**/*.md\"",
-    "test": "node ./scripts/check.mjs"
+    "test": "node ./scripts/check.mjs && node --test ./scripts/refresh-release.test.mjs"
   },
   "devDependencies": {
     "markdownlint-cli2": "0.18.1",

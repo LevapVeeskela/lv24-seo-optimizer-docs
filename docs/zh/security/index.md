@@ -240,7 +240,7 @@ Linux 包未签名。更新器签名不会让操作系统包对 SmartScreen、Ga
 
 依赖由 `package-lock.json`、`Cargo.lock` 以及 `scripts/cli-checksums.json` 中的
 引擎/PyInstaller 固定版本锁定。引擎 CI action 按 SHA 固定；桌面工作流 action 按版本固定。下载的发布工具有校验和，评审时
-运行密钥扫描。发布产物在发布前计算校验和；`SHA256SUMS.txt` 覆盖每个已发布文件，
+运行密钥扫描。发布产物在发布前计算校验和；`SHA256SUMS.txt` 列出其余所有已发布文件的校验和，
 包括更新器签名和 `latest.json`。
 
 sidecar 是 PyInstaller **onedir** 树，不是 onefile。`scripts/verify-sidecar.mjs`

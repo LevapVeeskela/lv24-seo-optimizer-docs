@@ -73,7 +73,7 @@ CLI 信封为 `{ok, data, meta, warnings}`。当输入缺失、被截断或采�
 
 ## 可选桌面端
 
-桌面端是 `0.9.8`，内置 `lv24-seo 0.15.2`；它要求引擎 `0.15.2` 或更新，因此已安装的 `0.15.1` 引擎不兼容。当你不想记参数时它很有用：在应用内创建或选择 `seo.toml`，通过 OAuth Connect 卡片连接 GSC、Yandex Webmaster 或 Metrika，查看仪表板和只读 Indexing automation 卡片，通过带校验的表单编辑配置，运行有边界的抓取，分析 nginx 日志，分诊任务，创建或恢复可移植备份，扫描组合文件夹，比较并导出带归因摘要和 CWV 卡片的周报，在只读 Diagnostics 屏幕中读取 GSC 检查/站点地图、Yandex 事件/站点地图/队列、Bing 页面/流量/抓取/URL/关联、自然搜索 Metrika 页面/目标/维度和 CWV 审计/历史，向 Bing 提交 URL 或站点地图，读取 Bing 配额、站点地图源和抓取问题，运行 IndexNow，打开官方 Bing Site Scan 页面，并把有边界的建议复制为给智能体的 Markdown 提示词。索引自动化仅限 CLI 和调度器；`0.9.8` 增加连接器，而不是索引状态卡片。长时间引擎任务在后台运行，带窗口级横幅和 **Cancel** 按钮；提供商写入不可取消。Windows NSIS、macOS `.app` 和 Linux AppImage 可以自动更新；便携 ZIP、deb 和 rpm 仅手动更新。更新器只停止它启动的 sidecar，如果无法停止会以 `UPDATE_ENGINE_BUSY` 阻止安装。
+以下历史教程中，桌面端是 `0.9.8`，内置 `lv24-seo 0.15.2`；它要求引擎 `0.15.2` 或更新，因此已安装的 `0.15.1` 引擎不兼容。当你不想记参数时它很有用：在应用内创建或选择 `seo.toml`，通过 OAuth Connect 卡片连接 GSC、Yandex Webmaster 或 Metrika，查看仪表板和只读 Indexing automation 卡片，通过带校验的表单编辑配置，运行有边界的抓取，分析 nginx 日志，分诊任务，创建或恢复可移植备份，扫描组合文件夹，比较并导出带归因摘要和 CWV 卡片的周报，在只读 Diagnostics 屏幕中读取 GSC 检查/站点地图、Yandex 事件/站点地图/队列、Bing 页面/流量/抓取/URL/关联、自然搜索 Metrika 页面/目标/维度和 CWV 审计/历史，向 Bing 提交 URL 或站点地图，读取 Bing 配额、站点地图源和抓取问题，运行 IndexNow，打开官方 Bing Site Scan 页面，并把有边界的建议复制为给智能体的 Markdown 提示词。索引自动化仅限 CLI 和调度器；`0.9.8` 增加连接器，而不是索引状态卡片。长时间引擎任务在后台运行，带窗口级横幅和 **Cancel** 按钮；提供商写入不可取消。Windows NSIS、macOS `.app` 和 Linux AppImage 可以自动更新；便携 ZIP、deb 和 rpm 仅手动更新。更新器只停止它启动的 sidecar，如果无法停止会以 `UPDATE_ENGINE_BUSY` 阻止安装。
 
 ## 状态与限制
 

@@ -239,7 +239,7 @@ unsigned. The updater signature does not make an OS package trusted to SmartScre
 
 Dependencies are pinned by `package-lock.json`, `Cargo.lock` and the engine/PyInstaller pin in `scripts/cli-checksums.json`. Engine CI actions are
 SHA-pinned; desktop workflow actions are version-tagged. Downloaded release tools have checksums, and secret scanning runs in review. Release artifacts are checksummed before
-publication; `SHA256SUMS.txt` covers every published asset, including updater signatures and `latest.json`.
+publication; `SHA256SUMS.txt` lists checksums for every other published asset, including updater signatures and `latest.json`.
 
 The sidecar is a PyInstaller **onedir** tree, not onefile. `scripts/verify-sidecar.mjs` checks the executable and the exact engine version.
 The checksum policy is rebuild-aware: a reviewed local build has a strict SHA-256 pin, while CI records the actual hash of its

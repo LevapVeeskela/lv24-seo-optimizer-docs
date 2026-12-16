@@ -17,19 +17,31 @@
 //               "sha": "<optional expected commit>", "notes": "docs/releases/0.18.1.md" },
 //   // Engine-only refresh while Desktop 0.9.9 remains the published release:
 //   "desktop": { "version": "0.9.9", "tag": "v0.9.9", "unchanged": true },
-//   // Later full refresh after Desktop 0.10.0 is publicly approved/published:
+//   // Later full refresh after Desktop 0.10.0 is publicly approved/published.
+//   // `notes` is the exact historical tagged blob; it may remain candidate-at-build
+//   // wording (immutable tags must not be rewritten). `post_release` is a separate
+//   // verified post-release commit on public main descending from the tag and
+//   // supplies the final published notes blob; sources are never mixed.
+//   // Final notes must be the canonical docs/releases/<version>.md file with
+//   // title `# LV24 SEO Optimizer Desktop <version>` and an explicit
+//   // `**Status: released (YYYY-MM-DD).**` line (valid calendar date; when the
+//   // public release API supplies published_at, the UTC date must match).
 //   "desktop": { "version": "0.10.0", "tag": "v0.10.0", "run": 123,
-//                "sha": "<expected commit>", "bundled_engine": "0.18.0",
-//                "min_engine": "0.18.0", "notes": "docs/releases/0.10.0.md" },
+//                "sha": "<expected tag commit>", "bundled_engine": "0.18.0",
+//                "min_engine": "0.18.0", "notes": "docs/releases/0.10.0.md",
+//                "post_release": { "commit": "<40-hex verified post-release commit>",
+//                                  "notes": "docs/releases/0.10.0.md" } },
 //   "highlights": { "en": ["..."], "ru": ["..."], "zh": ["..."] }
 // }
 //
 // Desktop `unchanged: true` keeps 0.9.9 and its tagged pin/bundled engine
 // (0.15.3), adds no Desktop snapshot and changes no install filenames.
 // Refuses a dirty worktree, unpublished/missing tags or releases, unverified
-// registry entries, unexpected asset names, or hardcoded stale SHAs. Dry run is
-// the default; --apply writes the planned changes and leaves historical release
-// notes, the baseline snapshot and the 2026-12-14 supplement untouched.
+// registry entries, unexpected asset names, missing final post-release notes,
+// or hardcoded stale SHAs. Signatures/flags in synthetic tests are metadata
+// shape fixtures only; this script does not perform cryptographic verification.
+// Dry run is the default; --apply writes the planned changes and leaves
+// historical release notes, the baseline snapshot and the 2026-12-14 supplement untouched.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
@@ -49,16 +61,6 @@ let apply = false;
 let factsPath = null;
 let engineRepo = join(PARENT, 'main');
 let desktopRepo = join(PARENT, 'lv24-seo-optimizer-desktop');
-const argv = process.argv.slice(2);
-for (let i = 0; i < argv.length; i += 1) {
-  const a = argv[i];
-  if (a === '--apply') apply = true;
-  else if (a === '--facts') factsPath = argv[++i];
-  else if (a === '--engine-repo') engineRepo = resolve(argv[++i]);
-  else if (a === '--desktop-repo') desktopRepo = resolve(argv[++i]);
-  else fail(`Unknown argument: ${a}`);
-}
-if (!factsPath) fail('Missing --facts <verified-facts.json>');
 
 function fail(message) {
   console.error(`ERROR: ${message}`);
@@ -225,7 +227,7 @@ function versionScopeLineUpdate(line, facts) {
   return next;
 }
 
-function releaseSection(lang, facts) {
+export function releaseSection(lang, facts) {
   const { e, d, engineBundled, engineSha, desktopSha, date, highlights, desktopNew } = facts;
   const py = `https://pypi.org/project/lv24-seo/${e.version}/`;
   const npm = `https://www.npmjs.com/package/@lv24/seo/v/${e.version}`;
@@ -233,7 +235,9 @@ function releaseSection(lang, facts) {
   const erel = `${ENGINE_GH}/releases/tag/${e.tag}`;
   const drel = `${DESKTOP_GH}/releases/tag/${d.tag}`;
   const enotes = `${ENGINE_GH}/blob/${e.tag}/${e.notes}`;
-  const dnotes = desktopNew ? `${DESKTOP_GH}/blob/${d.tag}/${d.notes}` : '';
+  const dnotes = desktopNew
+    ? `${DESKTOP_GH}/blob/${facts.desktopPublishedNotesCommit}/${facts.desktopPublishedNotesPath}`
+    : '';
   const bullets = (highlights?.[lang] || []).map((text) => `- ${text}`);
   const headings = {
     en: `## Verified release status (${date})`,
@@ -246,9 +250,9 @@ function releaseSection(lang, facts) {
     zh: `桌面版 **${d.version}** 仍为已发布的桌面版本（[GitHub Releases](${drel})），内置引擎 **${engineBundled}**；${TARGET.desktop} 尚未发布。`,
   };
   const publishedDesktop = {
-    en: `Desktop **${d.version}** is published in [GitHub Releases](${drel}) and bundles engine **${engineBundled}**; release assets, \`latest.json\` and \`SHA256SUMS.txt\` were verified (tag \`${d.tag}\`, \`${short(desktopSha)}\`).`,
-    ru: `Desktop **${d.version}** опубликован в [GitHub Releases](${drel}) и включает движок **${engineBundled}**; релизные файлы, \`latest.json\` и \`SHA256SUMS.txt\` проверены (тег \`${d.tag}\`, \`${short(desktopSha)}\`).`,
-    zh: `桌面版 **${d.version}** 已在 [GitHub Releases](${drel}) 发布，内置引擎 **${engineBundled}**；发布文件、\`latest.json\` 与 \`SHA256SUMS.txt\` 均已验证（标签 \`${d.tag}\`，\`${short(desktopSha)}\`）。`,
+    en: `Desktop **${d.version}** is published in [GitHub Releases](${drel}) and bundles engine **${engineBundled}**; the release asset set, \`latest.json\` and the \`SHA256SUMS.txt\` manifest were verified (tag \`${d.tag}\`, \`${short(desktopSha)}\`).`,
+    ru: `Desktop **${d.version}** опубликован в [GitHub Releases](${drel}) и включает движок **${engineBundled}**; набор релизных файлов, \`latest.json\` и манифест \`SHA256SUMS.txt\` проверены (тег \`${d.tag}\`, \`${short(desktopSha)}\`).`,
+    zh: `桌面版 **${d.version}** 已在 [GitHub Releases](${drel}) 发布，内置引擎 **${engineBundled}**；发布资源集合、\`latest.json\` 与 \`SHA256SUMS.txt\` 清单均已核对（标签 \`${d.tag}\`，\`${short(desktopSha)}\`）。`,
   };
   const baseBullets = {
     en: ['- SQLite schema 17 and the 20-tool MCP contract are unchanged; stop old writers and verify a backup before upgrading, and do not downgrade a migrated database.'],
@@ -286,22 +290,396 @@ function releaseSection(lang, facts) {
   return [headings[lang], '', ...body[lang], ''];
 }
 
+function exactAssetMatches(names, pattern, count, label) {
+  const matches = names.filter((name) => pattern.test(name));
+  if (matches.length !== count) {
+    throw new Error(`${label}: expected ${count}, found ${matches.length}${matches.length ? ` (${matches.join(', ')})` : ''}`);
+  }
+  return matches;
+}
+
+const CANDIDATE_RELEASE_PATTERNS = [
+  ['release candidate', /\brelease candidate\b/i],
+  ['source candidate only', /\bsource candidate only\b/i],
+  ['remains the published version', /\bremains the published (?:desktop )?(?:version|release)\b/i],
+  ['sidecar checksums have been reset', /\bsidecar checksums have been reset\b/i],
+  ['regenerate from actual released builds', /\bregenerate from actual released builds\b/i],
+  ['before shipping', /\bbefore shipping\b/i],
+  ['unchanged until qualification', /\bunchanged until qualification\b/i],
+  ['Do not advertise ... verified before testing it', /\bdo not advertise\b[^\n]*\bverified\b[^\n]*\bbefore testing it\b/i],
+  ['needs repository-owner approval', /\bneeds repository-owner approval\b/i],
+  ['pending release qualification', /\bpending release qualification\b/i],
+];
+
+function candidateReleaseMarkers(text) {
+  const normalized = normalize(String(text || ''));
+  return CANDIDATE_RELEASE_PATTERNS.filter(([, pattern]) => pattern.test(normalized)).map(([name]) => name);
+}
+
+export function classifyReleaseNotes(text) {
+  const normalized = normalize(String(text || ''));
+  if (!normalized.trim()) throw new Error('release notes is empty');
+  const candidateMarkers = candidateReleaseMarkers(normalized);
+  return {
+    status: candidateMarkers.length > 0 ? 'candidate-at-build' : 'published-at-tag',
+    candidateMarkers,
+  };
+}
+
+export function assertPublishedReleaseNotes(text, label = 'release notes') {
+  const normalized = normalize(String(text || ''));
+  if (!normalized.trim()) throw new Error(`${label} is empty`);
+  for (const [name, pattern] of CANDIDATE_RELEASE_PATTERNS) {
+    if (pattern.test(normalized)) {
+      throw new Error(`${label} is not a published release note: contains candidate/unpublished wording (${name})`);
+    }
+  }
+  return true;
+}
+
+export function validateDesktopPostRelease(postRelease, { tagCommit = null, defaultNotes = 'docs/releases/0.10.0.md' } = {}) {
+  if (!postRelease || typeof postRelease !== 'object' || Array.isArray(postRelease)) {
+    throw new Error('facts.desktop.post_release {commit, notes} is required for a new Desktop publication; a tagged blob may remain candidate-at-build');
+  }
+  const commit = String(postRelease.commit || '').toLowerCase();
+  if (!/^[0-9a-f]{40}$/.test(commit)) {
+    throw new Error('facts.desktop.post_release.commit must be a 40-character commit SHA');
+  }
+  if (tagCommit && commit === String(tagCommit).toLowerCase()) {
+    throw new Error('facts.desktop.post_release.commit must be a separate post-release commit, not the tag commit');
+  }
+  const notes = postRelease.notes === undefined ? defaultNotes : postRelease.notes;
+  if (typeof notes !== 'string' || !notes.trim() || notes.startsWith('/') || notes.includes('\\') || notes.split('/').includes('..')) {
+    throw new Error('facts.desktop.post_release.notes must be a repository-relative path');
+  }
+  return { commit, notes };
+}
+
+function assertCalendarDate(value, label) {
+  const date = new Date(`${value}T00:00:00Z`);
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+    throw new Error(`${label} is invalid`);
+  }
+}
+
+function assertVerifiedPublishedAt(publishedAt, releasedDate) {
+  const normalized = String(publishedAt);
+  const canonical = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
+  const pad = normalized.replace(/\.(\d+)Z$/, (_, fraction) => `.${fraction.padEnd(3, '0')}Z`);
+  const expected = pad.includes('.') ? pad : pad.replace(/Z$/, '.000Z');
+  const date = new Date(normalized);
+  if (!canonical.test(normalized) || !Number.isFinite(date.getTime()) || date.toISOString() !== expected) {
+    throw new Error('Verified release published_at is not a valid UTC timestamp');
+  }
+  const publishedDate = normalized.slice(0, 10);
+  if (publishedDate !== releasedDate) {
+    throw new Error(`Post-release notes release date ${releasedDate} does not match verified published_at date ${publishedDate}`);
+  }
+}
+
+export function buildDesktopProvenance({
+  version,
+  tag,
+  tagCommit,
+  tagNotesPath,
+  tagNotesText,
+  postReleaseCommit,
+  postReleaseNotesPath,
+  postReleaseNotesText,
+  postReleaseDescendsFromTag,
+  postReleaseOnMain,
+  verifiedPublishedAt = null,
+}) {
+  const tagText = normalize(String(tagNotesText || ''));
+  if (!tagText.trim()) throw new Error('Tagged desktop release notes are empty');
+  const taggedClass = classifyReleaseNotes(tagNotesText);
+  const commit = String(postReleaseCommit || '').toLowerCase();
+  if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('Post-release commit must be a 40-character commit SHA');
+  if (commit === String(tagCommit).toLowerCase()) {
+    throw new Error('Post-release commit must be a separate commit, not the tag commit');
+  }
+  if (postReleaseDescendsFromTag !== true) {
+    throw new Error(`Post-release commit ${commit} is not a verified descendant of tag ${tag} (${tagCommit})`);
+  }
+  if (postReleaseOnMain !== true) {
+    throw new Error(`Post-release commit ${commit} is not reachable from public main`);
+  }
+  const publishedText = normalize(String(postReleaseNotesText || ''));
+  if (!publishedText.trim()) throw new Error('Post-release desktop notes are empty');
+  assertPublishedReleaseNotes(postReleaseNotesText, `Desktop post-release ${commit}:${postReleaseNotesPath}`);
+  // Bind final notes to the canonical versioned document, version title,
+  // explicit released calendar status, and optionally the verified public
+  // release timestamp. Historical tagged snapshots are never mutated by this.
+  if (postReleaseNotesPath !== `docs/releases/${version}.md`) {
+    throw new Error('Post-release notes path does not match release version');
+  }
+  if (publishedText.split('\n')[0] !== `# LV24 SEO Optimizer Desktop ${version}`) {
+    throw new Error('Post-release notes title does not match release version');
+  }
+  const status = publishedText.match(/^\*\*Status: released \((\d{4}-\d{2}-\d{2})\)\.\*\*/m);
+  if (!status) throw new Error('Post-release notes require explicit released status');
+  if ([...publishedText.matchAll(/^\*\*Status: released \(/gm)].length !== 1) throw new Error('Post-release notes require exactly one released status');
+  assertCalendarDate(status[1], 'Post-release notes release date');
+  if (verifiedPublishedAt !== null && verifiedPublishedAt !== undefined) {
+    assertVerifiedPublishedAt(verifiedPublishedAt, status[1]);
+  }
+  const sha256 = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
+  return {
+    tagged: {
+      path: `_source/desktop-${version}-release.md`,
+      source: `tag ${tag}`,
+      commit: String(tagCommit).toLowerCase(),
+      notesPath: tagNotesPath,
+      status: taggedClass.status,
+      candidateMarkers: taggedClass.candidateMarkers,
+      sha256: sha256(tagNotesText),
+    },
+    published: {
+      path: `_source/desktop-${version}-published-notes.md`,
+      source: 'verified post-release commit',
+      commit,
+      notesPath: postReleaseNotesPath,
+      status: 'published',
+      sha256: sha256(postReleaseNotesText),
+    },
+  };
+}
+
+export function buildRefreshSection({ date, engine, desktop = null }) {
+  const engineStatusNote = engine.status === 'candidate-at-build'
+    ? '`candidate-at-build` wording retained as historical provenance; publication verified separately'
+    : `\`${engine.status}\`; publication verified separately`;
+  const rows = [
+    `| \`engine-${engine.version}-release.md\` | exact tagged release notes blob | \`lv24-seo-optimizer\` \`${engine.tag}\` | \`${engine.commit}\` | ${engineStatusNote} |`,
+  ];
+  let paragraph = 'The files below are exact Git blobs from verified release sources. They do not replace the baseline snapshot or the 2026-12-14 supplement. Tagged release notes can contain `candidate-at-build` wording; that wording is retained as historical provenance only and is not publication evidence. Publication status was verified separately against the registries, GitHub Releases, validated release assets and the completed release run. Final published notes are bound to the canonical `docs/releases/<version>.md` path, the versioned Desktop title, an explicit `**Status: released (YYYY-MM-DD).**` line with a valid calendar date, and the public release `published_at` UTC date when provided.';
+  if (desktop) {
+    const taggedNote = desktop.taggedStatus === 'candidate-at-build'
+      ? '`candidate-at-build` wording retained as historical provenance; not publication evidence'
+      : `\`${desktop.taggedStatus}\`; publication status verified separately`;
+    rows.push(`| \`desktop-${desktop.version}-release.md\` | exact historical tagged notes blob | \`lv24-seo-optimizer-desktop\` \`${desktop.tag}\` | \`${desktop.tagCommit}\` | ${taggedNote} |`);
+    rows.push(`| \`desktop-${desktop.version}-published-notes.md\` | final published notes blob | verified post-release commit descending from \`${desktop.tag}\` | \`${desktop.publishedCommit}\` | \`published\`; verified final notes, separate source from tagged blob |`);
+    paragraph += ` For Desktop ${desktop.version}, the historical tagged blob and final published notes are separate files from separate sources: \`desktop-${desktop.version}-release.md\` is the exact \`${desktop.tag}:${desktop.notesPath}\` blob from commit \`${desktop.tagCommit}\` (\`${desktop.taggedStatus}\`), while \`desktop-${desktop.version}-published-notes.md\` is the exact \`${desktop.publishedNotesPath}\` blob from verified post-release commit \`${desktop.publishedCommit}\`, a public \`main\` commit descending from the tag; the two sources are not mixed.`;
+  }
+  return [
+    `## Verified release refresh (${date})`,
+    '',
+    paragraph,
+    '',
+    '| File | Role | Source | Commit | Status |',
+    '|---|---|---|---|---|',
+    ...rows,
+  ].join('\n');
+}
+
+export function parseSha256Sums(text, sumsFile = 'SHA256SUMS.txt') {
+  const normalized = normalize(String(text || '')).trim();
+  if (!normalized) throw new Error(`${sumsFile} is empty`);
+  const entries = new Map();
+  for (const [index, rawLine] of normalized.split('\n').entries()) {
+    const line = rawLine.trimEnd();
+    const match = line.match(/^([a-f0-9]{64}) {2}([^\s/\\].*)$/);
+    if (!match) throw new Error(`${sumsFile}:${index + 1}: malformed checksum line`);
+    const [, digest, name] = match;
+    if (/^0{64}$/.test(digest)) throw new Error(`${sumsFile}:${index + 1}: placeholder all-zero digest for ${name}`);
+    if (entries.has(name)) throw new Error(`${sumsFile}: duplicate entry for ${name}`);
+    entries.set(name, digest);
+  }
+  return { entries, names: new Set(entries.keys()) };
+}
+
+export function validateLatestJson(latest, { version, tag, repoSlug = DESKTOP_REPO_SLUG, assetNames, sumsNames }) {
+  if (!latest || typeof latest !== 'object' || Array.isArray(latest)) {
+    throw new Error('latest.json must be a JSON object');
+  }
+  if (latest.version !== version) throw new Error(`latest.json version ${latest.version} != ${version}`);
+  if (typeof latest.pub_date !== 'string' || !latest.pub_date.endsWith('Z')) {
+    throw new Error('latest.json pub_date is not RFC3339 UTC');
+  }
+  if (!latest.platforms || typeof latest.platforms !== 'object' || Array.isArray(latest.platforms)) {
+    throw new Error('latest.json platforms must be an object');
+  }
+  const required = [
+    'windows-x86_64', 'linux-x86_64', 'darwin-aarch64', 'darwin-x86_64',
+    'windows-x86_64-nsis', 'linux-x86_64-appimage', 'darwin-aarch64-app', 'darwin-x86_64-app',
+  ];
+  for (const key of required) {
+    if (!latest.platforms[key]) throw new Error(`latest.json missing platform ${key}`);
+  }
+  const prefix = `https://github.com/${repoSlug}/releases/download/${tag}/`;
+  for (const [key, entry] of Object.entries(latest.platforms)) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      throw new Error(`latest.json platform ${key} must be an object`);
+    }
+    if (typeof entry.signature !== 'string' || entry.signature.length < 64) {
+      throw new Error(`latest.json: ${key} signature is missing or too short`);
+    }
+    if (typeof entry.url !== 'string' || !entry.url.startsWith(prefix)) {
+      throw new Error(`latest.json: ${key} URL is not under ${prefix}`);
+    }
+    const asset = entry.url.slice(prefix.length);
+    if (!asset || asset.includes('/') || asset.includes('\\')) {
+      throw new Error(`latest.json: ${key} references an invalid asset path`);
+    }
+    if (!assetNames.has(asset)) throw new Error(`latest.json: ${key} references missing asset ${asset}`);
+    if (!sumsNames.has(asset)) throw new Error(`latest.json: ${key} asset ${asset} is not covered by SHA256SUMS.txt`);
+  }
+  if (version === TARGET.desktop) {
+    const canonical = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
+    const date = new Date(latest.pub_date);
+    const normalizedDate = latest.pub_date.replace(/\.(\d+)Z$/, (_, fraction) => '.' + fraction.padEnd(3, '0') + 'Z');
+    const expectedDate = normalizedDate.includes('.') ? normalizedDate : normalizedDate.replace(/Z$/, '.000Z');
+    if (!canonical.test(latest.pub_date) || !Number.isFinite(date.valueOf()) || date.toISOString() !== expectedDate) {
+      throw new Error('latest.json pub_date is not a valid UTC calendar date');
+    }
+    const base = 'LV24.SEO.Optimizer';
+    const platformAssets = {
+      'windows-x86_64': base+'_'+version+'_x64-setup.exe',
+      'linux-x86_64': base+'_'+version+'_amd64.AppImage',
+      'linux-x86_64-deb': base+'_'+version+'_amd64.deb',
+      'linux-x86_64-rpm': base+'-'+version+'-1.x86_64.rpm',
+      'darwin-aarch64': base+'_'+version+'_aarch64.app.tar.gz',
+      'darwin-x86_64': base+'_'+version+'_x64.app.tar.gz',
+    };
+    const aliases = {
+      'windows-x86_64-nsis':'windows-x86_64',
+      'linux-x86_64-appimage':'linux-x86_64',
+      'darwin-aarch64-app':'darwin-aarch64',
+      'darwin-x86_64-app':'darwin-x86_64',
+    };
+    for (const [alias,key] of Object.entries(aliases)) platformAssets[alias]=platformAssets[key];
+    if (Object.keys(latest.platforms).length !== Object.keys(platformAssets).length) throw new Error('latest.json unexpected platform inventory');
+    for (const [key,asset] of Object.entries(platformAssets)) {
+      if (latest.platforms[key]?.url !== prefix+asset) throw new Error('latest.json wrong platform asset: '+key);
+    }
+    for (const [alias,key] of Object.entries(aliases)) {
+      if (latest.platforms[alias].signature !== latest.platforms[key].signature) throw new Error('latest.json alias signature mismatch: '+alias);
+    }
+  }
+  return Object.keys(latest.platforms).length;
+}
+
+export function validateDesktopReleaseContract({
+  version, tag, repoSlug = DESKTOP_REPO_SLUG, assetNames, latest, sumsText, sumsFile = 'SHA256SUMS.txt',
+}) {
+  const names = [...assetNames];
+  if (new Set(names).size !== names.length) throw new Error('duplicate release asset names');
+  const assets = new Set(names);
+  if (!assets.has('latest.json')) throw new Error('Desktop release lacks latest.json');
+  if (!assets.has(sumsFile)) throw new Error(`Desktop release lacks ${sumsFile}`);
+  for (const name of names) {
+    if (name !== 'latest.json' && name !== sumsFile && !name.includes(version)) {
+      throw new Error(`Release asset ${name} does not carry version ${version}`);
+    }
+  }
+  const [setup] = exactAssetMatches(names, /-setup\.exe$/, 1, 'Windows NSIS installer');
+  if (!assets.has(`${setup}.sig`)) throw new Error(`Windows NSIS installer signature missing: ${setup}.sig`);
+  const [portable] = exactAssetMatches(names, /-portable\.zip$/, 1, 'Windows portable ZIP');
+  if (!assets.has(`${portable}.sha256`)) throw new Error(`Windows portable checksum missing: ${portable}.sha256`);
+  const [appImage] = exactAssetMatches(names, /\.AppImage$/, 1, 'Linux AppImage');
+  if (!assets.has(`${appImage}.sig`)) throw new Error(`Linux AppImage updater signature missing: ${appImage}.sig`);
+  exactAssetMatches(names, /\.deb$/, 1, 'Linux deb package');
+  exactAssetMatches(names, /\.rpm$/, 1, 'Linux rpm package');
+  const dmgs = exactAssetMatches(names, /\.dmg$/, 2, 'macOS DMG');
+  if (!dmgs.some((name) => name.includes('_aarch64.dmg'))) throw new Error('macOS DMGs: no arm64 DMG');
+  if (!dmgs.some((name) => name.includes('_x64.dmg'))) throw new Error('macOS DMGs: no x64 DMG');
+  const appArchives = exactAssetMatches(names, /\.app\.tar\.gz$/, 2, 'macOS updater archive');
+  if (!appArchives.some((name) => name.includes('_aarch64.app.tar.gz'))) throw new Error('macOS updater archives: no arm64 archive');
+  if (!appArchives.some((name) => name.includes('_x64.app.tar.gz'))) throw new Error('macOS updater archives: no x64 archive');
+  for (const archive of appArchives) {
+    if (!assets.has(`${archive}.sig`)) throw new Error(`macOS updater signature missing: ${archive}.sig`);
+  }
+  if (version === TARGET.desktop) {
+    const base = 'LV24.SEO.Optimizer';
+    const signed = [setup,appImage,base+'_'+version+'_amd64.deb',base+'-'+version+'-1.x86_64.rpm',...appArchives];
+    for (const asset of signed) if (!assets.has(asset+'.sig')) throw new Error('Desktop signature missing: '+asset+'.sig');
+    const canonicalPortable = 'LV24-SEO-Optimizer_'+version+'_x64-portable.zip';
+    const canonicalDmgs = [base+'_'+version+'_aarch64.dmg',base+'_'+version+'_x64.dmg'];
+    const expected = new Set(['latest.json',sumsFile,canonicalPortable,canonicalPortable+'.sha256',...canonicalDmgs,...signed,...signed.map(x=>x+'.sig')]);
+    if (expected.size !== 18 || names.length !== expected.size || names.some(name=>!expected.has(name))) throw new Error('Desktop unexpected asset inventory');
+  }
+  const sums = parseSha256Sums(sumsText, sumsFile);
+  const expected = new Set(names.filter((name) => name !== sumsFile));
+  const missing = [...expected].filter((name) => !sums.names.has(name));
+  const extra = [...sums.names].filter((name) => !expected.has(name));
+  if (missing.length > 0) throw new Error(`${sumsFile} missing entries: ${missing.join(', ')}`);
+  if (extra.length > 0) throw new Error(`${sumsFile} has unexpected entries: ${extra.join(', ')}`);
+  const platformCount = validateLatestJson(latest, {
+    version, tag, repoSlug, assetNames: assets, sumsNames: sums.names,
+  });
+  return { assetCount: names.length, checksumCount: sums.names.size, platformCount, sumNames: sums.names };
+}
+
+export function validateLocalIdempotence({
+  verifiedAt,
+  engine,
+  desktop,
+  desktopNew,
+  engineShaLocal,
+  desktopShaLocal,
+  engineSnapshotText,
+  engineTagText,
+  desktopSnapshotText = null,
+  desktopTagText = null,
+  desktopPublishedSnapshotText = null,
+  desktopPublishedTagText = null,
+  postReleaseDescendsFromTag = true,
+  postReleaseOnMain = true,
+}) {
+  assertCalendarDate(verifiedAt, 'facts.verified_at');
+  if (engine.sha && engine.sha.toLowerCase() !== engineShaLocal) throw new Error('Local engine tag SHA mismatch');
+  if (desktop.sha && desktop.sha.toLowerCase() !== desktopShaLocal) throw new Error('Local desktop tag SHA mismatch');
+  if (engineSnapshotText !== engineTagText) throw new Error('Engine snapshot differs from local tag blob');
+  if (desktopNew) {
+    const post = validateDesktopPostRelease(desktop.post_release, { tagCommit: desktopShaLocal, defaultNotes: desktop.notes });
+    if (desktopSnapshotText !== desktopTagText) throw new Error('Desktop snapshot differs from local tag blob');
+    if (desktopPublishedSnapshotText !== desktopPublishedTagText) throw new Error('Published desktop snapshot differs from local commit blob');
+    buildDesktopProvenance({
+      version: desktop.version,
+      tag: desktop.tag,
+      tagCommit: desktopShaLocal,
+      tagNotesPath: desktop.notes,
+      tagNotesText: desktopTagText,
+      postReleaseCommit: post.commit,
+      postReleaseNotesPath: post.notes,
+      postReleaseNotesText: desktopPublishedTagText,
+      postReleaseDescendsFromTag,
+      postReleaseOnMain,
+    });
+  }
+  return true;
+}
+
+export function findStaleDesktopMentions(fileTexts, oldDesktop) {
+  const hits = [];
+  for (const [relPath, text] of fileTexts) {
+    normalize(String(text || '')).split('\n').forEach((line, index) => {
+      if (line.includes(oldDesktop)) hits.push(`${relPath}:${index + 1}: ${line.trim()}`);
+    });
+  }
+  return hits;
+}
+
 async function main() {
   // 1. Inputs and clean worktree.
+  const argv = process.argv.slice(2);
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i];
+    if (a === '--apply') apply = true;
+    else if (a === '--facts') factsPath = argv[++i];
+    else if (a === '--engine-repo') engineRepo = resolve(argv[++i]);
+    else if (a === '--desktop-repo') desktopRepo = resolve(argv[++i]);
+    else fail(`Unknown argument: ${a}`);
+  }
+  if (!factsPath) fail('Missing --facts <verified-facts.json>');
   require(existsSync(join(ROOT, 'docs', 'release', 'index.md')), 'Run from the portal worktree');
-  const dirty = git(ROOT, ['status', '--porcelain'])
-    .split('\n')
-    .filter((line) => {
-      if (!line) return false;
-      const path = line.replace(/^\s*[MADRCU?!]{1,2}\s+/, '').trim();
-      return path !== 'scripts/refresh-release.mjs';
-    })
-    .join('\n');
+  const dirty = git(ROOT, ['status', '--porcelain', '--untracked-files=all']).trim();
   require(!dirty, `Portal worktree is dirty:\n${dirty}`);
   const factsRaw = JSON.parse(readFileSync(resolve(factsPath), 'utf8'));
   const e = factsRaw.engine;
   const d = factsRaw.desktop;
   require(factsRaw.verified_at && /^\d{4}-\d{2}-\d{2}$/.test(factsRaw.verified_at), 'facts.verified_at must be YYYY-MM-DD');
+  assertCalendarDate(factsRaw.verified_at, 'facts.verified_at');
   require(e?.version === TARGET.engine, `facts.engine.version must be ${TARGET.engine}`);
   require(e?.tag === `v${TARGET.engine}`, `facts.engine.tag must be v${TARGET.engine}`);
   const desktopNew = d?.version === TARGET.desktop;
@@ -311,7 +689,14 @@ async function main() {
   if (desktopNew) require(d?.unchanged !== true, `facts.desktop unchanged:true cannot be combined with ${TARGET.desktop}`);
   require(d?.tag === `v${d.version}`, `facts.desktop.tag must be v${d.version}`);
   e.notes ||= `docs/releases/${e.version}.md`;
-  if (desktopNew) d.notes ||= `docs/releases/${d.version}.md`;
+  if (desktopNew) {
+    d.notes ||= `docs/releases/${d.version}.md`;
+    try {
+      validateDesktopPostRelease(d.post_release, { defaultNotes: d.notes });
+    } catch (error) {
+      fail(error.message);
+    }
+  }
 
   // Current published state comes from the maintained README table.
   const stateRow = get('README.md').match(/^\| Verified published versions \| `lv24-seo ([^`]+)` \| `([^`]+)` \| (\d{4}-\d{2}-\d{2}) \|$/m);
@@ -327,26 +712,63 @@ async function main() {
 
   const engineSnapPath = `_source/engine-${e.version}-release.md`;
   const desktopSnapPath = `_source/desktop-${TARGET.desktop}-release.md`;
+  const desktopPublishedSnapPath = `_source/desktop-${TARGET.desktop}-published-notes.md`;
   const engineSnapExists = existsSync(join(ROOT, engineSnapPath));
   const desktopSnapExists = existsSync(join(ROOT, desktopSnapPath));
+  const desktopPublishedSnapExists = existsSync(join(ROOT, desktopPublishedSnapPath));
   if (state.engine === TARGET.engine) require(engineSnapExists, `${engineSnapPath} missing for active engine ${TARGET.engine}`);
   else {
     require(state.engine === OLD.engine, `Unsupported active engine version ${state.engine}`);
     require(!engineSnapExists, `${engineSnapPath} exists while active engine is still ${OLD.engine}`);
   }
   if (desktopNew) {
-    if (state.desktop === TARGET.desktopCurrent) require(!desktopSnapExists, `${desktopSnapPath} exists before desktop ${TARGET.desktop} is active`);
+    if (state.desktop === TARGET.desktopCurrent) {
+      require(!desktopSnapExists, `${desktopSnapPath} exists before desktop ${TARGET.desktop} is active`);
+      require(!desktopPublishedSnapExists, `${desktopPublishedSnapPath} exists before desktop ${TARGET.desktop} is active`);
+    } else {
+      require(desktopSnapExists, `${desktopSnapPath} missing for active desktop ${TARGET.desktop}`);
+      require(desktopPublishedSnapExists, `${desktopPublishedSnapPath} missing for active desktop ${TARGET.desktop}`);
+    }
   } else {
     require(!desktopSnapExists, `${desktopSnapPath} exists while Desktop ${TARGET.desktop} is not published; refusing partial state`);
+    require(!desktopPublishedSnapExists, `${desktopPublishedSnapPath} exists while Desktop ${TARGET.desktop} is not published; refusing partial state`);
   }
 
   // Idempotent rerun on an already-refreshed clean tree.
   const alreadyTarget = state.engine === TARGET.engine && (
-    (desktopUnchanged && state.desktop === TARGET.desktopCurrent && engineSnapExists && !desktopSnapExists) ||
-    (desktopNew && state.desktop === TARGET.desktop && engineSnapExists && desktopSnapExists)
+    (desktopUnchanged && state.desktop === TARGET.desktopCurrent && engineSnapExists && !desktopSnapExists && !desktopPublishedSnapExists) ||
+    (desktopNew && state.desktop === TARGET.desktop && engineSnapExists && desktopSnapExists && desktopPublishedSnapExists)
   );
   if (alreadyTarget) {
-    console.log(`Already refreshed for engine ${e.version} and desktop ${d.version}; nothing to do.`);
+    const engineShaLocal = localTagCommit(engineRepo, e.tag);
+    const desktopShaLocal = localTagCommit(desktopRepo, d.tag);
+    const engineTagText = gitRaw(engineRepo, ['show', `${e.tag}:${e.notes}`]);
+    let desktopTagText = null;
+    let desktopPublishedTagText = null;
+    if (desktopNew) {
+      const post = validateDesktopPostRelease(d.post_release, { tagCommit: desktopShaLocal, defaultNotes: d.notes });
+      desktopTagText = gitRaw(desktopRepo, ['show', `${d.tag}:${d.notes}`]);
+      desktopPublishedTagText = gitRaw(desktopRepo, ['show', `${post.commit}:${post.notes}`]);
+      git(desktopRepo, ['merge-base', '--is-ancestor', desktopShaLocal, post.commit]);
+      git(desktopRepo, ['merge-base', '--is-ancestor', post.commit, 'main']);
+    }
+    validateLocalIdempotence({
+      verifiedAt: factsRaw.verified_at,
+      engine: e,
+      desktop: d,
+      desktopNew,
+      engineShaLocal,
+      desktopShaLocal,
+      engineSnapshotText: readFileSync(join(ROOT, engineSnapPath), 'utf8'),
+      engineTagText,
+      desktopSnapshotText: desktopNew ? readFileSync(join(ROOT, desktopSnapPath), 'utf8') : null,
+      desktopTagText,
+      desktopPublishedSnapshotText: desktopNew ? readFileSync(join(ROOT, desktopPublishedSnapPath), 'utf8') : null,
+      desktopPublishedTagText,
+      postReleaseDescendsFromTag: true,
+      postReleaseOnMain: true,
+    });
+    console.log('Already refreshed: local snapshot integrity checked; public release not reverified.');
     return;
   }
 
@@ -369,13 +791,31 @@ async function main() {
   require(!engineRelease.draft && !engineRelease.prerelease && engineRelease.tag_name === e.tag, `Engine release ${e.tag} is not public`);
   const desktopRelease = JSON.parse(gh(['api', `repos/${DESKTOP_REPO_SLUG}/releases/tags/${d.tag}`]));
   require(!desktopRelease.draft && !desktopRelease.prerelease && desktopRelease.tag_name === d.tag, `Desktop release ${d.tag} is not public`);
+  if (desktopNew) require(typeof desktopRelease.published_at === 'string' && desktopRelease.published_at.length > 0, 'Desktop release published_at is missing');
   const assets = new Map(desktopRelease.assets.map((a) => [a.name, a]));
   require(assets.has('latest.json') && assets.has('SHA256SUMS.txt'), 'Desktop release lacks latest.json or SHA256SUMS.txt');
 
-  const latest = JSON.parse(fetchReleaseAsset(DESKTOP_REPO_SLUG, assets.get('latest.json').id));
-  require(latest?.version === d.version, `Desktop latest.json version ${latest?.version} != ${d.version}`);
+  let latest;
+  try {
+    latest = JSON.parse(fetchReleaseAsset(DESKTOP_REPO_SLUG, assets.get('latest.json').id));
+  } catch (error) {
+    fail(`Desktop latest.json is not valid JSON: ${error.message}`);
+  }
   const sums = fetchReleaseAsset(DESKTOP_REPO_SLUG, assets.get('SHA256SUMS.txt').id);
-  const sumNames = new Set(sums.split(/\r?\n/).map((l) => l.trim().split(/\s+/).pop()).filter(Boolean));
+  let releaseContract;
+  try {
+    releaseContract = validateDesktopReleaseContract({
+      version: d.version,
+      tag: d.tag,
+      repoSlug: DESKTOP_REPO_SLUG,
+      assetNames: [...assets.keys()],
+      latest,
+      sumsText: sums,
+    });
+  } catch (error) {
+    fail(`Desktop ${d.tag} release contract invalid: ${error.message}`);
+  }
+  const sumNames = releaseContract.sumNames;
 
   // Desktop bundled engine and minimum come from the tagged desktop source, not from a guess.
   const pin = JSON.parse(git(desktopRepo, ['show', `${d.tag}:scripts/cli-checksums.json`]));
@@ -394,19 +834,6 @@ async function main() {
     require(engineBundled === '0.15.3', `Desktop 0.9.9 tagged pin changed unexpectedly: ${engineBundled}`);
   }
 
-  // Source snapshot files must be exact blobs from the tagged releases.
-  const engineBlob = gitRaw(engineRepo, ['show', `${e.tag}:${e.notes}`]);
-  require(engineBlob.trim().length > 0, 'Tagged engine release notes are empty');
-  if (engineSnapExists) {
-    const currentSnapshot = readFileSync(join(ROOT, engineSnapPath), 'utf8');
-    require(currentSnapshot === engineBlob, `${engineSnapPath} differs from ${e.tag}:${e.notes}`);
-  }
-  let desktopBlob = null;
-  if (desktopNew) {
-    desktopBlob = gitRaw(desktopRepo, ['show', `${d.tag}:${d.notes}`]);
-    require(desktopBlob.trim().length > 0, 'Tagged desktop release notes are empty');
-  }
-
   // Registers, workflows and assets.
   const verifiedRegistries = await verifyRegistries(e.version);
   if (Array.isArray(e.registries_verified)) {
@@ -417,6 +844,74 @@ async function main() {
   if (desktopNew) require(d.run, 'facts.desktop.run is required for a new Desktop publication');
   if (d.run) await verifyRun(d.run, DESKTOP_REPO_SLUG, desktopSha, 'desktop');
 
+  // Source snapshots: exact tagged blobs plus, for Desktop, separate final
+  // published notes from a verified post-release commit (never mixed sources).
+  const engineBlob = gitRaw(engineRepo, ['show', `${e.tag}:${e.notes}`]);
+  require(engineBlob.trim().length > 0, 'Tagged engine release notes are empty');
+  if (engineSnapExists) {
+    const currentSnapshot = readFileSync(join(ROOT, engineSnapPath), 'utf8');
+    require(currentSnapshot === engineBlob, `${engineSnapPath} differs from ${e.tag}:${e.notes}`);
+  }
+  const engineStatus = classifyReleaseNotes(engineBlob).status;
+  let desktopBlob = null;
+  let desktopPublishedBlob = null;
+  let postRelease = null;
+  let desktopProvenance = null;
+  if (desktopNew) {
+    try {
+      postRelease = validateDesktopPostRelease(d.post_release, { tagCommit: desktopSha, defaultNotes: d.notes });
+    } catch (error) {
+      fail(error.message);
+    }
+    desktopBlob = gitRaw(desktopRepo, ['show', `${d.tag}:${d.notes}`]);
+    require(desktopBlob.trim().length > 0, 'Tagged desktop release notes are empty');
+
+    // Verify the final post-release source live: public commit descending from
+    // the immutable tag commit and reachable from public main.
+    let compareFromTag;
+    let compareToMain;
+    let mainSha;
+    try {
+      compareFromTag = JSON.parse(gh(['api', `repos/${DESKTOP_REPO_SLUG}/compare/${desktopSha}...${postRelease.commit}`]));
+      require(compareFromTag.status === 'ahead' && compareFromTag.merge_base_commit?.sha === desktopSha,
+        `Desktop post-release commit ${postRelease.commit} is not a descendant of tag ${d.tag} (${desktopSha})`);
+      const mainRef = JSON.parse(gh(['api', `repos/${DESKTOP_REPO_SLUG}/git/ref/heads/main`]));
+      mainSha = mainRef?.object?.sha;
+      require(/^[0-9a-f]{40}$/.test(String(mainSha || '')), 'Cannot resolve public Desktop main commit');
+      compareToMain = JSON.parse(gh(['api', `repos/${DESKTOP_REPO_SLUG}/compare/${postRelease.commit}...${mainSha}`]));
+      require(['ahead', 'identical'].includes(compareToMain.status) && compareToMain.merge_base_commit?.sha === postRelease.commit,
+        `Desktop post-release commit ${postRelease.commit} is not reachable from public main ${mainSha}`);
+    } catch (error) {
+      fail(error.message);
+    }
+    try {
+      git(desktopRepo, ['cat-file', '-e', `${postRelease.commit}^{commit}`]);
+      git(desktopRepo, ['merge-base', '--is-ancestor', desktopSha, postRelease.commit]);
+      git(desktopRepo, ['merge-base', '--is-ancestor', postRelease.commit, 'main']);
+    } catch (error) {
+      fail(`Desktop post-release commit ${postRelease.commit} is not available locally as a descendant of ${d.tag} reachable from main; sync the Desktop checkout: ${error.message}`);
+    }
+    desktopPublishedBlob = gitRaw(desktopRepo, ['show', `${postRelease.commit}:${postRelease.notes}`]);
+    require(desktopPublishedBlob.trim().length > 0, `Desktop post-release notes ${postRelease.commit}:${postRelease.notes} are empty`);
+    try {
+      desktopProvenance = buildDesktopProvenance({
+        version: d.version,
+        tag: d.tag,
+        tagCommit: desktopSha,
+        tagNotesPath: d.notes,
+        tagNotesText: desktopBlob,
+        postReleaseCommit: postRelease.commit,
+        postReleaseNotesPath: postRelease.notes,
+        postReleaseNotesText: desktopPublishedBlob,
+        postReleaseDescendsFromTag: compareFromTag.status === 'ahead' && compareFromTag.merge_base_commit?.sha === desktopSha,
+        postReleaseOnMain: ['ahead', 'identical'].includes(compareToMain.status) && compareToMain.merge_base_commit?.sha === postRelease.commit,
+        verifiedPublishedAt: desktopRelease.published_at,
+      });
+    } catch (error) {
+      fail(error.message);
+    }
+  }
+
   const facts = {
     e, d, engineBundled, engineSha, desktopSha,
     date: factsRaw.verified_at,
@@ -424,6 +919,9 @@ async function main() {
     desktopNew,
     desktopChanged: desktopNew,
     engineChanged: state.engine !== e.version,
+    desktopTaggedStatus: desktopProvenance?.tagged.status || null,
+    desktopPublishedNotesCommit: postRelease?.commit || null,
+    desktopPublishedNotesPath: postRelease?.notes || null,
   };
 
   // 3. Validate every desktop asset filename referenced by active install pages before editing.
@@ -446,28 +944,44 @@ async function main() {
   }
   require(referencedAssets > 0, 'No desktop install filenames found in active install pages');
 
-  // 4. Snapshot provenance.
+  // 4. Snapshot provenance: exact historical tagged blob and separate final
+  // post-release notes blob. Sources are stored separately and never mixed.
   const engineBlobSha256 = createHash('sha256').update(engineBlob).digest('hex');
   if (state.engine === OLD.engine) put(engineSnapPath, engineBlob);
+  let desktopPublishedBlobSha256 = null;
   if (desktopNew) {
     require(desktopBlob && desktopBlob.trim().length > 0, 'Desktop release notes blob missing');
+    require(desktopPublishedBlob && desktopPublishedBlob.trim().length > 0, 'Desktop post-release notes blob missing');
     require(!existsSync(join(ROOT, desktopSnapPath)), `${desktopSnapPath} already exists; refusing to overwrite an immutable snapshot`);
+    require(!existsSync(join(ROOT, desktopPublishedSnapPath)), `${desktopPublishedSnapPath} already exists; refusing to overwrite an immutable snapshot`);
     put(desktopSnapPath, desktopBlob);
+    put(desktopPublishedSnapPath, desktopPublishedBlob);
+    desktopPublishedBlobSha256 = createHash('sha256').update(desktopPublishedBlob).digest('hex');
   }
   const sourceReadmePath = '_source/README.md';
   let sourceReadme = get(sourceReadmePath);
   const refreshStart = sourceReadme.indexOf('## Verified release refresh (');
-  const engineRow = `| \`engine-${e.version}-release.md\` | \`lv24-seo-optimizer\` \`${e.tag}\` | \`${engineSha}\` |`;
-  const desktopRow = desktopNew ? `| \`desktop-${d.version}-release.md\` | \`lv24-seo-optimizer-desktop\` \`${d.tag}\` | \`${desktopSha}\` |` : null;
   if (refreshStart >= 0) {
     require(state.engine === TARGET.engine, '_source/README.md already has a refresh section while engine is not yet refreshed');
     require(sourceReadme.slice(refreshStart).includes('engine-0.18.1-release.md'), '_source/README.md refresh section lacks engine 0.18.1 provenance');
     require(!sourceReadme.slice(refreshStart).includes('desktop-0.10.0-release.md') || desktopNew,
       '_source/README.md already lists desktop 0.10.0 while desktop is unchanged');
+    require(!sourceReadme.slice(refreshStart).includes('desktop-0.10.0-published-notes.md') || desktopNew,
+      '_source/README.md already lists desktop 0.10.0 published notes while desktop is unchanged');
   }
-  const refreshSection = [`## Verified release refresh (${facts.date})`, '',
-    'The files below are exact Git blobs from the verified public release tags. They do not replace the baseline snapshot or the 2026-12-14 supplement. Candidate wording inside a tagged release note is historical evidence; actual publication status was verified against the registries, GitHub Releases and release assets.',
-    '', '| File | Source tag | Commit |', '|---|---|---|', engineRow, ...(desktopRow ? [desktopRow] : [])].join('\n');
+  const refreshSection = buildRefreshSection({
+    date: facts.date,
+    engine: { version: e.version, tag: e.tag, commit: engineSha, status: engineStatus },
+    desktop: desktopNew ? {
+      version: d.version,
+      tag: d.tag,
+      tagCommit: desktopSha,
+      notesPath: d.notes,
+      taggedStatus: desktopProvenance.tagged.status,
+      publishedCommit: postRelease.commit,
+      publishedNotesPath: postRelease.notes,
+    } : null,
+  });
   if (refreshStart >= 0) {
     const afterHeading = sourceReadme.indexOf('\n## ', refreshStart + 1);
     const suffix = afterHeading >= 0 ? sourceReadme.slice(afterHeading).replace(/^\n+/, '\n\n') : '';
@@ -486,10 +1000,12 @@ async function main() {
   }
   if (desktopNew && state.desktop === TARGET.desktopCurrent) {
     require(!mapText.includes(`desktop-${d.version}-release.md`), 'MAP.md already lists desktop snapshot before refresh');
+    require(!mapText.includes(`desktop-${d.version}-published-notes.md`), 'MAP.md already lists desktop published-notes before refresh');
   }
   const desiredRows = [];
-  if (!mapText.includes(`engine-${e.version}-release.md`)) desiredRows.push(`| \`engine-${e.version}-release.md\` | \`/release/\` | Immutable tagged release refresh. |`);
-  if (desktopNew && !mapText.includes(`desktop-${d.version}-release.md`)) desiredRows.push(`| \`desktop-${d.version}-release.md\` | \`/release/\` | Immutable tagged release refresh. |`);
+  if (!mapText.includes(`engine-${e.version}-release.md`)) desiredRows.push(`| \`engine-${e.version}-release.md\` | \`/release/\` | Exact tagged blob; \`candidate-at-build\` wording retained as historical provenance (publication verified separately). |`);
+  if (desktopNew && !mapText.includes(`desktop-${d.version}-release.md`)) desiredRows.push(`| \`desktop-${d.version}-release.md\` | \`/release/\` | Exact historical tagged blob; \`candidate-at-build\` wording retained as historical provenance, not publication evidence. |`);
+  if (desktopNew && !mapText.includes(`desktop-${d.version}-published-notes.md`)) desiredRows.push(`| \`desktop-${d.version}-published-notes.md\` | \`/release/\` | Final published notes blob from verified post-release commit descending from the tag; separate source from tagged blob. |`);
   if (desiredRows.length > 0) {
     const tension = mapText.indexOf('## Known source tensions');
     require(tension > 0, 'MAP.md lacks Known source tensions heading');
@@ -611,6 +1127,15 @@ async function main() {
     `verified published versions: engine ${e.version} /\n> desktop ${d.version} (${facts.date}).`, 'llms published versions');
   replaceIn('docs/public/llms.txt', /supplement\.\./g, 'supplement.', 'llms double period', 0);
 
+  if (desktopNew) {
+    const activeTexts = walkDocs(join(ROOT, 'docs')).map((full) => {
+      const relPath = rel(full);
+      return [relPath, planned.has(relPath) ? planned.get(relPath) : normalize(readFileSync(full, 'utf8'))];
+    });
+    const staleDesktop = findStaleDesktopMentions(activeTexts, OLD.desktop);
+    require(staleDesktop.length === 0, `Active docs still mention previous desktop ${OLD.desktop}:\n${staleDesktop.join('\n')}`);
+  }
+
   // 9. Report or write; keep historical snapshots and release notes untouched.
   const changed = [];
   for (const [relPath, after] of planned) {
@@ -624,11 +1149,10 @@ async function main() {
     const text = planned.get(relPath) ?? normalize(readFileSync(full, 'utf8'));
     text.split('\n').forEach((line, i) => {
       if (line.includes(OLD.engine)) warnings.push(`${relPath}:${i + 1}: historical engine ${OLD.engine} reference preserved`);
-      if (desktopNew && line.includes(OLD.desktop)) warnings.push(`${relPath}:${i + 1}: still mentions desktop ${OLD.desktop}`);
     });
   }
-  console.log(`verified engine ${e.version} tag=${e.tag} commit=${engineSha} snapshot_sha256=${engineBlobSha256} npm/pypi/mcp=ok`);
-  console.log(`verified desktop ${d.version} tag=${d.tag} commit=${desktopSha} bundled_engine=${engineBundled} min_engine=${minEngine} assets=${assets.size}${desktopUnchanged ? ' unchanged' : ' published'}`);
+  console.log(`verified engine ${e.version} tag=${e.tag} commit=${engineSha} snapshot_sha256=${engineBlobSha256} status=${engineStatus} npm/pypi/mcp=ok`);
+  console.log(`verified desktop ${d.version} tag=${d.tag} commit=${desktopSha} bundled_engine=${engineBundled} min_engine=${minEngine} assets=${assets.size}${desktopUnchanged ? ' unchanged' : ' published'}${desktopNew ? ` tagged_status=${desktopProvenance.tagged.status} tagged_snapshot_sha256=${desktopProvenance.tagged.sha256} post_release_commit=${postRelease.commit} published_notes_sha256=${desktopPublishedBlobSha256}` : ''}`);
   console.log(`verified registries: ${verifiedRegistries.join(', ')}; referenced desktop assets: ${referencedAssets}`);
   console.log(`planned changes (${changed.length} files):`);
   for (const relPath of changed) console.log(`  ${original.get(relPath) === null ? 'A' : 'M'} ${relPath}`);
@@ -641,4 +1165,6 @@ async function main() {
   console.log(`APPLIED ${changed.length} file(s). Run: npm test && npm run lint && npm run docs:build`);
 }
 
-main().catch((error) => fail(error.message));
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => fail(error.message));
+}

@@ -84,7 +84,7 @@ GSC also accepts a service account. Set `providers.gsc.service_account_file` to 
 
 ## Desktop install matrix
 
-Desktop `0.9.9` is the current release and bundles `lv24-seo 0.15.3`; it requires engine `0.15.3` or newer, so an installed `0.15.0` engine is incompatible. Download the assets from the project's Releases page; `SHA256SUMS.txt` covers every published asset.
+Desktop `0.9.9` is the current release and bundles `lv24-seo 0.15.3`; it requires engine `0.15.3` or newer, so an installed `0.15.0` engine is incompatible. Download the assets from the project's Releases page; `SHA256SUMS.txt` lists SHA-256 checksums for every other published asset, including `latest.json` and updater signatures.
 
 | Platform | Assets | Auto-update |
 |---|---|---|
