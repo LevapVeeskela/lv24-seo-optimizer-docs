@@ -5,7 +5,7 @@ description: 配额感知的索引队列、状态、运行和历史，CLI 与只
 
 # 索引自动化
 
-**版本范围（2026-12-15）。** 引擎 [0.18.1](https://pypi.org/project/lv24-seo/0.18.1/) 已发布；桌面版已发布版本为 [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)（内置引擎 0.15.3）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.1/docs)。
+**版本范围（2026-12-17）。** 引擎 [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) 已发布；桌面版已发布版本为 [0.10.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.10.0)（内置引擎 0.18.0）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs)。
 
 索引自动化维护站点地图 URL 的本地队列，在最新数据源配额内提交允许的内容，并记录结果。它是
 CLI 和调度器功能；桌面 `0.9.8` 卡片以只读方式展示相同数据。

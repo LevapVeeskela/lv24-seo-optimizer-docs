@@ -78,6 +78,9 @@ to site routes.
 | `engine-0.18.0-security.md` | `/security/` | Immutable tagged release supplement; earlier guide snapshot retained. |
 | `desktop-0.9.9-release.md` | `/desktop/`, `/install/`, `/release/` | Immutable tagged release supplement; earlier guide snapshot retained. |
 | `engine-0.18.1-release.md` | `/release/` | Exact tagged blob; `candidate-at-build` wording retained as historical provenance (publication verified separately). |
+| `engine-0.18.2-release.md` | `/release/` | Exact tagged blob; `candidate-at-build` wording retained as historical provenance (publication verified separately). |
+| `desktop-0.10.0-release.md` | `/release/` | Exact historical tagged blob; `candidate-at-build` wording retained as historical provenance, not publication evidence. |
+| `desktop-0.10.0-published-notes.md` | `/release/` | Final published notes blob from verified post-release commit descending from the tag; separate source from tagged blob. |
 
 ## Known source tensions
 

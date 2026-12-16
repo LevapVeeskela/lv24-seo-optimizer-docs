@@ -5,7 +5,7 @@ description: 使用稳定错误码诊断认证、存储、抓取、报告、MCP�
 
 # 故障排查
 
-**版本范围（2026-12-15）。** 引擎 [0.18.1](https://pypi.org/project/lv24-seo/0.18.1/) 已发布；桌面版已发布版本为 [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)（内置引擎 0.15.3）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.1/docs)。
+**版本范围（2026-12-17）。** 引擎 [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) 已发布；桌面版已发布版本为 [0.10.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.10.0)（内置引擎 0.18.0）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs)。
 
 先看 `error.code`，不要先看退出码：不同失败可能共享同一个状态，而且
 `PROPERTY_NOT_FOUND` 没有专用退出码。每个 CLI 命令都接受 `--json`：

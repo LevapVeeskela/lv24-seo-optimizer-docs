@@ -5,7 +5,7 @@ description: Install cron, systemd or Task Scheduler jobs, deliver email and Tel
 
 # Automation and delivery
 
-**Version scope (2026-12-15).** Engine [0.18.1](https://pypi.org/project/lv24-seo/0.18.1/) is published; Desktop [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9) remains the published desktop release (bundled engine 0.15.3). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.1/docs).
+**Version scope (2026-12-17).** Engine [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) is published; Desktop [0.10.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.10.0) is the published desktop release (bundled engine 0.18.0). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
 
 There is no daemon. Scheduling is delegated to the host scheduler; the tool provides generators and a `--print` mode so nothing is written without consent. The same report pipeline runs from cron, systemd, Task Scheduler or a CI job.
 

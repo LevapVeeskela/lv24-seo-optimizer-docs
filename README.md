@@ -15,7 +15,7 @@ index: [DOCS.md](DOCS.md).
 | Version set | Engine | Desktop | Date |
 |---|---|---|---|
 | Documented snapshot (`_source/`) | `lv24-seo 0.15.2` | `0.9.8` | 2026-11-18 |
-| Verified published versions | `lv24-seo 0.18.1` | `0.9.9` | 2026-12-15 |
+| Verified published versions | `lv24-seo 0.18.2` | `0.10.0` | 2026-12-17 |
 
 The portal documents the snapshot; the product repositories remain the source of truth. A patch
 release does not update the site automatically — refreshing the snapshot is a deliberate change
@@ -250,4 +250,4 @@ The LV24 SEO Optimizer engine and desktop application are Apache-2.0; see
 contains the static documentation site and the `_source/` snapshot; the site
 content is © LV24.
 
-The 2026-12-14 release supplement and the 2026-12-15 release refresh preserve the original guide baseline and add exact tagged sources for engine 0.18.0 / Desktop 0.9.9 and engine 0.18.1. See [snapshot provenance](_source/README.md). The portal release page distinguishes published distributions from candidates; it does not assert that all older walkthroughs have been rewritten.
+The 2026-12-14 release supplement and the 2026-12-17 release refresh preserve the original guide baseline and add exact tagged sources for engine 0.18.1 / Desktop 0.9.9, engine 0.18.2 and Desktop 0.10.0. See [snapshot provenance](_source/README.md). The portal release page distinguishes published distributions from candidates; it does not assert that all older walkthroughs have been rewritten.
