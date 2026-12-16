@@ -300,6 +300,7 @@ function exactAssetMatches(names, pattern, count, label) {
 
 const CANDIDATE_RELEASE_PATTERNS = [
   ['release candidate', /\brelease candidate\b/i],
+  ['patch candidate; not published', /\bpatch candidate;\s*not published\b/i],
   ['source candidate only', /\bsource candidate only\b/i],
   ['remains the published version', /\bremains the published (?:desktop )?(?:version|release)\b/i],
   ['sidecar checksums have been reset', /\bsidecar checksums have been reset\b/i],

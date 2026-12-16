@@ -315,6 +315,9 @@ test('candidate-at-build tagged blob stays historical while final notes come fro
   assert.ok(taggedClass.candidateMarkers.includes('release candidate'));
   assert.throws(() => assertPublishedReleaseNotes(CANDIDATE_NOTES), /not a published release note/);
   assert.equal(classifyReleaseNotes(RELEASED_NOTES).status, 'published-at-tag');
+  const patchCandidate = classifyReleaseNotes('# 0.18.2 - hardening\n\nStatus: patch candidate; not published.\n');
+  assert.equal(patchCandidate.status, 'candidate-at-build');
+  assert.ok(patchCandidate.candidateMarkers.includes('patch candidate; not published'));
   const post = validateDesktopPostRelease(
     { commit: POST_COMMIT, notes: 'docs/releases/0.10.0.md' },
     { tagCommit: TAG_COMMIT, defaultNotes: 'docs/releases/0.10.0.md' },
