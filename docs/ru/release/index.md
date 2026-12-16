@@ -1,16 +1,19 @@
 ---
 title: Релизы и обновления
-description: Проверенный релиз движка 0.18.1, Desktop 0.9.9, безопасное обновление и история релизов.
+description: Проверенный релиз движка 0.18.2, Desktop 0.10.0, безопасное обновление и история релизов.
 ---
 
 # Релизы и обновления
 
-## Проверенный статус релизов (2026-12-15)
+## Проверенный статус релизов (2026-12-17)
 
-Движок **0.18.1** опубликован на [PyPI](https://pypi.org/project/lv24-seo/0.18.1/), [npm](https://www.npmjs.com/package/@lv24/seo/v/0.18.1) и в MCP Registry. Артефакты сверены с [релизным workflow](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49411678327) для тега `v0.18.1` (`dfbe018a8`). См. [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.1). Desktop **0.9.9** остаётся опубликованным релизом Desktop ([GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)) и включает движок **0.15.3**; 0.10.0 ещё не опубликован.
+Движок **0.18.2** опубликован на [PyPI](https://pypi.org/project/lv24-seo/0.18.2/), [npm](https://www.npmjs.com/package/@lv24/seo/v/0.18.2) и в MCP Registry. Артефакты сверены с [релизным workflow](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49923105752) для тега `v0.18.2` (`025c2e98b`). См. [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.2). Desktop **0.10.0** опубликован в [GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.10.0) и включает движок **0.18.0**; набор релизных файлов, `latest.json` и манифест `SHA256SUMS.txt` проверены (тег `v0.10.0`, `e59372955`).
 
-- [Примечания к релизу движка](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.1/docs/releases/0.18.1.md)
+- [Примечания к релизу движка](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.2/docs/releases/0.18.2.md) · [Примечания к релизу Desktop](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/blob/20bf3de19a8682d0285d0c3c0bceea58b785c24b/docs/releases/0.10.0.md)
 - SQLite schema 17 и контракт из 20 MCP-инструментов не меняются; остановите старые процессы записи и проверьте резервную копию перед обновлением; не понижайте версию мигрированной базы.
+- Движок 0.18.2 усиливает изолированный Chromium replay: явные CPU-only флаги запуска (`--disable-gpu`, `--disable-gpu-compositing`), строгая проверка точного состава устройств и каноническая валидация ответов и кадров replay; схема 17 и 20 MCP-инструментов не изменены.
+- Desktop 0.10.0 включает движок 0.18.0 (не 0.18.2) и добавляет диагностику на основе доказательств, ограниченный анализ тем и контентной деградации, офлайн-регрессию, управляемые задания обхода с явным восстановлением и опциональную проверку облачной моделью.
+- Встроенные обновления Desktop охватывают Windows NSIS, macOS .app и Linux AppImage; DEB, RPM и portable ZIP обновляются вручную. OS-установщики остаются без подписи или с ad-hoc подписью; подписи updater отдельные.
 
 ## Исторический снимок релизов (2026-11-18)
 

@@ -5,7 +5,7 @@ description: LV24 SEO Optimizer 桌面外壳增加了什么、签名更新如何
 
 # 桌面应用
 
-**版本范围（2026-12-15）。** 引擎 [0.18.1](https://pypi.org/project/lv24-seo/0.18.1/) 已发布；桌面版已发布版本为 [0.9.9](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.9.9)（内置引擎 0.15.3）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.1/docs)。
+**版本范围（2026-12-17）。** 引擎 [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) 已发布；桌面版已发布版本为 [0.10.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.10.0)（内置引擎 0.18.0）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs)。
 
 LV24 SEO Optimizer Desktop 是围绕 `lv24-seo` 引擎的本地、离线优先 Tauri v2 外壳。Python CLI 仍是核心引擎：它负责提供商客户端、抓取规则、分析、报告构建和投递。桌面端增加的是 React 界面和 Rust 进程桥，而不是第二套 SEO 实现。
 
@@ -46,12 +46,12 @@ lv24-seo report weekly --days 7 --lag-days 2 --json
 
 | 包类型 | 安装方式 | 应用内更新 |
 |---|---|---|
-| Windows NSIS | `LV24.SEO.Optimizer_0.9.9_x64-setup.exe` | 是 |
-| Windows 便携 ZIP | `LV24-SEO-Optimizer_0.9.9_x64-portable.zip`；解压整个文件夹并运行 `lv24-seo-desktop.exe` | 否 |
-| Linux AppImage | `LV24.SEO.Optimizer_0.9.9_amd64.AppImage`；`chmod +x` 并运行 | 是 |
-| Linux deb | `LV24.SEO.Optimizer_0.9.9_amd64.deb`；`sudo apt install ./*_amd64.deb` | 否 |
-| Linux rpm | `LV24.SEO.Optimizer-0.9.9-1.x86_64.rpm`；`sudo dnf install ./*_amd64.rpm` | 否 |
-| macOS `.app`（来自 DMG） | `LV24.SEO.Optimizer_0.9.9_aarch64.dmg` 或 `LV24.SEO.Optimizer_0.9.9_x64.dmg`；拖到 Applications | 是 |
+| Windows NSIS | `LV24.SEO.Optimizer_0.10.0_x64-setup.exe` | 是 |
+| Windows 便携 ZIP | `LV24-SEO-Optimizer_0.10.0_x64-portable.zip`；解压整个文件夹并运行 `lv24-seo-desktop.exe` | 否 |
+| Linux AppImage | `LV24.SEO.Optimizer_0.10.0_amd64.AppImage`；`chmod +x` 并运行 | 是 |
+| Linux deb | `LV24.SEO.Optimizer_0.10.0_amd64.deb`；`sudo apt install ./*_amd64.deb` | 否 |
+| Linux rpm | `LV24.SEO.Optimizer-0.10.0-1.x86_64.rpm`；`sudo dnf install ./*_amd64.rpm` | 否 |
+| macOS `.app`（来自 DMG） | `LV24.SEO.Optimizer_0.10.0_aarch64.dmg` 或 `LV24.SEO.Optimizer_0.10.0_x64.dmg`；拖到 Applications | 是 |
 | MSI | 本项目不生产 | 否 |
 
 Windows 需要 Windows 10/11 x64 和 WebView2。Linux 仅提供 x64，基于 Ubuntu 22.04 构建，glibc 2.35 基线。macOS 需要 13 或更高；Apple silicon 使用 arm64 DMG，Intel 使用 x64 DMG。操作系统包未签名或仅 ad-hoc 签名，因此 SmartScreen 和 Gatekeeper 警告是预期行为。运行安装器前请校验 `SHA256SUMS.txt`。
