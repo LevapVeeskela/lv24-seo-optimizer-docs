@@ -77,7 +77,7 @@ to site routes.
 | `engine-0.18.0-architecture.md` | `/architecture/` | Immutable tagged release supplement; earlier guide snapshot retained. |
 | `engine-0.18.0-security.md` | `/security/` | Immutable tagged release supplement; earlier guide snapshot retained. |
 | `desktop-0.9.9-release.md` | `/desktop/`, `/install/`, `/release/` | Immutable tagged release supplement; earlier guide snapshot retained. |
-| `engine-0.18.1-release.md` | `/release/` | Immutable tagged release refresh. |
+| `engine-0.18.1-release.md` | `/release/` | Exact tagged blob; `candidate-at-build` wording retained as historical provenance (publication verified separately). |
 
 ## Known source tensions
 

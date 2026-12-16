@@ -22,8 +22,8 @@ The baseline above is historical, not the current version. The added versioned f
 
 ## Verified release refresh (2026-12-15)
 
-The files below are exact Git blobs from the verified public release tags. They do not replace the baseline snapshot or the 2026-12-14 supplement. Candidate wording inside a tagged release note is historical evidence; actual publication status was verified against the registries, GitHub Releases and release assets.
+The files below are exact Git blobs from verified release sources. They do not replace the baseline snapshot or the 2026-12-14 supplement. Tagged release notes can contain `candidate-at-build` wording; that wording is retained as historical provenance only and is not publication evidence. Publication status was verified separately against the registries, GitHub Releases, validated release assets and the completed release run. Final published notes are bound to the canonical `docs/releases/<version>.md` path, the versioned Desktop title, an explicit `**Status: released (YYYY-MM-DD).**` line with a valid calendar date, and the public release `published_at` UTC date when provided.
 
-| File | Source tag | Commit |
-|---|---|---|
-| `engine-0.18.1-release.md` | `lv24-seo-optimizer` `v0.18.1` | `dfbe018a882548c9f2f8224853fb590e4eff9b92` |
+| File | Role | Source | Commit | Status |
+|---|---|---|---|---|
+| `engine-0.18.1-release.md` | exact tagged release notes blob | `lv24-seo-optimizer` `v0.18.1` | `dfbe018a882548c9f2f8224853fb590e4eff9b92` | `candidate-at-build` wording retained as historical provenance; publication verified separately |
