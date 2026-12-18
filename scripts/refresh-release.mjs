@@ -1,6 +1,6 @@
 // Refresh active portal release facts from verified public releases.
-// Supports a single-component engine refresh while Desktop stays on its already
-// published release, and a later full refresh after Desktop is published.
+// Supports an engine refresh, a Desktop refresh on an unchanged engine line,
+// and a full refresh after a new Desktop release is published.
 //
 //   node scripts/refresh-release.mjs --facts <verified-facts.json>          # dry run
 //   node scripts/refresh-release.mjs --facts <verified-facts.json> --apply  # write
@@ -15,9 +15,7 @@
 //   "verified_at": "YYYY-MM-DD",
 //   "engine": { "version": "0.18.2", "tag": "v0.18.2", "run": 123,
 //               "sha": "<optional expected commit>", "notes": "docs/releases/0.18.2.md" },
-//   // Engine-only refresh while Desktop 0.9.9 remains the published release:
-//   "desktop": { "version": "0.9.9", "tag": "v0.9.9", "unchanged": true },
-//   // Later full refresh after Desktop 0.10.0 is publicly approved/published.
+//   // Desktop 0.11.0 refresh while engine 0.18.2 stays published:
 //   // `notes` is the exact historical tagged blob; it may remain candidate-at-build
 //   // wording (immutable tags must not be rewritten). `post_release` is a separate
 //   // verified post-release commit on public main descending from the tag and
@@ -26,22 +24,20 @@
 //   // title `# LV24 SEO Optimizer Desktop <version>` and an explicit
 //   // `**Status: released (YYYY-MM-DD).**` line (valid calendar date; when the
 //   // public release API supplies published_at, the UTC date must match).
-//   "desktop": { "version": "0.10.0", "tag": "v0.10.0", "run": 123,
-//                "sha": "<expected tag commit>", "bundled_engine": "0.18.0",
-//                "min_engine": "0.18.0", "notes": "docs/releases/0.10.0.md",
+//   "desktop": { "version": "0.11.0", "tag": "v0.11.0", "run": 123,
+//                "sha": "<expected tag commit>", "bundled_engine": "0.18.2",
+//                "min_engine": "0.18.2", "notes": "docs/releases/0.11.0.md",
 //                "post_release": { "commit": "<40-hex verified post-release commit>",
-//                                  "notes": "docs/releases/0.10.0.md" } },
+//                                  "notes": "docs/releases/0.11.0.md" } },
 //   "highlights": { "en": ["..."], "ru": ["..."], "zh": ["..."] }
 // }
 //
-// Desktop `unchanged: true` keeps 0.9.9 and its tagged pin/bundled engine
-// (0.15.3), adds no Desktop snapshot and changes no install filenames.
 // Refuses a dirty worktree, unpublished/missing tags or releases, unverified
 // registry entries, unexpected asset names, missing final post-release notes,
 // or hardcoded stale SHAs. Signatures/flags in synthetic tests are metadata
 // shape fixtures only; this script does not perform cryptographic verification.
 // Dry run is the default; --apply writes the planned changes and leaves
-// historical release notes, the baseline snapshot and the 2026-12-14 supplement untouched.
+// historical release notes, the baseline snapshot and earlier refresh sections untouched.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
@@ -54,8 +50,8 @@ const ENGINE_REPO_SLUG = 'LevapVeeskela/lv24-seo-optimizer';
 const DESKTOP_REPO_SLUG = 'LevapVeeskela/lv24-seo-optimizer-desktop';
 const ENGINE_GH = `https://github.com/${ENGINE_REPO_SLUG}`;
 const DESKTOP_GH = `https://github.com/${DESKTOP_REPO_SLUG}`;
-const OLD = { engine: '0.18.1', desktop: '0.9.9' };
-const TARGET = { engine: '0.18.2', desktop: '0.10.0', desktopCurrent: '0.9.9' };
+const OLD = { engine: '0.18.2', desktop: '0.10.0' };
+const TARGET = { engine: '0.18.2', desktop: '0.11.0', desktopCurrent: '0.10.0' };
 
 let apply = false;
 let factsPath = null;
@@ -338,7 +334,7 @@ export function assertPublishedReleaseNotes(text, label = 'release notes') {
   return true;
 }
 
-export function validateDesktopPostRelease(postRelease, { tagCommit = null, defaultNotes = 'docs/releases/0.10.0.md' } = {}) {
+export function validateDesktopPostRelease(postRelease, { tagCommit = null, defaultNotes = 'docs/releases/0.11.0.md' } = {}) {
   if (!postRelease || typeof postRelease !== 'object' || Array.isArray(postRelease)) {
     throw new Error('facts.desktop.post_release {commit, notes} is required for a new Desktop publication; a tagged blob may remain candidate-at-build');
   }
@@ -446,13 +442,14 @@ export function buildDesktopProvenance({
   };
 }
 
-export function buildRefreshSection({ date, engine, desktop = null }) {
-  const engineStatusNote = engine.status === 'candidate-at-build'
-    ? '`candidate-at-build` wording retained as historical provenance; publication verified separately'
-    : `\`${engine.status}\`; publication verified separately`;
-  const rows = [
-    `| \`engine-${engine.version}-release.md\` | exact tagged release notes blob | \`lv24-seo-optimizer\` \`${engine.tag}\` | \`${engine.commit}\` | ${engineStatusNote} |`,
-  ];
+export function buildRefreshSection({ date, engine = null, desktop = null }) {
+  const rows = [];
+  if (engine) {
+    const engineStatusNote = engine.status === 'candidate-at-build'
+      ? '`candidate-at-build` wording retained as historical provenance; publication verified separately'
+      : `\`${engine.status}\`; publication verified separately`;
+    rows.push(`| \`engine-${engine.version}-release.md\` | exact tagged release notes blob | \`lv24-seo-optimizer\` \`${engine.tag}\` | \`${engine.commit}\` | ${engineStatusNote} |`);
+  }
   let paragraph = 'The files below are exact Git blobs from verified release sources. They do not replace the baseline snapshot or the 2026-12-14 supplement. Tagged release notes can contain `candidate-at-build` wording; that wording is retained as historical provenance only and is not publication evidence. Publication status was verified separately against the registries, GitHub Releases, validated release assets and the completed release run. Final published notes are bound to the canonical `docs/releases/<version>.md` path, the versioned Desktop title, an explicit `**Status: released (YYYY-MM-DD).**` line with a valid calendar date, and the public release `published_at` UTC date when provided.';
   if (desktop) {
     const taggedNote = desktop.taggedStatus === 'candidate-at-build'
@@ -651,11 +648,31 @@ export function validateLocalIdempotence({
   return true;
 }
 
+function isStaleDesktopOccurrence(line, index, oldDesktop) {
+  const immediate = line.slice(Math.max(0, index - 30), index);
+  const before = line.slice(0, index);
+  const after = line.slice(index + oldDesktop.length);
+  // Historical engine 0.10.0 references share a version number with old
+  // Desktop releases; only flag occurrences used in Desktop context.
+  const engineContext = /(Engine|Движок|движ\w*|引擎|lv24-seo|MIN_ENGINE_VERSION|engine-releases-|engine version)[^0-9]{0,25}$/i.test(immediate);
+  const desktopContext = /(Desktop|Настольн|настольн|桌面|приложен|optimizer[_-])/i.test(before)
+    || /(Desktop|Настольн|桌面)/i.test(after);
+  return !engineContext && desktopContext;
+}
+
 export function findStaleDesktopMentions(fileTexts, oldDesktop) {
   const hits = [];
   for (const [relPath, text] of fileTexts) {
     normalize(String(text || '')).split('\n').forEach((line, index) => {
-      if (line.includes(oldDesktop)) hits.push(`${relPath}:${index + 1}: ${line.trim()}`);
+      let from = 0;
+      let stale = false;
+      while (!stale) {
+        const at = line.indexOf(oldDesktop, from);
+        if (at < 0) break;
+        if (isStaleDesktopOccurrence(line, at, oldDesktop)) stale = true;
+        from = at + oldDesktop.length;
+      }
+      if (stale) hits.push(`${relPath}:${index + 1}: ${line.trim()}`);
     });
   }
   return hits;
@@ -703,13 +720,14 @@ async function main() {
   const stateRow = get('README.md').match(/^\| Verified published versions \| `lv24-seo ([^`]+)` \| `([^`]+)` \| (\d{4}-\d{2}-\d{2}) \|$/m);
   require(stateRow, 'README.md verified published versions row not found');
   const state = { engine: stateRow[1], desktop: stateRow[2], date: stateRow[3] };
+  const engineChanged = state.engine !== e.version;
   require([OLD.engine, TARGET.engine].includes(state.engine), `Unsupported active engine version ${state.engine}`);
   require([TARGET.desktopCurrent, TARGET.desktop].includes(state.desktop), `Unsupported active desktop version ${state.desktop}`);
   if (state.desktop === TARGET.desktop) {
-    require(desktopNew, 'Desktop 0.10.0 is already active; pass published Desktop 0.10.0 facts');
+    require(desktopNew, `Desktop ${TARGET.desktop} is already active; pass published Desktop ${TARGET.desktop} facts`);
     require(state.engine === TARGET.engine, `Inconsistent state: engine ${state.engine}, desktop ${state.desktop}`);
   }
-  if (desktopUnchanged) require(state.desktop === TARGET.desktopCurrent, 'Desktop 0.9.9 unchanged facts cannot be used after 0.10.0 is published');
+  if (desktopUnchanged) require(state.desktop === TARGET.desktopCurrent, `Desktop ${TARGET.desktopCurrent} unchanged facts cannot be used after ${TARGET.desktop} is published`);
 
   const engineSnapPath = `_source/engine-${e.version}-release.md`;
   const desktopSnapPath = `_source/desktop-${TARGET.desktop}-release.md`;
@@ -919,7 +937,7 @@ async function main() {
     highlights: factsRaw.highlights || {},
     desktopNew,
     desktopChanged: desktopNew,
-    engineChanged: state.engine !== e.version,
+    engineChanged,
     desktopTaggedStatus: desktopProvenance?.tagged.status || null,
     desktopPublishedNotesCommit: postRelease?.commit || null,
     desktopPublishedNotesPath: postRelease?.notes || null,
@@ -948,7 +966,7 @@ async function main() {
   // 4. Snapshot provenance: exact historical tagged blob and separate final
   // post-release notes blob. Sources are stored separately and never mixed.
   const engineBlobSha256 = createHash('sha256').update(engineBlob).digest('hex');
-  if (state.engine === OLD.engine) put(engineSnapPath, engineBlob);
+  if (facts.engineChanged && state.engine === OLD.engine) put(engineSnapPath, engineBlob);
   let desktopPublishedBlobSha256 = null;
   if (desktopNew) {
     require(desktopBlob && desktopBlob.trim().length > 0, 'Desktop release notes blob missing');
@@ -961,7 +979,7 @@ async function main() {
   }
   const sourceReadmePath = '_source/README.md';
   let sourceReadme = get(sourceReadmePath);
-  const refreshStart = sourceReadme.indexOf('## Verified release refresh (');
+  const refreshStart = sourceReadme.lastIndexOf('## Verified release refresh (');
   const existingRefreshSection = refreshStart >= 0
     ? (() => {
         const afterHeading = sourceReadme.indexOf('\n## ', refreshStart + 1);
@@ -969,7 +987,13 @@ async function main() {
       })()
     : '';
   if (refreshStart >= 0) {
-    if (state.engine === TARGET.engine) {
+    if (state.engine === TARGET.engine && !engineChanged) {
+      require(sourceReadme.includes(`engine-${e.version}-release.md`), `_source/README.md lacks engine ${e.version} provenance`);
+      require(!sourceReadme.includes(`desktop-${TARGET.desktop}-release.md`),
+        `_source/README.md already lists desktop ${TARGET.desktop} before refresh`);
+      require(!sourceReadme.includes(`desktop-${TARGET.desktop}-published-notes.md`),
+        `_source/README.md already lists desktop ${TARGET.desktop} published notes before refresh`);
+    } else if (state.engine === TARGET.engine) {
       require(existingRefreshSection.includes(`engine-${e.version}-release.md`), `_source/README.md refresh section lacks engine ${e.version} provenance`);
       require(!existingRefreshSection.includes(`desktop-${TARGET.desktop}-release.md`) || desktopNew,
         `_source/README.md already lists desktop ${TARGET.desktop} while desktop is unchanged`);
@@ -985,7 +1009,7 @@ async function main() {
   }
   const refreshSection = buildRefreshSection({
     date: facts.date,
-    engine: { version: e.version, tag: e.tag, commit: engineSha, status: engineStatus },
+    engine: engineChanged ? { version: e.version, tag: e.tag, commit: engineSha, status: engineStatus } : null,
     desktop: desktopNew ? {
       version: d.version,
       tag: d.tag,
@@ -996,7 +1020,10 @@ async function main() {
       publishedNotesPath: postRelease.notes,
     } : null,
   });
-  if (refreshStart >= 0 && state.engine === TARGET.engine) {
+  const replaceLatestRefresh = refreshStart >= 0
+    && state.engine === TARGET.engine
+    && !existingRefreshSection.includes(`desktop-${TARGET.desktopCurrent}-release.md`);
+  if (replaceLatestRefresh) {
     const afterHeading = sourceReadme.indexOf('\n## ', refreshStart + 1);
     const suffix = afterHeading >= 0 ? sourceReadme.slice(afterHeading).replace(/^\n+/, '\n\n') : '';
     sourceReadme = `${sourceReadme.slice(0, refreshStart).replace(/\s*$/, '')}\n\n${refreshSection}${suffix}`.replace(/\s*$/, '') + '\n';
@@ -1018,7 +1045,10 @@ async function main() {
   }
   const desiredRows = [];
   if (!mapText.includes(`engine-${e.version}-release.md`)) desiredRows.push(`| \`engine-${e.version}-release.md\` | \`/release/\` | Exact tagged blob; \`candidate-at-build\` wording retained as historical provenance (publication verified separately). |`);
-  if (desktopNew && !mapText.includes(`desktop-${d.version}-release.md`)) desiredRows.push(`| \`desktop-${d.version}-release.md\` | \`/release/\` | Exact historical tagged blob; \`candidate-at-build\` wording retained as historical provenance, not publication evidence. |`);
+  const taggedMapNote = desktopProvenance?.tagged.status === 'candidate-at-build'
+    ? 'Exact historical tagged blob; `candidate-at-build` wording retained as historical provenance, not publication evidence.'
+    : 'Exact tagged blob; publication verified separately.';
+  if (desktopNew && !mapText.includes(`desktop-${d.version}-release.md`)) desiredRows.push(`| \`desktop-${d.version}-release.md\` | \`/release/\` | ${taggedMapNote} |`);
   if (desktopNew && !mapText.includes(`desktop-${d.version}-published-notes.md`)) desiredRows.push(`| \`desktop-${d.version}-published-notes.md\` | \`/release/\` | Final published notes blob from verified post-release commit descending from the tag; separate source from tagged blob. |`);
   if (desiredRows.length > 0) {
     const tension = mapText.indexOf('## Known source tensions');
@@ -1128,11 +1158,14 @@ async function main() {
     'current published-versions sentence');
   replaceIn('AGENTS.md', /current products engine `[^`]+` \/ desktop `[^`]+`/,
     `current products engine \`${e.version}\` / desktop \`${d.version}\``, 'AGENTS current products line');
-  const refreshSources = [`engine ${OLD.engine} / Desktop ${OLD.desktop}`, `engine ${e.version}`, ...(desktopNew ? [`Desktop ${d.version}`] : [])];
+  const refreshSources = engineChanged
+    ? [`engine ${OLD.engine} / Desktop ${OLD.desktop}`, `engine ${e.version}`, ...(desktopNew ? [`Desktop ${d.version}`] : [])]
+    : ['engine 0.18.1 / Desktop 0.9.9', `engine ${e.version}`, `Desktop ${OLD.desktop}`, ...(desktopNew ? [`Desktop ${d.version}`] : [])];
   const refreshSourcesText = refreshSources.length === 2
     ? `${refreshSources[0]} and ${refreshSources[1]}`
     : `${refreshSources.slice(0, -1).join(', ')} and ${refreshSources[refreshSources.length - 1]}`;
-  const summaryParagraph = `The 2026-12-14 release supplement and the ${facts.date} release refresh preserve the original guide baseline and add exact tagged sources for ${refreshSourcesText}. See [snapshot provenance](_source/README.md). The portal release page distinguishes published distributions from candidates; it does not assert that all older walkthroughs have been rewritten.`;
+  const refreshDates = engineChanged ? `${facts.date} release refresh` : `2026-12-15, 2026-12-17 and ${facts.date} release refreshes`;
+  const summaryParagraph = `The 2026-12-14 release supplement and the ${refreshDates} preserve the original guide baseline and add exact tagged sources for ${refreshSourcesText}. See [snapshot provenance](_source/README.md). The portal release page distinguishes published distributions from candidates; it does not assert that all older walkthroughs have been rewritten.`;
   for (const relPath of ['README.md', 'ARCHITECTURE.md', 'AGENTS.md']) {
     replaceIn(relPath, /The 2026-12-14 release supplement[\s\S]*?rewritten\./,
       summaryParagraph, 'release supplement paragraph');
@@ -1157,13 +1190,15 @@ async function main() {
     if (before !== after) changed.push(relPath);
   }
   const warnings = [];
-  for (const full of walkDocs(join(ROOT, 'docs'))) {
-    const relPath = rel(full);
-    if (/^docs\/(ru\/|zh\/)?release\/index\.md$/.test(relPath)) continue;
-    const text = planned.get(relPath) ?? normalize(readFileSync(full, 'utf8'));
-    text.split('\n').forEach((line, i) => {
-      if (line.includes(OLD.engine)) warnings.push(`${relPath}:${i + 1}: historical engine ${OLD.engine} reference preserved`);
-    });
+  if (facts.engineChanged) {
+    for (const full of walkDocs(join(ROOT, 'docs'))) {
+      const relPath = rel(full);
+      if (/^docs\/(ru\/|zh\/)?release\/index\.md$/.test(relPath)) continue;
+      const text = planned.get(relPath) ?? normalize(readFileSync(full, 'utf8'));
+      text.split('\n').forEach((line, i) => {
+        if (line.includes(OLD.engine)) warnings.push(`${relPath}:${i + 1}: historical engine ${OLD.engine} reference preserved`);
+      });
+    }
   }
   console.log(`verified engine ${e.version} tag=${e.tag} commit=${engineSha} snapshot_sha256=${engineBlobSha256} status=${engineStatus} npm/pypi/mcp=ok`);
   console.log(`verified desktop ${d.version} tag=${d.tag} commit=${desktopSha} bundled_engine=${engineBundled} min_engine=${minEngine} assets=${assets.size}${desktopUnchanged ? ' unchanged' : ' published'}${desktopNew ? ` tagged_status=${desktopProvenance.tagged.status} tagged_snapshot_sha256=${desktopProvenance.tagged.sha256} post_release_commit=${postRelease.commit} published_notes_sha256=${desktopPublishedBlobSha256}` : ''}`);
