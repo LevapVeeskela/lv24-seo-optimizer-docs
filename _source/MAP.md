@@ -81,6 +81,8 @@ to site routes.
 | `engine-0.18.2-release.md` | `/release/` | Exact tagged blob; `candidate-at-build` wording retained as historical provenance (publication verified separately). |
 | `desktop-0.10.0-release.md` | `/release/` | Exact historical tagged blob; `candidate-at-build` wording retained as historical provenance, not publication evidence. |
 | `desktop-0.10.0-published-notes.md` | `/release/` | Final published notes blob from verified post-release commit descending from the tag; separate source from tagged blob. |
+| `desktop-0.11.0-release.md` | `/release/` | Exact tagged blob; publication verified separately. |
+| `desktop-0.11.0-published-notes.md` | `/release/` | Final published notes blob from verified post-release commit descending from the tag; separate source from tagged blob. |
 
 ## Known source tensions
 

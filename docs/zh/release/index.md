@@ -1,19 +1,19 @@
 ---
 title: 发行与更新
-description: 已验证的引擎 0.18.2 发布、桌面版 0.10.0、安全升级及历史发布说明。
+description: 已验证的引擎 0.18.2 发布、桌面版 0.11.0、安全升级及历史发布说明。
 ---
 
 # 发行与更新
 
-## 已验证的发布状态（2026-12-17）
+## 已验证的发布状态（2026-12-18）
 
-引擎 **0.18.2** 已在 [PyPI](https://pypi.org/project/lv24-seo/0.18.2/)、[npm](https://www.npmjs.com/package/@lv24/seo/v/0.18.2) 和 MCP Registry 发布。制品已与标签 `v0.18.2`（`025c2e98b`）的[发布工作流](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49923105752)核对。参见 [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.2)。桌面版 **0.10.0** 已在 [GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.10.0) 发布，内置引擎 **0.18.0**；发布资源集合、`latest.json` 与 `SHA256SUMS.txt` 清单均已核对（标签 `v0.10.0`，`e59372955`）。
+引擎 **0.18.2** 已在 [PyPI](https://pypi.org/project/lv24-seo/0.18.2/)、[npm](https://www.npmjs.com/package/@lv24/seo/v/0.18.2) 和 MCP Registry 发布。制品已与标签 `v0.18.2`（`025c2e98b`）的[发布工作流](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49923105752)核对。参见 [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.2)。桌面版 **0.11.0** 已在 [GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.0) 发布，内置引擎 **0.18.2**；发布资源集合、`latest.json` 与 `SHA256SUMS.txt` 清单均已核对（标签 `v0.11.0`，`833086cec`）。
 
-- [引擎发布说明](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.2/docs/releases/0.18.2.md) · [桌面版发布说明](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/blob/20bf3de19a8682d0285d0c3c0bceea58b785c24b/docs/releases/0.10.0.md)
+- [引擎发布说明](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.2/docs/releases/0.18.2.md) · [桌面版发布说明](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/blob/3168a79501da2c49fb9552c0e75a907c5d726444/docs/releases/0.11.0.md)
 - SQLite schema 17 与 20 个 MCP 工具契约保持不变；升级前请停止旧写入进程并验证备份，不要降级已迁移的数据库。
-- 引擎 0.18.2 加强隔离 Chromium 回放：显式仅 CPU 启动参数（`--disable-gpu`、`--disable-gpu-compositing`）、严格的精确设备清单检查以及规范化回放响应/帧校验；schema 17 和 20 个 MCP 工具保持不变。
-- Desktop 0.10.0 内置引擎 0.18.0（非 0.18.2），新增基于证据的诊断、受限主题与内容衰退分析、离线回归检查、带显式恢复的受管抓取任务以及可选的云模型审查。
-- Desktop 应用内更新支持 Windows NSIS、macOS .app 和 Linux AppImage；DEB、RPM 和 portable ZIP 为手动更新。操作系统安装包仍未签名或仅 ad-hoc 签名；updater 签名独立。
+- 桌面版 0.11.0 是 0.18.2 引擎线上的界面重构：重新设计的 Dashboard、Portfolio、Site Audit、Recommendations 和 Reports，按工作流分组的导航、Ctrl+K 命令面板以及持久化的 System/Light/Dark 主题。
+- 该版本完善英语、俄语和中文本地化，并按需加载 RU/ZH 语言包和进程插件；未新增提供商写入或自动渲染。
+- 应用内更新覆盖 Windows NSIS、macOS .app 和 Linux AppImage；DEB、RPM 与 portable ZIP 需手动更新。操作系统安装包仍未签名或仅 ad-hoc 签名，更新器签名独立。
 
 ## 历史发布快照（2026-11-18）
 

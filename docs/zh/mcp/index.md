@@ -5,7 +5,7 @@ description: 十二个 MCP 工具、三个资源、三个提示、传输方式�
 
 # MCP 与智能体技能
 
-**版本范围（2026-12-17）。** 引擎 [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) 已发布；桌面版已发布版本为 [0.10.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.10.0)（内置引擎 0.18.0）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs)。
+**版本范围（2026-12-18）。** 引擎 [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) 已发布；桌面版已发布版本为 [0.11.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.0)（内置引擎 0.18.2）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs)。
 
 **引擎 0.18.0 新增功能。** 已发布的工具共 20 个：原有十二个，以及 `seo_evidence_analysis` 和 `seo_job_start`、`seo_job_run`、`seo_job_list`、`seo_job_status`、`seo_job_cancel`、`seo_job_recover_inspect`、`seo_job_recover_failed`。任务恢复有明确的保护机制，不应假定中断的任务可安全自动重放。请使用[精确工具参考](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/mcp.md)和[生成的架构](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/schemas/tools.json)。
 

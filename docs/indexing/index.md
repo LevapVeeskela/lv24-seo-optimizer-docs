@@ -5,7 +5,7 @@ description: Quota-aware indexing status, runs and history in the CLI and the re
 
 # Indexing automation
 
-**Version scope (2026-12-17).** Engine [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) is published; Desktop [0.10.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.10.0) is the published desktop release (bundled engine 0.18.0). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
+**Version scope (2026-12-18).** Engine [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) is published; Desktop [0.11.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.0) is the published desktop release (bundled engine 0.18.2). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
 
 Indexing automation keeps a local queue of sitemap URLs, submits what is allowed within fresh provider
 quotas and records what happened. It is a CLI and scheduler feature; the desktop `0.9.8` card renders

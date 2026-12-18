@@ -5,7 +5,7 @@ description: Run a robots-respecting crawl, discover sitemaps, inspect the link 
 
 # Crawl and technical audit
 
-**Version scope (2026-12-17).** Engine [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) is published; Desktop [0.10.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.10.0) is the published desktop release (bundled engine 0.18.0). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
+**Version scope (2026-12-18).** Engine [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) is published; Desktop [0.11.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.0) is the published desktop release (bundled engine 0.18.2). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
 
 The crawl is the tool's own evidence. It uses a serial `httpx` fetcher over the standard-library HTML parser, respects `robots.txt`, follows same-origin links breadth-first, runs every rule and stores pages and issues in SQLite when a store is configured.
 

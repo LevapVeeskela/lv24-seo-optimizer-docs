@@ -96,7 +96,7 @@ per-build data script external so it never needs a hash.
   (frontmatter, sidebar route, ru/zh parity) and would break `node scripts/check.mjs`. The maintainer
   index therefore lives at [`DOCS.md`](DOCS.md). Do not "fix" this by excluding files in the gate.
 - `_source/` is a historical guide baseline: snapshot engine `0.15.2` / desktop
-  `0.9.8`; current products engine `0.18.2` / desktop `0.10.0`. State both when versions matter.
+  `0.9.8`; current products engine `0.18.2` / desktop `0.11.0`. State both when versions matter.
 - Old release pages describe their release, not current behavior. Do not rewrite history.
 - Windows checkouts may use CRLF; the gate normalizes line endings, but keep committed files LF.
 - Node >= 20 is required by `engines`; `npm ci` needs the committed lockfile.
@@ -115,4 +115,4 @@ that publishes it.
 - Desktop repo: <https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop>
 - Deploy runbook: [`deploy/README.md`](deploy/README.md) · edge: [`deploy/vps-edge.md`](deploy/vps-edge.md)
 
-The 2026-12-14 release supplement and the 2026-12-17 release refresh preserve the original guide baseline and add exact tagged sources for engine 0.18.1 / Desktop 0.9.9, engine 0.18.2 and Desktop 0.10.0. See [snapshot provenance](_source/README.md). The portal release page distinguishes published distributions from candidates; it does not assert that all older walkthroughs have been rewritten.
+The 2026-12-14 release supplement and the 2026-12-15, 2026-12-17 and 2026-12-18 release refreshes preserve the original guide baseline and add exact tagged sources for engine 0.18.1 / Desktop 0.9.9, engine 0.18.2, Desktop 0.10.0 and Desktop 0.11.0. See [snapshot provenance](_source/README.md). The portal release page distinguishes published distributions from candidates; it does not assert that all older walkthroughs have been rewritten.
