@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "manifestVersion": "0.11.0",
+  "pubDate": "2026-12-18T18:29:03Z",
+  "entries": {
+    "linux-x86_64": {
+      "asset": "LV24.SEO.Optimizer_0.11.0_amd64.AppImage",
+      "url": "https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/download/v0.11.0/LV24.SEO.Optimizer_0.11.0_amd64.AppImage",
+      "sha256": "78ec9ba35efa7872bd306f404bfeff740d78e8f1a24a9fb6a3b52010f316bfcc",
+      "bytes": 114235896,
+      "signatureMatchesSigAsset": true,
+      "keyId": "7a92bfc51ba915e1",
+      "signedVersion": "0.11.0",
+      "payloadValid": true,
+      "globalValid": true,
+      "payloadTamperRejected": true,
+      "versionCommentTamperRejected": true
+    },
+    "linux-x86_64-appimage": {
+      "asset": "LV24.SEO.Optimizer_0.11.0_amd64.AppImage",
+      "url": "https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/download/v0.11.0/LV24.SEO.Optimizer_0.11.0_amd64.AppImage",
+      "sha256": "78ec9ba35efa7872bd306f404bfeff740d78e8f1a24a9fb6a3b52010f316bfcc",
+      "bytes": 114235896,
+      "signatureMatchesSigAsset": true,
+      "keyId": "7a92bfc51ba915e1",
+      "signedVersion": "0.11.0",
+      "payloadValid": true,
+      "globalValid": true,
+      "payloadTamperRejected": true,
+      "versionCommentTamperRejected": true
+    },
+    "linux-x86_64-deb": {
+      "asset": "LV24.SEO.Optimizer_0.11.0_amd64.deb",
+      "url": "https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/download/v0.11.0/LV24.SEO.Optimizer_0.11.0_amd64.deb",
+      "sha256": "95de76451b0dbef286268a7b543b7ced984cedb9cdcefb1f4913fec710ba8108",
+      "bytes": 38486474,
+      "signatureMatchesSigAsset": true,
+      "keyId": "7a92bfc51ba915e1",
+      "signedVersion": "0.11.0",
+      "payloadValid": true,
+      "globalValid": true,
+      "payloadTamperRejected": true,
+      "versionCommentTamperRejected": true
+    },
+    "linux-x86_64-rpm": {
+      "asset": "LV24.SEO.Optimizer-0.11.0-1.x86_64.rpm",
+      "url": "https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/download/v0.11.0/LV24.SEO.Optimizer-0.11.0-1.x86_64.rpm",
+      "sha256": "10e308a1fed6574c26f99a4e9935f800e2f10c4bb98442739fa0d5567ed9a6cf",
+      "bytes": 38494772,
+      "signatureMatchesSigAsset": true,
+      "keyId": "7a92bfc51ba915e1",
+      "signedVersion": "0.11.0",
+      "payloadValid": true,
+      "globalValid": true,
+      "payloadTamperRejected": true,
+      "versionCommentTamperRejected": true
+    }
+  }
+}

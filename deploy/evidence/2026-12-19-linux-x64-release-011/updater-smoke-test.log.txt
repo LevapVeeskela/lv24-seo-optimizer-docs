@@ -1,0 +1,16 @@
+test_exe=/home/veeskela/.cache/lv24-seo-qualification/011.0zHBfV/cargo-target/release/build/lv24-seo-desktop/d2fbaadd14b24dc1/out/linux_release_011_update_smoke-d2fbaadd14b24dc1
+
+running 1 test
+test local_isolated_linux_release_update_smoke ... SMOKE_BASELINE bytes=114178552 mode=750
+SMOKE_CHECK endpoint=https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/latest/download/latest.json version=0.11.0 current=0.10.0
+SMOKE_DOWNLOAD bytes=114235896
+SMOKE_VERIFY production_signature_valid
+SMOKE_TAMPER rejected_target_untouched
+SMOKE_VERSION_SUBSTITUTION rejected_target_untouched
+SMOKE_INSTALL ok_target_matches_signed_download
+SMOKE_AFTER mode_preserved=750 inode_changed=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.25s
+
+updater_test_rc=0

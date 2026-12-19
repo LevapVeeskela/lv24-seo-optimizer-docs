@@ -1,0 +1,363 @@
+{
+  "schema": 1,
+  "date": "2026-12-19",
+  "machine": {
+    "os": "Ubuntu 24.04.4 LTS",
+    "environment": "WSL2",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "glibc": "2.39",
+    "display": "Xvfb + dbus-run-session",
+    "native": true
+  },
+  "release": {
+    "version": "0.11.0",
+    "tag": "v0.11.0",
+    "tag_sha": "833086cec71ddde277edd32bb27df9a7b7ff9d77",
+    "published_at": "2026-12-18T18:29:17Z",
+    "run_id": 50349239837,
+    "run_url": "https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/actions/runs/50349239837",
+    "engine": "0.18.2",
+    "sqlite_schema": 17,
+    "github_release_public_non_draft_non_prerelease": true,
+    "desktop_main_dirty_paths_untouched": 23,
+    "desktop_main_note": "Concurrent 0.11.1 candidate edits were present in the desktop main working tree; they were not read from the working tree, staged, checked out or committed. Evidence was built from a read-only git archive at tag v0.11.0 and recorded separately in the docs repository."
+  },
+  "public_sha256_verification": {
+    "ok": true,
+    "assets": {
+      "SHA256SUMS.txt": {
+        "bytes": 1807,
+        "sha256": "bd7f729dd4528757ce33c34042b46ea68fa4e18f9afcee00be02dbc9eee35662"
+      },
+      "latest.json": {
+        "bytes": 7247,
+        "sha256": "58a053d1c29ae3179656d6308a495080bb0a77c4929c82c5a8eb76c18c664c07"
+      },
+      "LV24.SEO.Optimizer_0.11.0_amd64.AppImage": {
+        "bytes": 114235896,
+        "sha256": "78ec9ba35efa7872bd306f404bfeff740d78e8f1a24a9fb6a3b52010f316bfcc"
+      },
+      "LV24.SEO.Optimizer_0.11.0_amd64.AppImage.sig": {
+        "bytes": 456,
+        "sha256": "69b80d31217a3e2171ce7f11a4a181d323f5a9ba6eb867f8ce6809c995248d8a"
+      },
+      "LV24.SEO.Optimizer_0.11.0_amd64.deb": {
+        "bytes": 38486474,
+        "sha256": "95de76451b0dbef286268a7b543b7ced984cedb9cdcefb1f4913fec710ba8108"
+      },
+      "LV24.SEO.Optimizer_0.11.0_amd64.deb.sig": {
+        "bytes": 448,
+        "sha256": "267db6ba896a1a26e05f44e373bfe14093d637f40388ff8d14d983321ef7749d"
+      },
+      "LV24.SEO.Optimizer-0.11.0-1.x86_64.rpm": {
+        "bytes": 38494772,
+        "sha256": "10e308a1fed6574c26f99a4e9935f800e2f10c4bb98442739fa0d5567ed9a6cf"
+      },
+      "LV24.SEO.Optimizer-0.11.0-1.x86_64.rpm.sig": {
+        "bytes": 452,
+        "sha256": "7d04f20ebe0914a10b4ef22779fb953917a939246e0faa669c79e297ad7aafed"
+      }
+    },
+    "matches_sha256sums": true,
+    "matches_github_asset_digests": true,
+    "manifest_version": "0.11.0",
+    "manifest_pub_date": "2026-12-18T18:29:03Z",
+    "manifest_platform_count": 10,
+    "linux_manifest_platforms": {
+      "linux-x86_64": "LV24.SEO.Optimizer_0.11.0_amd64.AppImage",
+      "linux-x86_64-appimage": "LV24.SEO.Optimizer_0.11.0_amd64.AppImage",
+      "linux-x86_64-deb": "LV24.SEO.Optimizer_0.11.0_amd64.deb",
+      "linux-x86_64-rpm": "LV24.SEO.Optimizer-0.11.0-1.x86_64.rpm"
+    },
+    "manifest_signatures_match_sig_assets": true,
+    "independent_ed25519_minisign": {
+      "ok": true,
+      "key_id": "7a92bfc51ba915e1",
+      "signed_version": "0.11.0",
+      "payload_valid": true,
+      "trusted_comment_signature_valid": true,
+      "payload_tamper_rejected": true,
+      "version_comment_tamper_rejected": true,
+      "signed_artifacts": [
+        "LV24.SEO.Optimizer_0.11.0_amd64.AppImage",
+        "LV24.SEO.Optimizer_0.11.0_amd64.deb",
+        "LV24.SEO.Optimizer-0.11.0-1.x86_64.rpm"
+      ]
+    }
+  },
+  "appimage": {
+    "name": "LV24.SEO.Optimizer_0.11.0_amd64.AppImage",
+    "sha256": "78ec9ba35efa7872bd306f404bfeff740d78e8f1a24a9fb6a3b52010f316bfcc",
+    "bytes": 114235896,
+    "type": "ELF 64-bit LSB pie executable, x86-64, static-pie linked, stripped",
+    "extract_ok": true,
+    "desktop_entry": {
+      "file": "LV24 SEO Optimizer.desktop",
+      "Name": "LV24 SEO Optimizer",
+      "Exec": "lv24-seo-desktop",
+      "StartupWMClass": "lv24-seo-desktop"
+    },
+    "desktop_sha256": "8c549784adfc36c02718d197f8c8fd1a297a87f36af224a57569321a67e4734d",
+    "engine_sha256": "3cdc854b313ce5486b679394a4e3113cb853089d52289978b54f75af4702ed70",
+    "engine_probe": {
+      "command": "env -i HOME=<isolated> TMPDIR=<isolated> PATH=/usr/bin:/bin LANG=C.UTF-8 <extracted-engine> version --json",
+      "exit_code": 0,
+      "ok": true,
+      "name": "lv24-seo",
+      "version": "0.18.2",
+      "meta_version": "0.18.2",
+      "capabilities_schema_version": 1,
+      "warnings": []
+    },
+    "direct_fuse_launch": {
+      "mode": "direct AppImage execution (FUSE mount, not --appimage-extract-and-run) under Xvfb/dbus-run-session with isolated HOME/XDG/TMPDIR",
+      "window_id": "2097155",
+      "window_name": "LV24 SEO Optimizer",
+      "window_class": "lv24-seo-desktop",
+      "geometry": "1180x700+50+100",
+      "uptime_check_s": 3,
+      "updater_manifest_check_observed": true,
+      "updater_announced_version": "0.11.0",
+      "updater_manifest_pub_date": "2026-12-18T18:29:03Z",
+      "fuse_mounts_immediate_after_exit": 1,
+      "fuse_mounts_final": 0,
+      "leftover_processes_final": 0
+    },
+    "limitations": [
+      "Native window creation and startup production updater manifest check only; no WebView UI clicks, settings writes or provider calls."
+    ]
+  },
+  "deb": {
+    "name": "LV24.SEO.Optimizer_0.11.0_amd64.deb",
+    "sha256": "95de76451b0dbef286268a7b543b7ced984cedb9cdcefb1f4913fec710ba8108",
+    "bytes": 38486474,
+    "package": "lv24-seo-optimizer",
+    "version": "0.11.0",
+    "architecture": "amd64",
+    "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0"],
+    "install_method": "apt-get install -y --no-install-recommends <absolute deb path>",
+    "install_summary": "0 upgraded, 1 newly installed, 0 to remove; no dependency changes",
+    "installed_layout_entries": 230,
+    "desktop_path": "/usr/bin/lv24-seo-desktop",
+    "desktop_sha256": "5bb2fefa134b61c574e579fb6a20f562a3a5b9832a3bed7ae30e33be0f3734e2",
+    "engine_path": "/usr/lib/LV24 SEO Optimizer/engine/lv24-seo/lv24-seo",
+    "engine_sha256": "058cf95df498d6ab47c646800105b77acc4d72894037d1a85d9a2e42c1229b5a",
+    "engine_probe": {
+      "exit_code": 0,
+      "ok": true,
+      "version": "0.18.2",
+      "meta_version": "0.18.2",
+      "capabilities_schema_version": 1,
+      "warnings": []
+    },
+    "ldd_missing_libraries": [],
+    "gui_smoke": {
+      "mode": "bwrap --unshare-net --unshare-pid with isolated HOME/XDG and Xvfb/dbus-run-session",
+      "window_id": "2097155",
+      "window_name": "LV24 SEO Optimizer",
+      "window_class": "lv24-seo-desktop",
+      "geometry": "1180x700+50+100",
+      "window_pass": true,
+      "desktop_log_errors_ignored_as_headless_portal_warnings": true
+    },
+    "rollback": {
+      "method": "apt-get purge -y lv24-seo-optimizer",
+      "package_absent_after": true,
+      "desktop_path_absent": true,
+      "engine_dir_absent": true,
+      "desktop_entry_absent": true,
+      "dpkg_before_after_diff_empty": true
+    }
+  },
+  "rpm": {
+    "name": "LV24.SEO.Optimizer-0.11.0-1.x86_64.rpm",
+    "sha256": "10e308a1fed6574c26f99a4e9935f800e2f10c4bb98442739fa0d5567ed9a6cf",
+    "bytes": 38494772,
+    "package": "lv24-seo-optimizer",
+    "version": "0.11.0",
+    "release": "1",
+    "architecture": "x86_64",
+    "os_signature": "none (unsigned package as documented)",
+    "digest_check": "rpm -K --nosignature: digests OK",
+    "requires": [
+      "libgtk-3.so.0()(64bit)",
+      "libwebkit2gtk-4.1.so.0()(64bit)",
+      "rpmlib(CompressedFileNames) <= 3.0.4-1",
+      "rpmlib(FileDigests) <= 4.6.0-1",
+      "rpmlib(PayloadFilesHavePrefix) <= 4.0-1"
+    ],
+    "scripts": "none",
+    "payload_extraction": {
+      "method": "rpm2cpio | cpio -idm",
+      "regular_files": 159,
+      "rpm_list_non_slash_entries": 161,
+      "list_extra_entries": [
+        "/usr/lib/LV24 SEO Optimizer",
+        "/usr/lib/LV24 SEO Optimizer/gstreamer-1.0"
+      ],
+      "desktop_sha256": "a4eaf576ec2966c2a9b6aad83971d8d806de708ab45407613fe00d048d9b8fb5",
+      "engine_sha256": "058cf95df498d6ab47c646800105b77acc4d72894037d1a85d9a2e42c1229b5a",
+      "engine_matches_deb_engine": true,
+      "engine_probe": {
+        "exit_code": 0,
+        "ok": true,
+        "version": "0.18.2",
+        "meta_version": "0.18.2",
+        "capabilities_schema_version": 1,
+        "warnings": []
+      }
+    },
+    "native_install_in_disposable_root": {
+      "rpm_version": "4.18.2",
+      "host_note": "Ubuntu 24.04 has no native RPM distribution; temporary rpm/cpio packages were installed from the free Ubuntu archive, then purged after qualification.",
+      "commands": [
+        "rpm --root <disposable-root> --initdb",
+        "rpm --root <disposable-root> -ivh --nodeps --noscripts <rpm>"
+      ],
+      "installed_nvra": "lv24-seo-optimizer-0.11.0-1.x86_64",
+      "payload_hashes_match_extracted": true,
+      "engine_probe": {
+        "exit_code": 0,
+        "ok": true,
+        "version": "0.18.2",
+        "meta_version": "0.18.2",
+        "capabilities_schema_version": 1,
+        "warnings": []
+      },
+      "gui_smoke": {
+        "mode": "bwrap --unshare-net --unshare-pid with disposable rpm root bound read-only at /opt/lv24-rpm, isolated HOME/XDG and Xvfb/dbus-run-session",
+        "window_id": "2097155",
+        "window_name": "LV24 SEO Optimizer",
+        "window_class": "lv24-seo-desktop",
+        "geometry": "1180x700+50+100",
+        "window_pass": true
+      },
+      "rollback": {
+        "method": "rpm --root <disposable-root> -e lv24-seo-optimizer",
+        "package_absent_after": true,
+        "installed_binaries_absent_after": true
+      }
+    },
+    "limitations": [
+      "RPM installation and execution were qualified in a disposable rpm --root on Ubuntu 24.04, not on a dedicated Fedora/RHEL host; no additional VM/paid infrastructure was provisioned."
+    ]
+  },
+  "updater_smoke": {
+    "timestamp_utc": "2026-12-19T20:21:00Z",
+    "mode": "real tauri-plugin-updater 2.14.1 with production src-tauri/tauri.conf.json updater config (production pubkey, requireSignedVersion=true, GitHub latest.json endpoint), target linux-x86_64, mocked app current version 0.10.0, disposable AppImage target copied from the public 0.10.0 release",
+    "harness_source": "git archive v0.11.0 (commit 833086cec71ddde277edd32bb27df9a7b7ff9d77); temporary Rust integration test compiled without editing the desktop working tree",
+    "toolchain": {
+      "rustc": "1.100.1",
+      "tauri": "2.13.0",
+      "tauri_plugin_updater": "2.14.1"
+    },
+    "endpoint": "https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/latest/download/latest.json",
+    "baseline": {
+      "name": "LV24.SEO.Optimizer_0.10.0_amd64.AppImage",
+      "bytes": 114178552,
+      "sha256": "bf865d63d208dbd27a3397ea141c84b99787870ef1984bdd8e74b1a23e3fb200",
+      "matches_public_0_10_0_digest": true,
+      "engine_version": "0.18.0",
+      "engine_sha256": "3078a29a03096941ef0b24b4280b8c18a64c7e95e16db894a9e80e07e0efd44d",
+      "target_mode": "750"
+    },
+    "check": {
+      "current_version": "0.10.0",
+      "available_version": "0.11.0"
+    },
+    "download": {
+      "bytes": 114235896,
+      "sha256": "78ec9ba35efa7872bd306f404bfeff740d78e8f1a24a9fb6a3b52010f316bfcc",
+      "matches_public_0_11_0_appimage": true,
+      "production_signature_valid": true,
+      "tampered_payload_verify": "rejected",
+      "tampered_payload_install": "rejected",
+      "target_untouched_after_tamper": true,
+      "version_substitution_verify": "rejected (SignedVersionMismatch)",
+      "version_substitution_install": "rejected",
+      "target_untouched_after_version_substitution": true
+    },
+    "install": {
+      "result": "ok",
+      "target_equals_signed_download": true,
+      "mode_preserved": "750",
+      "inode_changed": true,
+      "updated_engine_version": "0.18.2",
+      "updated_engine_sha256": "3cdc854b313ce5486b679394a4e3113cb853089d52289978b54f75af4702ed70",
+      "updated_target_gui_window_pass": true,
+      "leftover_target_processes": 0
+    },
+    "test_result": {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "finished_s": 32.25
+    },
+    "limitations": [
+      "The production updater plugin was invoked directly by the Rust harness; the WebView Download and install button was not clicked and automatic relaunch was not exercised.",
+      "The real installed Desktop and public releases were not modified; only a disposable target copy in scratch was updated."
+    ]
+  },
+  "isolation_and_rollback": {
+    "wsl_preinstalled_deb": "absent",
+    "wsl_preinstalled_lv24_binary": "absent",
+    "wsl_preinstalled_rpm_tooling": "absent; temporary rpm/cpio plus 9 dependency packages installed from Ubuntu archive and purged, all verified not installed",
+    "real_home_app_dirs_unchanged": true,
+    "pre_existing_home_lv24_dirs": [
+      "~/.local/share/com.lv24.felt",
+      "~/.local/share/com.lv24.felt.spike",
+      "~/.local/share/lv24-seo-w2-qualification"
+    ],
+    "no_new_app_data_in_real_home": true,
+    "scratch_workspace_removed": true,
+    "processes_remaining": [],
+    "fuse_mounts_remaining": 0,
+    "production_server_or_real_install_modified": false,
+    "paid_services_or_security_bypass_used": false
+  },
+  "portal_verification": {
+    "repository": "lv24-seo-optimizer-docs",
+    "main_commit": "4a7505056319aca02a53dde864030a3c1db579ff",
+    "origin_main": "4a7505056319aca02a53dde864030a3c1db579ff",
+    "worktree_clean_before_evidence": true,
+    "npm_test": "pass: check.mjs all checks passed; node tests 21 passed, 0 failed",
+    "lint": "pass: 54 files, 0 errors",
+    "docs_build": "pass with DOCS_SITE_URL=https://seo.lv24.by; build marker 0.1.0-mxuug6yy",
+    "live_url": "https://seo.lv24.by",
+    "live_version_json": {
+      "version": "0.1.0",
+      "buildId": "0.1.0-mxtd4r4l"
+    },
+    "live_routes": {
+      "/": 200,
+      "/ru/": 200,
+      "/zh/": 200,
+      "/release/": 200,
+      "/ru/release/": 200,
+      "/zh/release/": 200,
+      "/desktop/": 200,
+      "/ru/desktop/": 200,
+      "/zh/desktop/": 200,
+      "/install/": 200,
+      "/reference/cli/": 200,
+      "/version.json": 200
+    },
+    "live_home_version_markers": {
+      "engine_0.18.2": 1,
+      "desktop_0.11.0": 3
+    },
+    "live_matches_last_verified_main_build": true,
+    "live_is_stale": false,
+    "deploy_performed": false
+  },
+  "conclusion": {
+    "linux_x64_native_install_pass": true,
+    "appimage_deb_rpm_verified": true,
+    "engine_0_18_2_verified_in_all_linux_packages": true,
+    "signed_appimage_updater_0_10_0_to_0_11_0_pass": true,
+    "portal_current": true,
+    "blockers": [],
+    "desktop_main_untouched": true
+  }
+}

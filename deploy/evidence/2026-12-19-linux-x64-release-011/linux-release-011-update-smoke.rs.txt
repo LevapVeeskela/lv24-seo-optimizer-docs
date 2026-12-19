@@ -1,0 +1,121 @@
+//! Temporary isolated Linux release update smoke for Desktop 0.11.0.
+//! Exercises the real tauri-plugin-updater 2.14.1 with the production
+//! `src-tauri/tauri.conf.json` updater config against the public endpoint and
+//! the published signed AppImage. Not committed to the product source.
+#![cfg(target_os = "linux")]
+
+use serde_json::{json, Value};
+use std::os::unix::fs::{MetadataExt, PermissionsExt};
+use std::time::Duration;
+use std::{env, fs, path::PathBuf};
+use tauri::test::{mock_builder, mock_context, noop_assets};
+use tauri_plugin_updater::{Error, UpdaterExt};
+
+#[test]
+fn local_isolated_linux_release_update_smoke() {
+    let target = PathBuf::from(env::var("LV24_SMOKE_APPIMAGE").unwrap());
+    assert!(target.is_absolute(), "target AppImage must be absolute");
+    assert!(target.is_file(), "disposable baseline AppImage missing");
+    let baseline = fs::read(&target).unwrap();
+    let mode_before = fs::metadata(&target).unwrap().permissions().mode() & 0o777;
+    let inode_before = fs::metadata(&target).unwrap().ino();
+    println!("SMOKE_BASELINE bytes={} mode={:o}", baseline.len(), mode_before);
+
+    let source: Value = serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+    let config = source["plugins"]["updater"].clone();
+    assert_eq!(config["requireSignedVersion"], true);
+    let endpoint = config["endpoints"][0].as_str().unwrap().to_string();
+
+    let mut context = mock_context(noop_assets());
+    context.package_info_mut().version = "0.10.0".parse().unwrap();
+    context
+        .config_mut()
+        .plugins
+        .0
+        .insert("updater".into(), config);
+    let app = mock_builder()
+        .plugin(
+            tauri_plugin_updater::Builder::new()
+                .target("linux-x86_64")
+                .build(),
+        )
+        .build(context)
+        .unwrap();
+    let updater = app
+        .updater_builder()
+        .executable_path(&target)
+        .timeout(Duration::from_secs(300))
+        .build()
+        .unwrap();
+
+    tauri::async_runtime::block_on(async {
+        let update = updater
+            .check()
+            .await
+            .unwrap()
+            .expect("expected 0.11.0 update from public endpoint");
+        println!(
+            "SMOKE_CHECK endpoint={} version={} current={}",
+            endpoint, update.version, update.current_version
+        );
+        assert_eq!(update.version.to_string(), "0.11.0");
+        assert_eq!(update.current_version.to_string(), "0.10.0");
+
+        let bytes = update.download(|_, _| {}, || {}).await.unwrap();
+        println!("SMOKE_DOWNLOAD bytes={}", bytes.len());
+        if let Ok(saved) = env::var("LV24_SMOKE_SAVED_BYTES") {
+            fs::write(saved, &bytes).unwrap();
+        }
+        update.verify(&bytes).unwrap();
+        println!("SMOKE_VERIFY production_signature_valid");
+
+        // A one-byte mutation must be rejected before touching the target.
+        let mut tampered = bytes.clone();
+        let last = tampered.len() - 1;
+        tampered[last] ^= 0x01;
+        assert!(update.verify(&tampered).is_err());
+        assert!(update.install(&tampered).is_err());
+        assert_eq!(fs::read(&target).unwrap(), baseline);
+        println!("SMOKE_TAMPER rejected_target_untouched");
+
+        // The signed version comment must bind the announced version.
+        let latest_path = PathBuf::from(env::var("LV24_SMOKE_LATEST_JSON").unwrap());
+        let latest: Value =
+            serde_json::from_str(&fs::read_to_string(latest_path).unwrap()).unwrap();
+        let entry = latest["platforms"]["linux-x86_64"].clone();
+        let swapped = updater
+            .restore_update(json!({
+                "version": "0.11.1",
+                "platforms": {
+                    "linux-x86_64": {
+                        "url": entry["url"],
+                        "signature": entry["signature"],
+                    }
+                }
+            }))
+            .unwrap()
+            .unwrap();
+        assert!(matches!(
+            swapped.verify(&bytes),
+            Err(Error::SignedVersionMismatch { .. })
+        ));
+        assert!(swapped.install(&bytes).is_err());
+        assert_eq!(fs::read(&target).unwrap(), baseline);
+        println!("SMOKE_VERSION_SUBSTITUTION rejected_target_untouched");
+
+        update.install(&bytes).unwrap();
+        assert_eq!(fs::read(&target).unwrap(), bytes);
+        println!("SMOKE_INSTALL ok_target_matches_signed_download");
+    });
+
+    let mode_after = fs::metadata(&target).unwrap().permissions().mode() & 0o777;
+    let inode_after = fs::metadata(&target).unwrap().ino();
+    assert_eq!(mode_after, mode_before);
+    assert_ne!(inode_after, inode_before);
+    assert_ne!(fs::read(&target).unwrap(), baseline);
+    println!(
+        "SMOKE_AFTER mode_preserved={:o} inode_changed={}",
+        mode_after,
+        inode_after != inode_before
+    );
+}
