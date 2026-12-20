@@ -20,22 +20,22 @@ import {
 } from './refresh-release.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const VERSION = '0.11.0';
-const TAG = 'v0.11.0';
+const VERSION = '0.11.1';
+const TAG = 'v0.11.1';
 const REPO_SLUG = 'LevapVeeskela/lv24-seo-optimizer-desktop';
-const TAG_COMMIT = '833086cec71ddde277edd32bb27df9a7b7ff9d77';
+const TAG_COMMIT = '094cd021534623e9dab9b857d44b1b5cc36c84bb';
 const POST_COMMIT = '1'.repeat(40);
 const CANDIDATE_NOTES = [
-  '# LV24 SEO Optimizer Desktop 0.11.0 — release candidate',
+  '# LV24 SEO Optimizer Desktop 0.11.1 — release candidate',
   '',
-  'Status: source candidate only; Desktop 0.10.0 remains the published version.',
+  'Status: source candidate only; Desktop 0.11.1 remains the published version.',
   'Engine target: 0.18.2 / schema 17 (candidate). The 0.18.2 sidecar checksums have been reset; regenerate from actual released builds, and check contracts against the published engine before shipping.',
   'Run qualification before shipping. The owner-gated publish job needs repository-owner approval. Do not advertise an installer or updater path as verified before testing it.',
 ].join('\n');
 const RELEASED_NOTES = [
-  '# LV24 SEO Optimizer Desktop 0.11.0',
+  '# LV24 SEO Optimizer Desktop 0.11.1',
   '',
-  '**Status: released (2026-12-18).** Published on GitHub Releases bundling `lv24-seo 0.18.2`.',
+  '**Status: released (2026-12-20).** Published on GitHub Releases bundling `lv24-seo 0.18.2`.',
   'Verify SHA256SUMS.txt before installing.',
 ].join('\n');
 
@@ -100,7 +100,7 @@ function fixtureLatest(version = VERSION, tag = TAG) {
   };
   return {
     version,
-    pub_date: '2026-12-18T00:00:00Z',
+    pub_date: '2026-12-20T00:00:00Z',
     platforms: Object.fromEntries(
       Object.entries(platformAssets).map(([key, asset]) => [
         key,
@@ -213,7 +213,7 @@ test('validates latest.json version, required platforms, signatures, URLs and as
   wrongVersion.version = '0.9.9';
   assert.throws(
     () => validateDesktopReleaseContract({ ...current, latest: wrongVersion }),
-    /latest\.json version 0\.9\.9 != 0\.11\.0/,
+    /latest\.json version 0\.9\.9 != 0\.11\.1/,
   );
   const missingAsset = structuredClone(current.latest);
   missingAsset.platforms['windows-x86_64'].url = `${missingAsset.platforms['windows-x86_64'].url.replace(/-setup\.exe$/, '-missing.exe')}`;
@@ -224,18 +224,18 @@ test('validates latest.json version, required platforms, signatures, URLs and as
 });
 
 test('rejects candidate/unpublished Desktop release notes as a published snapshot', () => {
-  assert.throws(() => assertPublishedReleaseNotes(CANDIDATE_NOTES, 'v0.11.0:docs/releases/0.11.0.md'), /not a published release note/);
+  assert.throws(() => assertPublishedReleaseNotes(CANDIDATE_NOTES, 'v0.11.1:docs/releases/0.11.1.md'), /not a published release note/);
   assert.equal(assertPublishedReleaseNotes(RELEASED_NOTES), true);
   assert.throws(() => assertPublishedReleaseNotes('   '), /is empty/);
 });
 
 test('detects stale prior Desktop version mentions across active docs', () => {
   const hits = findStaleDesktopMentions([
-    ['docs/ru/start/index.md', 'Версия `0.11.0`.\nНастольное приложение — версия `0.9.9` с движком `lv24-seo 0.15.3`.'],
+    ['docs/ru/start/index.md', 'Версия `0.11.1`.\nНастольное приложение — версия `0.9.9` с движком `lv24-seo 0.15.3`.'],
   ], '0.9.9');
   assert.equal(hits.length, 1);
   assert.match(hits[0], /docs\/ru\/start\/index\.md:2/);
-  assert.deepEqual(findStaleDesktopMentions([['docs/a.md', 'Desktop `0.11.0`']], '0.9.9'), []);
+  assert.deepEqual(findStaleDesktopMentions([['docs/a.md', 'Desktop `0.11.1`']], '0.9.9'), []);
   assert.equal(findStaleDesktopMentions([['docs/a.md', 'Desktop `0.10.0` is current.']], '0.10.0').length, 1);
   assert.deepEqual(findStaleDesktopMentions([
     ['docs/a.md', '**Engine 0.10.0** and `lv24-seo 0.10.0`; `MIN_ENGINE_VERSION` is `0.10.0`; Known limits in 0.10.0; _source/engine-releases-0.10.0.md.'],
@@ -245,7 +245,7 @@ test('detects stale prior Desktop version mentions across active docs', () => {
 test('published release status template uses precise manifest/checksum wording in all locales', () => {
   const facts = {
     e: { version: '0.18.1', tag: 'v0.18.1', run: 49411678327, notes: 'docs/releases/0.18.1.md' },
-    d: { version: VERSION, tag: TAG, notes: 'docs/releases/0.11.0.md' },
+    d: { version: VERSION, tag: TAG, notes: 'docs/releases/0.11.1.md' },
     engineBundled: '0.18.0',
     engineSha: 'dfbe018a882548c9f2f8224853fb590e4eff9b92',
     desktopSha: TAG_COMMIT,
@@ -253,12 +253,12 @@ test('published release status template uses precise manifest/checksum wording i
     highlights: { en: [], ru: [], zh: [] },
     desktopNew: true,
     desktopPublishedNotesCommit: POST_COMMIT,
-    desktopPublishedNotesPath: 'docs/releases/0.11.0.md',
+    desktopPublishedNotesPath: 'docs/releases/0.11.1.md',
   };
   const en = releaseSection('en', facts).join('\n');
   assert.match(en, /release asset set, `latest\.json` and the `SHA256SUMS\.txt` manifest were verified/);
-  assert.match(en, new RegExp(`blob/${POST_COMMIT}/docs/releases/0\\.11\\.0\\.md`));
-  assert.doesNotMatch(en, /blob\/v0\.11\.0\/docs\/releases\/0\.11\.0\.md/);
+  assert.match(en, new RegExp(`blob/${POST_COMMIT}/docs/releases/0\\.11\\.1\\.md`));
+  assert.doesNotMatch(en, /blob\/v0\.11\.1\/docs\/releases\/0\.11\.1\.md/);
   assert.match(releaseSection('ru', facts).join('\n'), /набор релизных файлов, `latest\.json` и манифест `SHA256SUMS\.txt` проверены/);
   assert.match(releaseSection('zh', facts).join('\n'), /发布资源集合、`latest\.json` 与 `SHA256SUMS\.txt` 清单均已核对/);
 });
@@ -284,15 +284,15 @@ test('active checksum wording and RU quickstart baseline do not overclaim or dri
   assert.doesNotMatch(desktopLine, /`0\.9\.9`|`0\.15\.3`/);
 });
 
-test('0.11.0 requires deb and rpm signatures and exact asset inventory', () => {
+test('0.11.1 requires deb and rpm signatures and exact asset inventory', () => {
  for (const suffix of ['.deb.sig','.rpm.sig']) {
   const names = fixtureAssets().filter(x=>!x.endsWith(suffix));
   assert.throws(()=>validateDesktopReleaseContract(contractFixture({assetNames:names})),/signature|inventory/);
  }
- const names=[...fixtureAssets(),'unknown-0.11.0.txt'];
+ const names=[...fixtureAssets(),'unknown-0.11.1.txt'];
  assert.throws(()=>validateDesktopReleaseContract(contractFixture({assetNames:names})),/inventory/);
 });
-test('0.11.0 requires exact ten platforms, correct per-platform assets and alias signatures', () => {
+test('0.11.1 requires exact ten platforms, correct per-platform assets and alias signatures', () => {
  const variants=[
   x=>delete x.platforms['linux-x86_64-deb'],
   x=>delete x.platforms['linux-x86_64-rpm'],
@@ -306,7 +306,7 @@ test('0.11.0 requires exact ten platforms, correct per-platform assets and alias
   assert.throws(()=>validateDesktopReleaseContract(contractFixture({latest})));
  }
 });
-test('0.11.0 rejects nonexistent or malformed UTC calendar dates',()=>{
+test('0.11.1 rejects nonexistent or malformed UTC calendar dates',()=>{
  for(const date of ['2026-02-30T00:00:00Z','invalidZ','2026-12-15T25:00:00Z']){
   const latest=fixtureLatest();latest.pub_date=date;
   assert.throws(()=>validateDesktopReleaseContract(contractFixture({latest})),/pub_date/);
@@ -323,27 +323,27 @@ test('candidate-at-build tagged blob stays historical while final notes come fro
   assert.equal(patchCandidate.status, 'candidate-at-build');
   assert.ok(patchCandidate.candidateMarkers.includes('patch candidate; not published'));
   const post = validateDesktopPostRelease(
-    { commit: POST_COMMIT, notes: 'docs/releases/0.11.0.md' },
-    { tagCommit: TAG_COMMIT, defaultNotes: 'docs/releases/0.11.0.md' },
+    { commit: POST_COMMIT, notes: 'docs/releases/0.11.1.md' },
+    { tagCommit: TAG_COMMIT, defaultNotes: 'docs/releases/0.11.1.md' },
   );
   assert.equal(post.commit, POST_COMMIT);
-  assert.equal(post.notes, 'docs/releases/0.11.0.md');
+  assert.equal(post.notes, 'docs/releases/0.11.1.md');
   const provenance = buildDesktopProvenance({
     version: VERSION,
     tag: TAG,
     tagCommit: TAG_COMMIT,
-    tagNotesPath: 'docs/releases/0.11.0.md',
+    tagNotesPath: 'docs/releases/0.11.1.md',
     tagNotesText: CANDIDATE_NOTES,
     postReleaseCommit: POST_COMMIT,
-    postReleaseNotesPath: 'docs/releases/0.11.0.md',
+    postReleaseNotesPath: 'docs/releases/0.11.1.md',
     postReleaseNotesText: RELEASED_NOTES,
     postReleaseDescendsFromTag: true,
     postReleaseOnMain: true,
   });
-  assert.equal(provenance.tagged.path, '_source/desktop-0.11.0-release.md');
+  assert.equal(provenance.tagged.path, '_source/desktop-0.11.1-release.md');
   assert.equal(provenance.tagged.status, 'candidate-at-build');
   assert.equal(provenance.tagged.commit, TAG_COMMIT);
-  assert.equal(provenance.published.path, '_source/desktop-0.11.0-published-notes.md');
+  assert.equal(provenance.published.path, '_source/desktop-0.11.1-published-notes.md');
   assert.equal(provenance.published.status, 'published');
   assert.equal(provenance.published.commit, POST_COMMIT);
   assert.notEqual(provenance.tagged.path, provenance.published.path);
@@ -355,15 +355,15 @@ test('candidate-at-build tagged blob stays historical while final notes come fro
       version: VERSION,
       tag: TAG,
       tagCommit: TAG_COMMIT,
-      notesPath: 'docs/releases/0.11.0.md',
+      notesPath: 'docs/releases/0.11.1.md',
       taggedStatus: provenance.tagged.status,
       publishedCommit: POST_COMMIT,
-      publishedNotesPath: 'docs/releases/0.11.0.md',
+      publishedNotesPath: 'docs/releases/0.11.1.md',
     },
   });
   const tableRows = section.split('\n').filter((line) => line.startsWith('|'));
-  const taggedRow = tableRows.find((line) => line.includes('`desktop-0.11.0-release.md`'));
-  const publishedRow = tableRows.find((line) => line.includes('`desktop-0.11.0-published-notes.md`'));
+  const taggedRow = tableRows.find((line) => line.includes('`desktop-0.11.1-release.md`'));
+  const publishedRow = tableRows.find((line) => line.includes('`desktop-0.11.1-published-notes.md`'));
   assert.ok(taggedRow.includes(TAG_COMMIT) && !taggedRow.includes(POST_COMMIT));
   assert.ok(taggedRow.includes('candidate-at-build') && taggedRow.includes('not publication evidence'));
   assert.ok(publishedRow.includes(POST_COMMIT) && !publishedRow.includes(TAG_COMMIT));
@@ -376,16 +376,16 @@ test('provenance rejects missing, same-commit, non-descendant, off-main or candi
   assert.throws(() => validateDesktopPostRelease({ commit: 'abc' }, { tagCommit: TAG_COMMIT }), /40-character/);
   assert.throws(() => validateDesktopPostRelease({ commit: TAG_COMMIT }, { tagCommit: TAG_COMMIT }), /separate post-release commit/);
   assert.throws(() => validateDesktopPostRelease({ commit: POST_COMMIT, notes: '../outside.md' }, { tagCommit: TAG_COMMIT }), /repository-relative/);
-  assert.throws(() => validateDesktopPostRelease({ commit: POST_COMMIT, notes: 'docs\\releases\\0.11.0.md' }, { tagCommit: TAG_COMMIT }), /repository-relative/);
+  assert.throws(() => validateDesktopPostRelease({ commit: POST_COMMIT, notes: 'docs\\releases\\0.11.1.md' }, { tagCommit: TAG_COMMIT }), /repository-relative/);
 
   const base = {
     version: VERSION,
     tag: TAG,
     tagCommit: TAG_COMMIT,
-    tagNotesPath: 'docs/releases/0.11.0.md',
+    tagNotesPath: 'docs/releases/0.11.1.md',
     tagNotesText: CANDIDATE_NOTES,
     postReleaseCommit: POST_COMMIT,
-    postReleaseNotesPath: 'docs/releases/0.11.0.md',
+    postReleaseNotesPath: 'docs/releases/0.11.1.md',
     postReleaseNotesText: RELEASED_NOTES,
     postReleaseDescendsFromTag: true,
     postReleaseOnMain: true,
@@ -411,9 +411,9 @@ test('engine-only provenance README matches the generated candidate-at-build mod
     date: '2026-12-18',
     engine: null,
     desktop: {
-      version: VERSION,
-      tag: TAG,
-      tagCommit: TAG_COMMIT,
+      version: '0.11.0',
+      tag: 'v0.11.0',
+      tagCommit: '833086cec71ddde277edd32bb27df9a7b7ff9d77',
       notesPath: 'docs/releases/0.11.0.md',
       taggedStatus: 'published-at-tag',
       publishedCommit: '3168a79501da2c49fb9552c0e75a907c5d726444',
@@ -426,21 +426,21 @@ test('engine-only provenance README matches the generated candidate-at-build mod
 
 test('desktop-only provenance section omits the unchanged engine row and keeps the separate Desktop sources', () => {
   const section = buildRefreshSection({
-    date: '2026-12-18',
+    date: '2026-12-20',
     engine: null,
     desktop: {
       version: VERSION,
       tag: TAG,
       tagCommit: TAG_COMMIT,
-      notesPath: 'docs/releases/0.11.0.md',
+      notesPath: 'docs/releases/0.11.1.md',
       taggedStatus: 'candidate-at-build',
       publishedCommit: POST_COMMIT,
-      publishedNotesPath: 'docs/releases/0.11.0.md',
+      publishedNotesPath: 'docs/releases/0.11.1.md',
     },
   });
   assert.doesNotMatch(section, /engine-0\.18\.2-release\.md/);
-  assert.match(section, /desktop-0\.11\.0-release\.md/);
-  assert.match(section, /desktop-0\.11\.0-published-notes\.md/);
+  assert.match(section, /desktop-0\.11\.1-release\.md/);
+  assert.match(section, /desktop-0\.11\.1-published-notes\.md/);
   assert.match(section, /the two sources are not mixed/);
 });
 
@@ -449,33 +449,33 @@ test('final notes are bound to canonical versioned path/title, explicit released
     version: VERSION,
     tag: TAG,
     tagCommit: TAG_COMMIT,
-    tagNotesPath: 'docs/releases/0.11.0.md',
+    tagNotesPath: 'docs/releases/0.11.1.md',
     tagNotesText: CANDIDATE_NOTES,
     postReleaseCommit: POST_COMMIT,
-    postReleaseNotesPath: 'docs/releases/0.11.0.md',
+    postReleaseNotesPath: 'docs/releases/0.11.1.md',
     postReleaseNotesText: RELEASED_NOTES,
     postReleaseDescendsFromTag: true,
     postReleaseOnMain: true,
   };
   assert.equal(buildDesktopProvenance(base).published.status, 'published');
-  assert.equal(buildDesktopProvenance({ ...base, verifiedPublishedAt: '2026-12-18T10:20:30Z' }).published.status, 'published');
-  assert.equal(buildDesktopProvenance({ ...base, verifiedPublishedAt: '2026-12-18T10:20:30.123Z' }).published.status, 'published');
+  assert.equal(buildDesktopProvenance({ ...base, verifiedPublishedAt: '2026-12-20T10:20:30Z' }).published.status, 'published');
+  assert.equal(buildDesktopProvenance({ ...base, verifiedPublishedAt: '2026-12-20T10:20:30.123Z' }).published.status, 'published');
   assert.throws(() => buildDesktopProvenance({ ...base, postReleaseNotesPath: 'README.md' }), /path does not match release version/);
   assert.throws(() => buildDesktopProvenance({ ...base, postReleaseNotesPath: 'docs/releases/0.9.9.md' }), /path does not match release version/);
-  assert.throws(() => buildDesktopProvenance({ ...base, postReleaseNotesPath: 'docs\\releases\\0.11.0.md' }), /path does not match release version/);
-  assert.throws(() => buildDesktopProvenance({ ...base, postReleaseNotesText: RELEASED_NOTES.replace('Desktop 0.11.0', 'Desktop 0.9.9') }), /title does not match release version/);
-  assert.throws(() => buildDesktopProvenance({ ...base, postReleaseNotesText: '# LV24 SEO Optimizer Desktop 0.11.0\n\nInstallation guide.' }), /explicit released status/);
-  assert.throws(() => buildDesktopProvenance({ ...base, postReleaseNotesText: '**Status: released (2026-12-15).** Published.\n# LV24 SEO Optimizer Desktop 0.11.0' }), /title does not match release version/);
+  assert.throws(() => buildDesktopProvenance({ ...base, postReleaseNotesPath: 'docs\\releases\\0.11.1.md' }), /path does not match release version/);
+  assert.throws(() => buildDesktopProvenance({ ...base, postReleaseNotesText: RELEASED_NOTES.replace('Desktop 0.11.1', 'Desktop 0.9.9') }), /title does not match release version/);
+  assert.throws(() => buildDesktopProvenance({ ...base, postReleaseNotesText: '# LV24 SEO Optimizer Desktop 0.11.1\n\nInstallation guide.' }), /explicit released status/);
+  assert.throws(() => buildDesktopProvenance({ ...base, postReleaseNotesText: '**Status: released (2026-12-15).** Published.\n# LV24 SEO Optimizer Desktop 0.11.1' }), /title does not match release version/);
   for (const invalidDate of ['2026-02-30', '2026-13-01', '2026-00-10', 'not-a-date']) {
     assert.throws(
       () => buildDesktopProvenance({
         ...base,
-        postReleaseNotesText: `# LV24 SEO Optimizer Desktop 0.11.0\n\n**Status: released (${invalidDate}).** Published.`,
+        postReleaseNotesText: `# LV24 SEO Optimizer Desktop 0.11.1\n\n**Status: released (${invalidDate}).** Published.`,
       }),
       /release date is invalid|explicit released status/,
     );
   }
-  assert.throws(() => buildDesktopProvenance({ ...base, verifiedPublishedAt: '2026-12-19T10:20:30Z' }), /does not match verified published_at date/);
+  assert.throws(() => buildDesktopProvenance({ ...base, verifiedPublishedAt: '2026-12-21T10:20:30Z' }), /does not match verified published_at date/);
   for (const badPublishedAt of ['2026-12-15', '2026-12-15T25:00:00Z', 'not-a-date', '2026-12-15T10:20:30+00:00']) {
     assert.throws(() => buildDesktopProvenance({ ...base, verifiedPublishedAt: badPublishedAt }), /published_at is not a valid UTC timestamp/);
   }
@@ -533,7 +533,7 @@ test('rejects noncanonical non-updater distribution names',()=>{
  }
 });
 test('rejects conflicting released status dates',()=>{
- assert.throws(()=>buildDesktopProvenance({version:VERSION,tag:TAG,tagCommit:TAG_COMMIT,tagNotesPath:'docs/releases/0.11.0.md',tagNotesText:CANDIDATE_NOTES,postReleaseCommit:POST_COMMIT,postReleaseNotesPath:'docs/releases/0.11.0.md',postReleaseNotesText:RELEASED_NOTES+'\n**Status: released (2026-12-14).**',postReleaseDescendsFromTag:true,postReleaseOnMain:true,verifiedPublishedAt:'2026-12-15T01:00:00Z'}),/status/);
+ assert.throws(()=>buildDesktopProvenance({version:VERSION,tag:TAG,tagCommit:TAG_COMMIT,tagNotesPath:'docs/releases/0.11.1.md',tagNotesText:CANDIDATE_NOTES,postReleaseCommit:POST_COMMIT,postReleaseNotesPath:'docs/releases/0.11.1.md',postReleaseNotesText:RELEASED_NOTES+'\n**Status: released (2026-12-14).**',postReleaseDescendsFromTag:true,postReleaseOnMain:true,verifiedPublishedAt:'2026-12-15T01:00:00Z'}),/status/);
 });
 
 function runGit(repo, args) {
@@ -590,8 +590,8 @@ test('local idempotence guard rejects wrong SHA, tampered blobs, noncanonical no
   assert.throws(() => validateLocalIdempotence({ ...base, verifiedAt: '2026-02-30' }), /facts\.verified_at is invalid/);
 
   const desktopNew = {
-    version: '0.11.0', tag: 'v0.11.0', notes: 'docs/releases/0.11.0.md',
-    sha: 'd'.repeat(40), post_release: { commit: 'a'.repeat(40), notes: 'docs/releases/0.11.0.md' },
+    version: '0.11.1', tag: 'v0.11.1', notes: 'docs/releases/0.11.1.md',
+    sha: 'd'.repeat(40), post_release: { commit: 'a'.repeat(40), notes: 'docs/releases/0.11.1.md' },
   };
   const newBase = {
     verifiedAt: '2026-12-15', engine, desktop: desktopNew, desktopNew: true,
@@ -608,12 +608,12 @@ test('local idempotence guard rejects wrong SHA, tampered blobs, noncanonical no
   assert.throws(() => validateLocalIdempotence({ ...newBase, postReleaseDescendsFromTag: false }), /not a verified descendant/);
   assert.throws(() => validateLocalIdempotence({ ...newBase, postReleaseOnMain: false }), /not reachable from public main/);
   assert.throws(() => validateLocalIdempotence({ ...newBase, desktop: { ...desktopNew, post_release: { ...desktopNew.post_release, notes: 'README.md' } }, desktopPublishedTagText: RELEASED_NOTES }), /path does not match release version/);
-  assert.throws(() => validateLocalIdempotence({ ...newBase, desktopPublishedSnapshotText: RELEASED_NOTES.replace('0.11.0', '0.9.9'), desktopPublishedTagText: RELEASED_NOTES.replace('0.11.0', '0.9.9') }), /title does not match release version/);
-  const invalidDateNotes = '# LV24 SEO Optimizer Desktop 0.11.0\n\n**Status: released (2026-02-30).** Published.\n';
+  assert.throws(() => validateLocalIdempotence({ ...newBase, desktopPublishedSnapshotText: RELEASED_NOTES.replace('0.11.1', '0.9.9'), desktopPublishedTagText: RELEASED_NOTES.replace('0.11.1', '0.9.9') }), /title does not match release version/);
+  const invalidDateNotes = '# LV24 SEO Optimizer Desktop 0.11.1\n\n**Status: released (2026-02-30).** Published.\n';
   assert.throws(() => validateLocalIdempotence({ ...newBase, desktopPublishedSnapshotText: invalidDateNotes, desktopPublishedTagText: invalidDateNotes }), /release date is invalid/);
 });
 
-test('actual CLI idempotent early return on synthetic Desktop 0.11.0 tags/post-release commit uses local integrity only', () => {
+test('actual CLI idempotent early return on synthetic Desktop 0.11.1 tags/post-release commit uses local integrity only', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'lv24-portal-idem-'));
   const portal = join(tmp, 'portal');
   const engineRepo = join(tmp, 'engine');
@@ -627,30 +627,30 @@ test('actual CLI idempotent early return on synthetic Desktop 0.11.0 tags/post-r
     runGit(engineRepo, ['tag', 'v0.18.2']);
 
     initFixtureRepo(desktopRepo);
-    writeFixtureFile(desktopRepo, 'docs/releases/0.10.0.md', '# LV24 SEO Optimizer Desktop 0.10.0\n\n**Status: released (2026-12-16).** Published.\n');
-    commitFixtureRepo(desktopRepo, 'synthetic desktop 0.10.0 tag', false);
-    runGit(desktopRepo, ['tag', 'v0.10.0']);
-    writeFixtureFile(desktopRepo, 'docs/releases/0.11.0.md', CANDIDATE_NOTES);
-    const desktopTagCommit = commitFixtureRepo(desktopRepo, 'synthetic desktop candidate tag');
+    writeFixtureFile(desktopRepo, 'docs/releases/0.11.0.md', '# LV24 SEO Optimizer Desktop 0.11.0\n\n**Status: released (2026-12-18).** Published.\n');
+    commitFixtureRepo(desktopRepo, 'synthetic desktop 0.11.0 tag', false);
     runGit(desktopRepo, ['tag', 'v0.11.0']);
-    writeFixtureFile(desktopRepo, 'docs/releases/0.11.0.md', RELEASED_NOTES);
+    writeFixtureFile(desktopRepo, 'docs/releases/0.11.1.md', CANDIDATE_NOTES);
+    const desktopTagCommit = commitFixtureRepo(desktopRepo, 'synthetic desktop candidate tag');
+    runGit(desktopRepo, ['tag', 'v0.11.1']);
+    writeFixtureFile(desktopRepo, 'docs/releases/0.11.1.md', RELEASED_NOTES);
     const postCommit = commitFixtureRepo(desktopRepo, 'synthetic post-release notes commit');
 
     initFixtureRepo(portal);
     writeFixtureFile(portal, 'docs/release/index.md', 'synthetic fixture\n');
     writeFixtureFile(portal, 'scripts/refresh-release.mjs', readFileSync(join(ROOT, 'scripts/refresh-release.mjs'), 'utf8'));
     writeFixtureFile(portal, '_source/engine-0.18.2-release.md', engineNotes);
-    writeFixtureFile(portal, '_source/desktop-0.11.0-release.md', CANDIDATE_NOTES);
-    writeFixtureFile(portal, '_source/desktop-0.11.0-published-notes.md', RELEASED_NOTES);
-    writeFixtureFile(portal, 'README.md', '| Verified published versions | `lv24-seo 0.18.2` | `0.11.0` | 2026-12-18 |\n');
+    writeFixtureFile(portal, '_source/desktop-0.11.1-release.md', CANDIDATE_NOTES);
+    writeFixtureFile(portal, '_source/desktop-0.11.1-published-notes.md', RELEASED_NOTES);
+    writeFixtureFile(portal, 'README.md', '| Verified published versions | `lv24-seo 0.18.2` | `0.11.1` | 2026-12-20 |\n');
     commitFixtureRepo(portal, 'synthetic portal refreshed state', false);
 
     const facts = {
-      verified_at: '2026-12-18',
+      verified_at: '2026-12-20',
       engine: { version: '0.18.2', tag: 'v0.18.2', sha: engineCommit, notes: 'docs/releases/0.18.2.md' },
       desktop: {
-        version: '0.11.0', tag: 'v0.11.0', sha: desktopTagCommit, notes: 'docs/releases/0.11.0.md',
-        post_release: { commit: postCommit, notes: 'docs/releases/0.11.0.md' },
+        version: '0.11.1', tag: 'v0.11.1', sha: desktopTagCommit, notes: 'docs/releases/0.11.1.md',
+        post_release: { commit: postCommit, notes: 'docs/releases/0.11.1.md' },
       },
     };
     let result = runIdempotentCli({ portal, engineRepo, desktopRepo, factsPath }, facts);

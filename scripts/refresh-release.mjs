@@ -15,7 +15,7 @@
 //   "verified_at": "YYYY-MM-DD",
 //   "engine": { "version": "0.18.2", "tag": "v0.18.2", "run": 123,
 //               "sha": "<optional expected commit>", "notes": "docs/releases/0.18.2.md" },
-//   // Desktop 0.11.0 refresh while engine 0.18.2 stays published:
+//   // Desktop 0.11.1 refresh while engine 0.18.2 stays published:
 //   // `notes` is the exact historical tagged blob; it may remain candidate-at-build
 //   // wording (immutable tags must not be rewritten). `post_release` is a separate
 //   // verified post-release commit on public main descending from the tag and
@@ -24,11 +24,11 @@
 //   // title `# LV24 SEO Optimizer Desktop <version>` and an explicit
 //   // `**Status: released (YYYY-MM-DD).**` line (valid calendar date; when the
 //   // public release API supplies published_at, the UTC date must match).
-//   "desktop": { "version": "0.11.0", "tag": "v0.11.0", "run": 123,
+//   "desktop": { "version": "0.11.1", "tag": "v0.11.1", "run": 123,
 //                "sha": "<expected tag commit>", "bundled_engine": "0.18.2",
-//                "min_engine": "0.18.2", "notes": "docs/releases/0.11.0.md",
+//                "min_engine": "0.18.2", "notes": "docs/releases/0.11.1.md",
 //                "post_release": { "commit": "<40-hex verified post-release commit>",
-//                                  "notes": "docs/releases/0.11.0.md" } },
+//                                  "notes": "docs/releases/0.11.1.md" } },
 //   "highlights": { "en": ["..."], "ru": ["..."], "zh": ["..."] }
 // }
 //
@@ -50,8 +50,8 @@ const ENGINE_REPO_SLUG = 'LevapVeeskela/lv24-seo-optimizer';
 const DESKTOP_REPO_SLUG = 'LevapVeeskela/lv24-seo-optimizer-desktop';
 const ENGINE_GH = `https://github.com/${ENGINE_REPO_SLUG}`;
 const DESKTOP_GH = `https://github.com/${DESKTOP_REPO_SLUG}`;
-const OLD = { engine: '0.18.2', desktop: '0.10.0' };
-const TARGET = { engine: '0.18.2', desktop: '0.11.0', desktopCurrent: '0.10.0' };
+const OLD = { engine: '0.18.2', desktop: '0.11.0' };
+const TARGET = { engine: '0.18.2', desktop: '0.11.1', desktopCurrent: '0.11.0' };
 
 let apply = false;
 let factsPath = null;
@@ -334,7 +334,7 @@ export function assertPublishedReleaseNotes(text, label = 'release notes') {
   return true;
 }
 
-export function validateDesktopPostRelease(postRelease, { tagCommit = null, defaultNotes = 'docs/releases/0.11.0.md' } = {}) {
+export function validateDesktopPostRelease(postRelease, { tagCommit = null, defaultNotes = 'docs/releases/0.11.1.md' } = {}) {
   if (!postRelease || typeof postRelease !== 'object' || Array.isArray(postRelease)) {
     throw new Error('facts.desktop.post_release {commit, notes} is required for a new Desktop publication; a tagged blob may remain candidate-at-build');
   }
@@ -1160,11 +1160,11 @@ async function main() {
     `current products engine \`${e.version}\` / desktop \`${d.version}\``, 'AGENTS current products line');
   const refreshSources = engineChanged
     ? [`engine ${OLD.engine} / Desktop ${OLD.desktop}`, `engine ${e.version}`, ...(desktopNew ? [`Desktop ${d.version}`] : [])]
-    : ['engine 0.18.1 / Desktop 0.9.9', `engine ${e.version}`, `Desktop ${OLD.desktop}`, ...(desktopNew ? [`Desktop ${d.version}`] : [])];
+    : ['engine 0.18.1 / Desktop 0.9.9', `engine ${e.version}`, 'Desktop 0.10.0', `Desktop ${TARGET.desktopCurrent}`, ...(desktopNew ? [`Desktop ${d.version}`] : [])];
   const refreshSourcesText = refreshSources.length === 2
     ? `${refreshSources[0]} and ${refreshSources[1]}`
     : `${refreshSources.slice(0, -1).join(', ')} and ${refreshSources[refreshSources.length - 1]}`;
-  const refreshDates = engineChanged ? `${facts.date} release refresh` : `2026-12-15, 2026-12-17 and ${facts.date} release refreshes`;
+  const refreshDates = engineChanged ? `${facts.date} release refresh` : `2026-12-15, 2026-12-17, 2026-12-18 and ${facts.date} release refreshes`;
   const summaryParagraph = `The 2026-12-14 release supplement and the ${refreshDates} preserve the original guide baseline and add exact tagged sources for ${refreshSourcesText}. See [snapshot provenance](_source/README.md). The portal release page distinguishes published distributions from candidates; it does not assert that all older walkthroughs have been rewritten.`;
   for (const relPath of ['README.md', 'ARCHITECTURE.md', 'AGENTS.md']) {
     replaceIn(relPath, /The 2026-12-14 release supplement[\s\S]*?rewritten\./,
