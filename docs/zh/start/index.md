@@ -5,7 +5,7 @@ description: LV24 SEO Optimizer 是什么，以及从安装到首次统计快照
 
 # 快速开始
 
-**版本范围（2026-12-18）。** 引擎 [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) 已发布；桌面版已发布版本为 [0.11.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.0)（内置引擎 0.18.2）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs)。
+**版本范围（2026-12-20）。** 引擎 [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) 已发布；桌面版已发布版本为 [0.11.1](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.1)（内置引擎 0.18.2）。下方详细教程最初针对引擎 0.15.2 / 桌面版 0.9.8 验证。新功能和安全升级请参阅[当前发布](/zh/release/)及[版本化引擎文档](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs)。
 
 LV24 SEO Optimizer 是面向人和 AI 智能体的免费优先 SEO 控制平面。它把 Google Search Console、Yandex Webmaster、Yandex Metrika、Bing/IndexNow、Chrome UX Report 和 PageSpeed Insights 汇总到一份统一规范化的历史中，并对你自己的站点做有边界的技术抓取，最终生成周报、CLI 命令、MCP 工具和智能体技能。
 

@@ -5,7 +5,7 @@ description: Diagnose authentication, storage, crawl, report, MCP, npm launcher 
 
 # Troubleshooting
 
-**Version scope (2026-12-18).** Engine [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) is published; Desktop [0.11.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.0) is the published desktop release (bundled engine 0.18.2). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
+**Version scope (2026-12-20).** Engine [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) is published; Desktop [0.11.1](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.1) is the published desktop release (bundled engine 0.18.2). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
 
 Start with `error.code`, not the exit code: several failures share an exit status, and `PROPERTY_NOT_FOUND` has no dedicated one. Every CLI command accepts
 `--json`:

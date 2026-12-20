@@ -1,19 +1,19 @@
 ---
 title: 发行与更新
-description: 已验证的引擎 0.18.2 发布、桌面版 0.11.0、安全升级及历史发布说明。
+description: 已验证的引擎 0.18.2 发布、桌面版 0.11.1、安全升级及历史发布说明。
 ---
 
 # 发行与更新
 
-## 已验证的发布状态（2026-12-18）
+## 已验证的发布状态（2026-12-20）
 
-引擎 **0.18.2** 已在 [PyPI](https://pypi.org/project/lv24-seo/0.18.2/)、[npm](https://www.npmjs.com/package/@lv24/seo/v/0.18.2) 和 MCP Registry 发布。制品已与标签 `v0.18.2`（`025c2e98b`）的[发布工作流](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49923105752)核对。参见 [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.2)。桌面版 **0.11.0** 已在 [GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.0) 发布，内置引擎 **0.18.2**；发布资源集合、`latest.json` 与 `SHA256SUMS.txt` 清单均已核对（标签 `v0.11.0`，`833086cec`）。
+引擎 **0.18.2** 已在 [PyPI](https://pypi.org/project/lv24-seo/0.18.2/)、[npm](https://www.npmjs.com/package/@lv24/seo/v/0.18.2) 和 MCP Registry 发布。制品已与标签 `v0.18.2`（`025c2e98b`）的[发布工作流](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49923105752)核对。参见 [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.2)。桌面版 **0.11.1** 已在 [GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.1) 发布，内置引擎 **0.18.2**；发布资源集合、`latest.json` 与 `SHA256SUMS.txt` 清单均已核对（标签 `v0.11.1`，`094cd0215`）。
 
-- [引擎发布说明](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.2/docs/releases/0.18.2.md) · [桌面版发布说明](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/blob/3168a79501da2c49fb9552c0e75a907c5d726444/docs/releases/0.11.0.md)
+- [引擎发布说明](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.2/docs/releases/0.18.2.md) · [桌面版发布说明](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/blob/90abbe1c9febadad96ee4bed79de60f36a165d0a/docs/releases/0.11.1.md)
 - SQLite schema 17 与 20 个 MCP 工具契约保持不变；升级前请停止旧写入进程并验证备份，不要降级已迁移的数据库。
-- 桌面版 0.11.0 是 0.18.2 引擎线上的界面重构：重新设计的 Dashboard、Portfolio、Site Audit、Recommendations 和 Reports，按工作流分组的导航、Ctrl+K 命令面板以及持久化的 System/Light/Dark 主题。
-- 该版本完善英语、俄语和中文本地化，并按需加载 RU/ZH 语言包和进程插件；未新增提供商写入或自动渲染。
-- 应用内更新覆盖 Windows NSIS、macOS .app 和 Linux AppImage；DEB、RPM 与 portable ZIP 需手动更新。操作系统安装包仍未签名或仅 ad-hoc 签名，更新器签名独立。
+- Desktop 0.11.1 是 0.18.2 引擎线上的 Windows NSIS 更新清理维护版本：`/UPDATE` 升级会预先检查并仅删除经过验证的 `engine\lv24-seo` 目录中的陈旧引擎文件，清理有界且不跟随重解析点，遇到锁定文件会安全中止。
+- 上一版本仍可用于回滚并作为上一个应用内更新来源；引擎 0.18.2、SQLite schema 17 以及 CLI/MCP 接口面均未改变。
+- Desktop 应用内更新覆盖 Windows NSIS、macOS `.app` 和 Linux AppImage；DEB、RPM 与便携 ZIP 为手动更新。操作系统安装包仍未签名或仅 ad-hoc 签名；更新器签名单独存在。
 
 ## 历史发布快照（2026-11-18）
 

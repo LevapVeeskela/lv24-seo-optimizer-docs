@@ -5,7 +5,7 @@ description: Twelve MCP tools, three resources, three prompts, transports, clien
 
 # MCP and agent skills
 
-**Version scope (2026-12-18).** Engine [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) is published; Desktop [0.11.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.0) is the published desktop release (bundled engine 0.18.2). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
+**Version scope (2026-12-20).** Engine [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) is published; Desktop [0.11.1](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.1) is the published desktop release (bundled engine 0.18.2). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
 
 **Engine 0.18.0 additions.** The published tool inventory is 20: the original twelve plus `seo_evidence_analysis` and `seo_job_start`, `seo_job_run`, `seo_job_list`, `seo_job_status`, `seo_job_cancel`, `seo_job_recover_inspect`, `seo_job_recover_failed`. Job recovery is explicitly guarded; never assume a failed or interrupted run can be replayed safely. Use the [exact tool reference](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/mcp.md) and [generated schemas](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/schemas/tools.json).
 

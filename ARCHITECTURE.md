@@ -42,7 +42,7 @@ It **does not**:
    build marker polled by the "documentation updated" prompt.
 
 The snapshot currently documents **engine `0.15.2`** and **desktop `0.9.8`** (snapshot date
-2026-11-18). The verified published versions are engine `0.18.2` and desktop `0.11.0` (2026-12-18); see [section 9](#9-version-snapshot-policy).
+2026-11-18). The verified published versions are engine `0.18.2` and desktop `0.11.1` (2026-12-20); see [section 9](#9-version-snapshot-policy).
 
 ## 3. Repository layout
 
@@ -151,7 +151,7 @@ There are two verified version sets, and they must never be mixed:
 | Set | Engine | Desktop | Date |
 |---|---|---|---|
 | Documented snapshot (`_source/`) | `0.15.2` | `0.9.8` | 2026-11-18 |
-| Verified published versions | `lv24-seo 0.18.2` | `0.11.0` | 2026-12-18 |
+| Verified published versions | `lv24-seo 0.18.2` | `0.11.1` | 2026-12-20 |
 
 The historical walkthroughs describe the baseline snapshot; a versioned release supplement documents verified later releases. the README states both sets and the snapshot date. A product
 patch release does not automatically update the site: refreshing `_source/`, `MAP.md`, the affected
@@ -196,4 +196,4 @@ pages in all three locales and the snapshot table is a deliberate change with it
 - Agent rules: [`AGENTS.md`](AGENTS.md). Company Brain is intentionally disabled for this repo (it
   is not registered); decisions live in the two product repositories.
 
-The 2026-12-14 release supplement and the 2026-12-15, 2026-12-17 and 2026-12-18 release refreshes preserve the original guide baseline and add exact tagged sources for engine 0.18.1 / Desktop 0.9.9, engine 0.18.2, Desktop 0.10.0 and Desktop 0.11.0. See [snapshot provenance](_source/README.md). The portal release page distinguishes published distributions from candidates; it does not assert that all older walkthroughs have been rewritten.
+The 2026-12-14 release supplement and the 2026-12-15, 2026-12-17, 2026-12-18 and 2026-12-20 release refreshes preserve the original guide baseline and add exact tagged sources for engine 0.18.1 / Desktop 0.9.9, engine 0.18.2, Desktop 0.10.0, Desktop 0.11.0 and Desktop 0.11.1. See [snapshot provenance](_source/README.md). The portal release page distinguishes published distributions from candidates; it does not assert that all older walkthroughs have been rewritten.

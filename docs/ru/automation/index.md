@@ -5,7 +5,7 @@ description: Установка задач cron, systemd или Task Scheduler, 
 
 # Автоматизация и доставка
 
-**Версии (2026-12-18).** Движок [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) опубликован; актуальный опубликованный Desktop — [0.11.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.0) (встроенный движок 0.18.2). Подробное руководство ниже первоначально проверено на движке 0.15.2 / Desktop 0.9.8. Новые возможности и условия безопасного обновления описаны в [релизах](/ru/release/) и [документации тега](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
+**Версии (2026-12-20).** Движок [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) опубликован; актуальный опубликованный Desktop — [0.11.1](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.1) (встроенный движок 0.18.2). Подробное руководство ниже первоначально проверено на движке 0.15.2 / Desktop 0.9.8. Новые возможности и условия безопасного обновления описаны в [релизах](/ru/release/) и [документации тега](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
 
 Демона нет. Планирование делегировано планировщику хоста; инструмент предоставляет генераторы и режим `--print`, чтобы ничего не записывалось без согласия. Один и тот же конвейер отчёта работает из cron, systemd, Task Scheduler или CI-задачи.
 

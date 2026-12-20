@@ -2,7 +2,7 @@
 
 > Public documentation for the lv24-seo engine and the LV24 SEO Optimizer desktop shell.
 > Snapshot: engine 0.15.2 / desktop 0.9.8 (2026-11-18); verified published versions: engine 0.18.2 /
-> desktop 0.11.0 (2026-12-18). Historical walkthroughs retain their baseline scope; see the release supplement. Every page exists in English, Russian and Simplified Chinese with
+> desktop 0.11.1 (2026-12-20). Historical walkthroughs retain their baseline scope; see the release supplement. Every page exists in English, Russian and Simplified Chinese with
 > identical commands and code blocks.
 
 ## English

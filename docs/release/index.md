@@ -1,19 +1,19 @@
 ---
 title: Releases and updates
-description: Verified engine 0.18.2 release, desktop 0.11.0, upgrade safety, and historical release notes.
+description: Verified engine 0.18.2 release, desktop 0.11.1, upgrade safety, and historical release notes.
 ---
 
 # Releases and updates
 
-## Verified release status (2026-12-18)
+## Verified release status (2026-12-20)
 
-Engine **0.18.2** is published on [PyPI](https://pypi.org/project/lv24-seo/0.18.2/), [npm](https://www.npmjs.com/package/@lv24/seo/v/0.18.2), and the MCP Registry. Its artifacts were verified against the [tagged release workflow](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49923105752) at tag `v0.18.2` (`025c2e98b`). See the [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.2). Desktop **0.11.0** is published in [GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.0) and bundles engine **0.18.2**; the release asset set, `latest.json` and the `SHA256SUMS.txt` manifest were verified (tag `v0.11.0`, `833086cec`).
+Engine **0.18.2** is published on [PyPI](https://pypi.org/project/lv24-seo/0.18.2/), [npm](https://www.npmjs.com/package/@lv24/seo/v/0.18.2), and the MCP Registry. Its artifacts were verified against the [tagged release workflow](https://github.com/LevapVeeskela/lv24-seo-optimizer/actions/runs/49923105752) at tag `v0.18.2` (`025c2e98b`). See the [GitHub Release](https://github.com/LevapVeeskela/lv24-seo-optimizer/releases/tag/v0.18.2). Desktop **0.11.1** is published in [GitHub Releases](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.1) and bundles engine **0.18.2**; the release asset set, `latest.json` and the `SHA256SUMS.txt` manifest were verified (tag `v0.11.1`, `094cd0215`).
 
-- [Engine release notes](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.2/docs/releases/0.18.2.md) · [Desktop release notes](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/blob/3168a79501da2c49fb9552c0e75a907c5d726444/docs/releases/0.11.0.md)
+- [Engine release notes](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.2/docs/releases/0.18.2.md) · [Desktop release notes](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/blob/90abbe1c9febadad96ee4bed79de60f36a165d0a/docs/releases/0.11.1.md)
 - SQLite schema 17 and the 20-tool MCP contract are unchanged; stop old writers and verify a backup before upgrading, and do not downgrade a migrated database.
-- Desktop 0.11.0 is the UX overhaul on the 0.18.2 engine line: redesigned Dashboard, Portfolio, Site Audit, Recommendations and Reports, workflow-grouped navigation, a Ctrl+K command palette and persistent System/Light/Dark themes.
-- The release adds English, Russian and Chinese localization refinements with lazy-loaded RU/ZH locale chunks and lazy process-plugin loading; it adds no new provider writes or automatic rendering.
-- Desktop in-app updates cover Windows NSIS, macOS .app and Linux AppImage; DEB, RPM and portable ZIP are manual updates. OS installers remain unsigned or ad-hoc signed; updater signatures are separate.
+- Desktop 0.11.1 is the Windows NSIS updater cleanup maintenance release on the 0.18.2 engine line: `/UPDATE` upgrades preflight and remove stale engine files only inside the verified `engine\lv24-seo` directory, with bounded, reparse-safe and locked-file-safe cleanup.
+- The previous release remains available for rollback and as the previous in-app update source; engine 0.18.2, SQLite schema 17 and the CLI/MCP surfaces are unchanged.
+- Desktop in-app updates cover Windows NSIS, macOS `.app` and Linux AppImage; DEB, RPM and portable ZIP are manual updates. OS installers remain unsigned or ad-hoc signed; updater signatures are separate.
 
 ## Historical release snapshot (2026-11-18)
 

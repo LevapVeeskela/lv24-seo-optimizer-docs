@@ -5,7 +5,7 @@ description: Threat model, secret handling, write gates, SSRF defenses, desktop 
 
 # Security and privacy
 
-**Version scope (2026-12-18).** Engine [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) is published; Desktop [0.11.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.0) is the published desktop release (bundled engine 0.18.2). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
+**Version scope (2026-12-20).** Engine [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) is published; Desktop [0.11.1](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.1) is the published desktop release (bundled engine 0.18.2). The detailed walkthrough below was originally verified against engine 0.15.2 / Desktop 0.9.8. For new features and upgrade safety see [current releases](/release/) and the [versioned engine documentation](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
 
 LV24 SEO Optimizer is local-first. The engine (`lv24-seo 0.15.2`) does the provider, crawl, storage and report work. The desktop app
 (`0.9.8`) is a UI and process shell around that engine; it does not reimplement provider clients and does not proxy provider traffic.

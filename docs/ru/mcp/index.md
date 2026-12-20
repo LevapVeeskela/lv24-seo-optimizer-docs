@@ -5,7 +5,7 @@ description: Двенадцать инструментов MCP, три ресу�
 
 # MCP и навыки агентов
 
-**Версии (2026-12-18).** Движок [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) опубликован; актуальный опубликованный Desktop — [0.11.0](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.0) (встроенный движок 0.18.2). Подробное руководство ниже первоначально проверено на движке 0.15.2 / Desktop 0.9.8. Новые возможности и условия безопасного обновления описаны в [релизах](/ru/release/) и [документации тега](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
+**Версии (2026-12-20).** Движок [0.18.2](https://pypi.org/project/lv24-seo/0.18.2/) опубликован; актуальный опубликованный Desktop — [0.11.1](https://github.com/LevapVeeskela/lv24-seo-optimizer-desktop/releases/tag/v0.11.1) (встроенный движок 0.18.2). Подробное руководство ниже первоначально проверено на движке 0.15.2 / Desktop 0.9.8. Новые возможности и условия безопасного обновления описаны в [релизах](/ru/release/) и [документации тега](https://github.com/LevapVeeskela/lv24-seo-optimizer/tree/v0.18.2/docs).
 
 **Дополнения движка 0.18.0.** Опубликовано 20 инструментов: исходные двенадцать, `seo_evidence_analysis` и `seo_job_start`, `seo_job_run`, `seo_job_list`, `seo_job_status`, `seo_job_cancel`, `seo_job_recover_inspect`, `seo_job_recover_failed`. Восстановление заданий защищено отдельными проверками; нельзя считать, что прерванный запуск безопасно повторять автоматически. Используйте [точный справочник](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/docs/mcp.md) и [сгенерированные схемы](https://github.com/LevapVeeskela/lv24-seo-optimizer/blob/v0.18.0/schemas/tools.json).
 
