@@ -1,0 +1,204 @@
+{
+  "kind": "production-verification",
+  "project": "lv24-seo-optimizer-docs",
+  "generated_at_utc": "2026-12-20T03:34:15.135Z",
+  "source": {
+    "branch": "main",
+    "commit": "b889fd5e1f20c6bfd5b941dc499794d52e5b0f9c",
+    "origin_main_at_start": "4a7505056319aca02a53dde864030a3c1db579ff",
+    "origin_main_after_push": "b889fd5e1f20c6bfd5b941dc499794d52e5b0f9c",
+    "worktree_clean_before_evidence": true,
+    "live_url": "https://seo.lv24.by"
+  },
+  "release_facts": {
+    "engine": {
+      "version": "0.18.2",
+      "tag": "v0.18.2",
+      "tag_commit": "025c2e98be46655a93970e4d83f2f8e11ae354c8",
+      "run": 49923105752,
+      "registries": ["pypi", "npm", "mcp"]
+    },
+    "desktop": {
+      "version": "0.11.1",
+      "tag": "v0.11.1",
+      "tag_commit": "094cd021534623e9dab9b857d44b1b5cc36c84bb",
+      "run": 50564040333,
+      "published_at": "2026-12-20T03:13:52Z",
+      "assets": 18,
+      "checksum_entries": 17,
+      "latest_platforms": 10,
+      "tagged_notes_status": "candidate-at-build",
+      "post_release_commit": "90abbe1c9febadad96ee4bed79de60f36a165d0a",
+      "post_release_notes": "docs/releases/0.11.1.md",
+      "post_release_published_status_date": "2026-12-20",
+      "bundled_engine": "0.18.2",
+      "min_engine": "0.18.2",
+      "tagged_snapshot_sha256": "bb4dda928427eeedde6b0478f04bf33f071bba98ba16297b84100b5c9c59302d",
+      "published_notes_sha256": "df586c04b29f1d3ba7e5e8a821736f47ba2e2590b45f94160a8e6340c04a7061"
+    }
+  },
+  "gates": {
+    "npm_ci": {
+      "command": "npm ci",
+      "exit_code": 0
+    },
+    "lint": {
+      "command": "npm run lint",
+      "markdown_files": 54,
+      "errors": 0,
+      "exit_code": 0
+    },
+    "test": {
+      "command": "npm test",
+      "check_mjs": {
+        "source_map_files": 80,
+        "frontmatter_pages": 54,
+        "internal_links": 288,
+        "cli_commands": 66,
+        "sidebar_routes": 53,
+        "locale_parity": "18 pages x 2 locales",
+        "csp_hashes": 2,
+        "result": "all checks passed"
+      },
+      "node_tests": {
+        "total": 21,
+        "pass": 21,
+        "fail": 0
+      },
+      "exit_code": 0
+    },
+    "build": {
+      "command": "DOCS_SITE_URL=https://seo.lv24.by npm run docs:build",
+      "vitepress": "1.6.4",
+      "postbuild_externalized_inline_scripts": 54,
+      "version_marker": "0.1.0-mxvaic5j",
+      "exit_code": 0
+    },
+    "csp": {
+      "command": "scripts/deploy-prod.sh inline-script hash gate",
+      "allowed_hashes": [
+        "sha256-DQUgNM9X0iH2019NkUxeBvnBoEoRKkHBc/I0iLqPNPA=",
+        "sha256-La1r0VSk0Po4KFI0duEKhmPu+u0I416JW3oONqtdf4M="
+      ],
+      "matched_committed_allowlist": true,
+      "matched_live_csp_header": true
+    }
+  },
+  "deployment": {
+    "command": "bash scripts/deploy-prod.sh",
+    "shell": "Git Bash on Windows",
+    "host_alias": "lv24",
+    "site_root": "/opt/lv24-sites/lv24-seo-site/root",
+    "previous_root_retained": "root.prev-20261220T033238Z",
+    "atomic_swap": true,
+    "rollback_documented": ["deploy/README.md#rollback", "README.md#rollback"],
+    "rollback_performed": false,
+    "nginx_reload_required": false,
+    "pre_deploy_live_build_id": "0.1.0-mxtd4r4l",
+    "post_deploy_live_build_id": "0.1.0-mxvaic5j"
+  },
+  "live": {
+    "version_json": {
+      "version": "0.1.0",
+      "buildId": "0.1.0-mxvaic5j"
+    },
+    "last_modified_utc": {
+      "index": "Sun, 20 Dec 2026 03:32:07 GMT",
+      "version_json": "Sun, 20 Dec 2026 03:32:10 GMT"
+    },
+    "headers": {
+      "content_security_policy": "default-src 'self'; script-src 'self' 'sha256-DQUgNM9X0iH2019NkUxeBvnBoEoRKkHBc/I0iLqPNPA=' 'sha256-La1r0VSk0Po4KFI0duEKhmPu+u0I416JW3oONqtdf4M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
+      "strict_transport_security": "max-age=31536000",
+      "x_content_type_options": "nosniff",
+      "referrer_policy": "strict-origin-when-cross-origin",
+      "x_frame_options": "DENY",
+      "index_cache_control": "no-cache",
+      "version_json_cache_control": "no-store",
+      "hashed_asset_path": "/assets/app.Ce-KzuGK.js",
+      "hashed_asset_cache_control": "max-age=31536000",
+      "hashed_asset_content_type": "application/javascript; charset=utf-8"
+    },
+    "routes": [
+      { "path": "/", "status": 200, "bytes": 19473 },
+      { "path": "/ru/", "status": 200, "bytes": 21782 },
+      { "path": "/zh/", "status": 200, "bytes": 19609 },
+      { "path": "/release/", "status": 200, "bytes": 219676 },
+      { "path": "/ru/release/", "status": 200, "bytes": 308672 },
+      { "path": "/zh/release/", "status": 200, "bytes": 213492 },
+      { "path": "/desktop/", "status": 200, "bytes": 108454 },
+      { "path": "/ru/desktop/", "status": 200, "bytes": 148076 },
+      { "path": "/zh/desktop/", "status": 200, "bytes": 101225 },
+      { "path": "/install/", "status": 200, "bytes": 42055 },
+      { "path": "/ru/install/", "status": 200, "bytes": 49342 },
+      { "path": "/zh/install/", "status": 200, "bytes": 41736 },
+      { "path": "/reference/cli/", "status": 200, "bytes": 171812 },
+      { "path": "/ru/reference/cli/", "status": 200, "bytes": 197847 },
+      { "path": "/zh/reference/cli/", "status": 200, "bytes": 169584 },
+      { "path": "/does-not-exist", "status": 404, "bytes": 2242 }
+    ],
+    "robots": "User-agent: *\nAllow: /\nSitemap: https://seo.lv24.by/sitemap.xml\n",
+    "sitemap": {
+      "urls": 51,
+      "ru": 17,
+      "zh": 17
+    },
+    "locale_content_checks": {
+      "total": 33,
+      "failed": 0,
+      "covered": ["en", "ru", "zh"],
+      "assertions": [
+        "home shows desktop 0.11.1 and engine 0.18.2",
+        "release status is dated 2026-12-20 and links tag v0.11.1 and post-release notes commit 90abbe1",
+        "desktop version-scope banner is dated 2026-12-20 with tag v0.11.1 and bundled engine 0.18.2",
+        "install matrix lists 0.11.1 assets and no 0.11.0 desktop asset filenames",
+        "desktop install table lists no 0.11.0 desktop asset filenames"
+      ]
+    }
+  },
+  "version_presence": {
+    "note": "Counts of version strings in live HTML; historical release entries account for prior-version mentions on /release/ and /desktop/ pages. Current home and install pages have zero desktop 0.11.0 mentions.",
+    "pages": {
+      "/": { "engine_0.18.2": 1, "desktop_0.11.1": 3, "desktop_0.11.0": 0 },
+      "/ru/": { "engine_0.18.2": 1, "desktop_0.11.1": 3, "desktop_0.11.0": 0 },
+      "/zh/": { "engine_0.18.2": 1, "desktop_0.11.1": 3, "desktop_0.11.0": 0 },
+      "/release/": { "engine_0.18.2": 13, "desktop_0.11.1": 8, "desktop_0.11.0": 18 },
+      "/ru/release/": { "engine_0.18.2": 13, "desktop_0.11.1": 8, "desktop_0.11.0": 18 },
+      "/zh/release/": { "engine_0.18.2": 13, "desktop_0.11.1": 8, "desktop_0.11.0": 18 },
+      "/desktop/": { "engine_0.18.2": 4, "desktop_0.11.1": 9, "desktop_0.11.0": 10 },
+      "/ru/desktop/": { "engine_0.18.2": 4, "desktop_0.11.1": 9, "desktop_0.11.0": 10 },
+      "/zh/desktop/": { "engine_0.18.2": 4, "desktop_0.11.1": 9, "desktop_0.11.0": 10 },
+      "/install/": { "engine_0.18.2": 6, "desktop_0.11.1": 12, "desktop_0.11.0": 0 },
+      "/ru/install/": { "engine_0.18.2": 6, "desktop_0.11.1": 12, "desktop_0.11.0": 0 },
+      "/zh/install/": { "engine_0.18.2": 6, "desktop_0.11.1": 12, "desktop_0.11.0": 0 }
+    }
+  },
+  "fresh_build_parity": {
+    "method": "Compared the local docs/.vitepress/dist built from commit b889fd5 with the live https://seo.lv24.by files.",
+    "dist_files": 193,
+    "served_files_exact": 190,
+    "skipped_404_files": 3,
+    "skipped_404_paths": ["404.html", "ru/404.html", "zh/404.html"],
+    "byte_mismatches": 0
+  },
+  "ci": {
+    "docs": {
+      "run": 50575902229,
+      "head_sha": "b889fd5e1f20c6bfd5b941dc499794d52e5b0f9c",
+      "conclusion": "success"
+    },
+    "desktop": {
+      "run": 50575466558,
+      "head_sha": "90abbe1c9febadad96ee4bed79de60f36a165d0a",
+      "conclusion": "success"
+    }
+  },
+  "conclusion": {
+    "live_reflects_engine_0.18.2_and_desktop_0.11.1": true,
+    "locales_verified": ["en", "ru", "zh"],
+    "live_is_stale": false,
+    "deploy_performed": true,
+    "rollback_available": true,
+    "rollback_needed": false,
+    "reason": "The documented scripts/deploy-prod.sh path passed npm ci, lint, tests, VitePress build and the CSP hash gate, atomically swapped the production root while retaining root.prev-20261220T033238Z, and verified the live routes. Live content is byte-identical to the fresh build for all 190 served files (3 local 404 pages are intentionally not served as files), and all 33 EN/RU/ZH content checks passed with headers, robots, sitemap and version.json verified."
+  }
+}
